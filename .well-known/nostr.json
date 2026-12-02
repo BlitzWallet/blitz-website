@@ -219,7 +219,8 @@
     "studio314": "0155373ac79b7ffb0f586c3e68396f9e82d46f7afe7016d46ed9ca46ba3e1bed",
     "probe3fc6fb": "npub1probe",
     "zzpub31ozle87": "b79ee2371816938ab935bc12033b7daf880bbe8f0d386ef48925345c5f872195",
-    "wikomaya77": "fc4c4fb649405abcac1f30f1f86ebf5c56c98d71775ebefce616094b01abef69"
+    "wikomaya77": "fc4c4fb649405abcac1f30f1f86ebf5c56c98d71775ebefce616094b01abef69",
+    "cashumintgitvid": "7af43235c5c00e1380cee28a2512d27327da7d6097eb7fd471c9f6ca25cff54a"
   },
   "relays": {
     "c6e230a25ead3c497013637bf377bced81c7cdb60d881a63edb138b08aa68083": [
@@ -2023,6 +2024,14 @@
       "wss://relay.primal.net"
     ],
     "fc4c4fb649405abcac1f30f1f86ebf5c56c98d71775ebefce616094b01abef69": [
+      "wss://relay.damus.io",
+      "wss://nostr.wine.",
+      "wss://nos.lol",
+      "wss://relay.snort.social",
+      "wss://eden.nostr.land",
+      "wss://relay.primal.net"
+    ],
+    "7af43235c5c00e1380cee28a2512d27327da7d6097eb7fd471c9f6ca25cff54a": [
       "wss://relay.damus.io",
       "wss://nostr.wine.",
       "wss://nos.lol",
