@@ -42,3 +42,9 @@ netlify/lib/blitz-api-auth.js
 
 # Netlify publish output
 dist/
+
+# Design-research workspaces (reference-site extraction; not deployed)
+clone-workspace/
+.superpowers/
+/docs
+.claude

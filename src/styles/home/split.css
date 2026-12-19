@@ -1,0 +1,184 @@
+@layer sections {
+  /* Section 3: centered heading over one wide panel. */
+  .split-sec {
+    padding-block: var(--section);
+    background: #f6f6f8;
+    border-top: var(--hair);
+  }
+  .split-sec__head {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+  }
+  .split-sec__head .sec-title {
+    max-width: 22ch;
+  }
+  .split-sec__head .sec-line {
+    max-width: 30rem;
+  }
+
+  .bill {
+    display: grid;
+    max-width: 62rem;
+    margin: clamp(2.5rem, 6vw, 4.5rem) auto 0;
+    border: var(--hair);
+    border-radius: var(--r-card);
+    background: var(--white);
+  }
+  .bill__main {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    border-bottom: var(--hair);
+  }
+  .bill__total {
+    margin-top: 1.5rem;
+    font-size: clamp(2.75rem, 2rem + 3vw, 4.25rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+  .bill__with {
+    margin-top: 0.625rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  .bill__seg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    width: min(100%, 14rem);
+    margin-top: 1.75rem;
+    padding: 3px;
+    border: var(--hair);
+    border-radius: var(--r-pill);
+    background: #f3f3f5;
+  }
+  .bill__seg button {
+    min-height: 2.75rem;
+    border-radius: var(--r-pill);
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background-color 160ms var(--ease-ui), color 160ms var(--ease-ui);
+  }
+  .bill__seg [aria-pressed="true"] {
+    background: var(--white);
+    color: var(--ink);
+    box-shadow: 0 0 0 0.5px #dcdcdf;
+  }
+
+  .bill__side {
+    display: grid;
+    align-content: space-between;
+    padding: 0.5rem clamp(1.25rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2.5rem);
+  }
+  .bill__rows {
+    list-style: none;
+  }
+  .bill__row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "av name amt" "av status amt";
+    column-gap: 0.875rem;
+    align-items: center;
+    min-height: 4.25rem;
+    padding-block: 0.75rem;
+    border-bottom: var(--hair);
+  }
+  .bill__row .avatar {
+    --size: 2.25rem;
+    grid-area: av;
+  }
+  .bill__name {
+    grid-area: name;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .bill__status {
+    grid-area: status;
+    display: grid;
+    justify-self: start;
+    color: var(--muted);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+  .bill__req,
+  .bill__paid {
+    grid-area: 1 / 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    transition: opacity 200ms var(--ease-ui);
+  }
+  .bill__status svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+  .bill__paid {
+    color: var(--blue);
+  }
+  .bill__row.is-paid .bill__req,
+  .bill__row:not(.is-paid) .bill__paid {
+    opacity: 0;
+  }
+  .bill__amt {
+    grid-area: amt;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    transition: opacity 160ms var(--ease-ui);
+  }
+  .bill.is-switching .bill__amt {
+    opacity: 0;
+  }
+
+  .bill__progress {
+    margin-top: 1.5rem;
+  }
+  .bill__meter {
+    display: block;
+    height: 4px;
+    border-radius: var(--r-pill);
+    background: #e8e8eb;
+    overflow: hidden;
+  }
+  .bill__meter i {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--blue);
+    transform-origin: left;
+    transform: scaleX(var(--f));
+    transition: transform 600ms var(--ease-enter);
+  }
+  .bill__progress p {
+    margin-top: 0.75rem;
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+  .bill__progress [data-collected] {
+    color: var(--ink);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (min-width: 900px) {
+    .bill {
+      grid-template-columns: 5fr 7fr;
+    }
+    .bill__main {
+      border-bottom: 0;
+      border-right: var(--hair);
+    }
+    .bill__row {
+      grid-template-columns: auto minmax(0, 1fr) 8.5rem 4.5rem;
+      grid-template-areas: "av name status amt";
+    }
+    .bill__amt {
+      justify-self: end;
+    }
+  }
+}

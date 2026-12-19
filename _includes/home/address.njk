@@ -1,0 +1,47 @@
+{% from "components/ui.njk" import avatar %}
+<section class="section plate-dim address" id="address" aria-labelledby="address-title" data-progress="through">
+  <div class="wrap">
+    <h2 id="address-title">Your name is your address.</h2>
+    <p class="lead address__lead">Pick a username and people can pay you with it. Anyone can pay you from any wallet. Choose whether money arrives as Bitcoin or dollars.</p>
+    <p class="address__more"><a class="link" href="/pages/lightning-address/">About Lightning addresses</a></p>
+
+    <div class="address__play">
+      <label class="address__label" for="address-input">Try a username</label>
+      <div class="address__line">
+        <span class="address__field" data-address-field data-value="alex"><input id="address-input" data-address-input type="text" size="1" value="alex" maxlength="24" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="address-note" /></span><span class="address__suffix" aria-hidden="true">@blitzwalletapp.com</span>
+      </div>
+      <p class="visually-hidden" aria-live="polite" data-address-live></p>
+
+      <div class="address__grid">
+        <p class="address__explain">Share it anywhere: a bio, an invoice, a tip jar. It also works as your page at blitzwalletapp.com/u/<span data-address-name>alex</span>.</p>
+
+        <div class="address__side">
+          <div class="address__card" style="--px: 1.15px">
+            <div class="address__who">
+              <span data-address-avatar>{{ avatar("AL", "blue", "address__avatar") }}</span>
+              <div>
+                <strong class="address__name" data-address-name>alex</strong>
+                <span class="address__addr"><span data-address-name>alex</span>@blitzwalletapp.com</span>
+              </div>
+            </div>
+            <div class="address__qr" aria-hidden="true" data-address-qr></div>
+            <p class="visually-hidden">Illustrative pattern, not a scannable QR code.</p>
+            <p class="address__recv">
+              <span class="address__coin" data-address-coin style="background: var(--coin-btc)"><img data-address-coin-img src="/src/assets/images/bitcoinIcon.png" alt="" width="20" height="20" /></span>
+              <span data-address-recv>Payments arrive as Bitcoin</span>
+            </p>
+            <span class="app-pill app-pill--accent address__pay" aria-hidden="true">Pay</span>
+            <span class="address__pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span>
+          </div>
+
+          <fieldset class="address__seg">
+            <legend class="address__seglabel">Receive as</legend>
+            <label><input type="radio" name="address-recv" value="btc" checked /><span>Bitcoin</span></label>
+            <label><input type="radio" name="address-recv" value="usd" /><span>Dollars</span></label>
+          </fieldset>
+          <p class="address__fine" id="address-note">Usernames are picked in the app. This preview is just for fun.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

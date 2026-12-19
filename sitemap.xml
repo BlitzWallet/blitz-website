@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://blitzwalletapp.com/</loc>
-    <lastmod>2026-09-28</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <priority>1.00</priority>
   </url>
   <url>
@@ -68,6 +68,16 @@
   <url>
     <loc>https://blitzwalletapp.com/pages/point-of-sale/</loc>
     <lastmod>2026-09-24</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://blitzwalletapp.com/pages/merchants/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.80</priority>
+  </url>
+  <url>
+    <loc>https://blitzwalletapp.com/pages/gift-cards/</loc>
+    <lastmod>2026-12-19</lastmod>
     <priority>0.80</priority>
   </url>
   <url>

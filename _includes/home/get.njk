@@ -1,0 +1,29 @@
+{% from "components/ui.njk" import stores, phone %}
+{% import "components/app.njk" as app %}
+{#- Bookend: the dark closes, blue returns, the composer comes back. Markup is the
+    finished state (blue panel, sentence resolved). get.js arms the scroll + typing. -#}
+<section class="section plate-out get" id="get" data-progress="through" data-inview>
+  <div class="wrap">
+    <div class="get__panel plate-blue">
+      <div class="get__copy">
+        <h2 class="mega">Your turn.</h2>
+        <p class="lead">Free on iOS and Android. Or open the web wallet in your browser.</p>
+        {#- get__proof: a downloads / rating / reviews row goes here once the owner supplies real figures. -#}
+        <div class="get__actions">
+          <a class="btn btn-solid btn-lg download-btn" href="/pages/download/">Get Blitz</a>
+          {{ stores() }}
+        </div>
+        <p><a class="link" href="{{ site.links.web }}">Open web wallet</a></p>
+      </div>
+      <div class="get__side">
+        <div class="get__phone" aria-hidden="true">
+          {% call phone("light", "get__frame") %}{{ app.composer({ name: "Alex", ini: "AL", tone: "sand" }, "₿21,000", "your turn") }}{% endcall %}
+        </div>
+        <figure class="get__qr">
+          <div class="get__qrbox" data-qr="https://blitzwalletapp.com/pages/download/" role="img" aria-label="QR code linking to the Blitz download page"></div>
+          <figcaption>Scan to download</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,209 @@
+@layer sections {
+  /* Section 7: a grid of six links in one rounded panel. */
+  .more-sec {
+    padding-block: var(--section);
+    background: #f6f6f8;
+    border-top: var(--hair);
+  }
+  .more-sec__grid {
+    display: grid;
+    gap: 1px;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    overflow: hidden;
+    list-style: none;
+    border: var(--hair);
+    border-radius: var(--r-card);
+    background: #e4e4e7;
+  }
+  .more-sec__grid a {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.375rem;
+    height: 100%;
+    min-height: 10.5rem;
+    padding: 1.75rem clamp(1.25rem, 2.5vw, 2rem);
+    background: var(--white);
+    transition: background-color 160ms var(--ease-ui);
+  }
+  .more-sec__grid a:hover {
+    background: #fafafb;
+  }
+  .more-sec__icon {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-bottom: 1rem;
+    border-radius: 50%;
+    background: #f1f2f4;
+  }
+  .more-sec__icon svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .more-sec__grid strong {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  .more-sec__grid span:not(.more-sec__icon) {
+    max-width: 22rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  .more-sec__chev {
+    position: absolute;
+    top: 1.75rem;
+    right: 1.5rem;
+    width: 1rem;
+    height: 1rem;
+    color: var(--muted);
+    transition: translate 160ms var(--ease-ui);
+  }
+  .more-sec__grid a:hover .more-sec__chev {
+    translate: 2px 0;
+  }
+  @media (max-width: 639px) {
+    .more-sec__grid a {
+      min-height: 0;
+      padding-block: 1.5rem;
+    }
+    .more-sec__icon {
+      margin-bottom: 0.5rem;
+    }
+  }
+  @media (min-width: 640px) {
+    .more-sec__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 1000px) {
+    .more-sec__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* Section 8: the close on Blitz Blue, centered. */
+  .close {
+    --on-accent: var(--blue-deep);
+    padding-block: calc(var(--section) * 1.1);
+    text-align: center;
+  }
+  .close__title {
+    font-size: clamp(2.65rem, 1.4rem + 5.4vw, 6.5rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+  .close__line {
+    max-width: 30rem;
+    margin: 1.5rem auto 0;
+    color: var(--muted);
+  }
+  .close__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 2.25rem;
+  }
+  .close .stores {
+    justify-content: center;
+  }
+  .close .store {
+    border-radius: var(--r-pill);
+    transition: none;
+  }
+  .close .store:active {
+    transform: none;
+  }
+  .close__rails {
+    margin-top: 2.5rem;
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+  .close__rails a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    text-decoration-color: rgb(255 255 255 / 0.4);
+    transition: text-decoration-color 160ms var(--ease-ui);
+  }
+  .close__rails a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* FAQ: heading left, collapsed answers right. */
+  .faq-sec {
+    padding-block: var(--section);
+    background: var(--white);
+  }
+  .faq-sec__grid {
+    display: grid;
+    gap: 2rem;
+  }
+  .faq-sec__more {
+    margin-top: 1rem;
+    font-size: 0.9375rem;
+  }
+  .faq-sec__list {
+    border-top: var(--hair);
+  }
+  .faq-sec__item {
+    border-bottom: var(--hair);
+  }
+  .faq-sec__item summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 4rem;
+    padding-block: 1rem;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+  }
+  .faq-sec__item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-sec__sign {
+    position: relative;
+    width: 0.875rem;
+    height: 0.875rem;
+    flex: none;
+  }
+  .faq-sec__sign::before,
+  .faq-sec__sign::after {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 1.5px;
+    margin-top: -0.75px;
+    border-radius: 1px;
+    background: currentColor;
+  }
+  .faq-sec__sign::after {
+    inset: 0 auto 0 50%;
+    width: 1.5px;
+    height: auto;
+    margin: 0 0 0 -0.75px;
+    transition: opacity 180ms var(--ease-ui);
+  }
+  .faq-sec__item[open] .faq-sec__sign::after {
+    opacity: 0;
+  }
+  .faq-sec__item p {
+    max-width: 40rem;
+    padding-bottom: 1.5rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+  @media (min-width: 900px) {
+    .faq-sec__grid {
+      grid-template-columns: 5fr 7fr;
+    }
+  }
+}

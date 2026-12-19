@@ -1,0 +1,155 @@
+@layer sections {
+  .managed {
+    --px: 1.2px;
+    position: relative;
+    isolation: isolate;
+    padding-block: var(--section);
+    overflow: clip;
+  }
+  /* Seam out: the lights dim over the last fifth of the section. */
+  .managed__dusk {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: clamp(0, calc((var(--p, 0) - 0.8) / 0.2), 1);
+  }
+  .managed__wrap {
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: center;
+  }
+  .managed__copy .lead {
+    margin-top: 1.25rem;
+    color: var(--muted);
+  }
+  .managed__steps {
+    display: grid;
+    margin-top: 1.5rem;
+    min-height: 4.5rem;
+  }
+  .managed__steps p {
+    grid-area: 1 / 1;
+    font-weight: 500;
+    opacity: clamp(0, calc(1 - abs(var(--step, 5) - var(--at))), 1);
+    transition: opacity var(--dur-3) var(--ease-out);
+  }
+  .managed__replay {
+    margin-top: 1rem;
+  }
+
+  .managed__phones {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    gap: clamp(1rem, 3vw, 2.5rem);
+  }
+  .managed__phone {
+    --phone-w: min(22rem, 92vw);
+  }
+  .managed__layer.app-screen {
+    opacity: clamp(0, calc(1 - abs(var(--step, 5) - var(--at))), 1);
+    transition: opacity var(--dur-3) var(--ease-out);
+  }
+  .managed__layer--join {
+    opacity: clamp(0, calc(var(--step, 5) - var(--from) + 1), 1);
+    transition: opacity var(--dur-3) var(--ease-out);
+  }
+  .managed__theirs {
+    display: none;
+  }
+  .managed__inset {
+    display: none;
+  }
+  .managed__empty {
+    margin: calc(var(--px) * 40) 0 0;
+    text-align: center;
+    color: var(--muted);
+  }
+  .managed__cta {
+    margin-top: auto;
+  }
+  .managed__field {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--px) * 12);
+    padding: calc(var(--px) * 12) calc(var(--px) * 16);
+    border-radius: calc(var(--px) * 18);
+  }
+  .managed__qr {
+    display: grid;
+    grid-template-columns: repeat(13, 1fr);
+    width: calc(var(--px) * 220);
+    aspect-ratio: 1;
+    margin: calc(var(--px) * 24) auto 0;
+    padding: calc(var(--px) * 12);
+    border-radius: calc(var(--px) * 16);
+    background: var(--white);
+  }
+  .managed__qr i.on {
+    background: var(--ink-raw);
+  }
+  .managed__how {
+    margin-top: calc(var(--px) * 20);
+    text-align: center;
+    color: var(--muted);
+    font-size: calc(var(--px) * 15);
+  }
+  .managed__title {
+    margin-top: calc(var(--px) * 20);
+    font-size: calc(var(--px) * 26);
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .managed__sub {
+    margin-top: calc(var(--px) * 8);
+    color: var(--muted);
+  }
+  .managed__limit {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: calc(var(--px) * 24);
+    padding: calc(var(--px) * 18);
+    border-radius: calc(var(--px) * 18);
+  }
+  .managed__limit strong {
+    font-size: calc(var(--px) * 22);
+  }
+
+  @media (min-width: 961px) {
+    .managed__wrap {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    }
+    .managed__phone {
+      --phone-w: min(19rem, 16vw + 6rem);
+    }
+    .managed__theirs {
+      display: block;
+    }
+    .managed__theirs .phone {
+      translate: 0 2.5rem;
+    }
+  }
+  /* Mobile: one phone; theirs is a small card tucked under it. */
+  @media (max-width: 960px) {
+    .managed__phones {
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+    .managed__inset {
+      display: grid;
+      gap: 0.125rem;
+      width: min(92vw, 22rem);
+      padding: 1rem 1.25rem;
+      border-radius: var(--r-md);
+      background: var(--surface);
+      opacity: clamp(0, calc(var(--step, 5) - 2), 1);
+    }
+    .managed__inset p,
+    .managed__inset small {
+      font-size: var(--fs-small);
+      color: var(--muted);
+    }
+  }
+}

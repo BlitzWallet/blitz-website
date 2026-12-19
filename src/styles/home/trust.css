@@ -1,0 +1,26 @@
+@layer sections {
+  .trust__wrap {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    max-width: 52rem;
+  }
+  .trust__lines {
+    list-style: none;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .trust__lines li {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    font-size: var(--fs-3);
+    font-weight: 500;
+    line-height: var(--lh-head);
+    letter-spacing: var(--track-3);
+    color: var(--ink);
+  }
+  .trust__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+}

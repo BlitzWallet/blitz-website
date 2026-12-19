@@ -1,0 +1,52 @@
+{#- Section 3: a $96 dinner split four ways. Markup is the finished state
+    (everyone paid); split.js rewinds it and plays the payments in once. -#}
+{% from "components/ui.njk" import words %}
+{%- set rows = [
+  { name: "You", ini: "Y", tone: "blue", even: 24, custom: 30, you: true },
+  { name: "Maya Chen", ini: "MC", tone: "sand", even: 24, custom: 28 },
+  { name: "Jordan Ellis", ini: "JE", tone: "lilac", even: 24, custom: 20 },
+  { name: "Sam Rivera", ini: "SR", tone: "mint", even: 24, custom: 18 }
+] -%}
+{%- set check = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>' -%}
+{%- set clock = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="5.75"/><path d="M8 5v3.25l2 1.25"/></svg>' -%}
+<section class="split-sec" id="split" aria-labelledby="split-title" data-inview>
+  <div class="wrap">
+    <header class="split-sec__head">
+      <h2 class="sec-title" id="split-title">{{ words("Split the bill.") }} <span class="tone">{{ words("Everyone gets a request for their share.", 3) }}</span></h2>
+      <p class="sec-line" data-rise>Split bills with Bitcoin and request each friend's share in one tap. <a class="text-link" href="/learn/send-bitcoin-to-friends/">How splitting with friends works</a></p>
+    </header>
+
+    <div class="bill" data-mode="even" data-rise style="--d:3">
+      <div class="bill__main">
+        <span class="tag"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 1.75h8v12.5l-2-1.25-2 1.25-2-1.25-2 1.25z"/><path d="M6 5.5h4M6 8.25h4"/></svg>Dinner at Lupa</span>
+        <p class="bill__total">$96.00</p>
+        <p class="bill__with">Split with Maya, Jordan and Sam</p>
+        <div class="bill__seg" role="group" aria-label="How to split">
+          <button type="button" aria-pressed="true" data-split-mode="even">Even</button>
+          <button type="button" aria-pressed="false" data-split-mode="custom">Custom</button>
+        </div>
+      </div>
+
+      <div class="bill__side">
+        <ul class="bill__rows" aria-label="Each person's share">
+          {%- for r in rows %}
+          <li class="bill__row{% if r.you %} bill__row--you{% else %} is-paid{% endif %}">
+            <span class="avatar" data-tone="{{ r.tone }}" aria-hidden="true">{{ r.ini }}</span>
+            <span class="bill__name">{{ r.name }}</span>
+            {%- if r.you %}
+            <span class="bill__status">Your share</span>
+            {%- else %}
+            <span class="bill__status"><span class="bill__req">{{ clock | safe }}Requested</span><span class="bill__paid">{{ check | safe }}Paid</span></span>
+            {%- endif %}
+            <span class="bill__amt" data-even="{{ r.even }}" data-custom="{{ r.custom }}">${{ r.even }}.00</span>
+          </li>
+          {%- endfor %}
+        </ul>
+        <div class="bill__progress">
+          <span class="bill__meter"><i style="--f:1"></i></span>
+          <p><span data-collected>$96.00</span> of $96.00 collected</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

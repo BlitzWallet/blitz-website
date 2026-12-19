@@ -1,0 +1,81 @@
+---
+title: Design kit | Blitz Wallet
+description: Internal reference for the Blitz component system.
+robots: noindex, nofollow
+getBar: true
+---
+{% extends "layouts/base.njk" %}
+{% from "components/ui.njk" import phone, stores, avatar, chip %}
+{% import "components/app.njk" as app %}
+{% block content %}
+{% for plate in ["light", "white", "dim", "out", "blue"] %}
+<section class="section plate-{{ plate }}"{% if loop.first %} data-getbar-after{% endif %}>
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:3rem;align-items:center;justify-content:space-between">
+    <div style="display:grid;gap:1.5rem;flex:1 1 30rem;min-width:0">
+      <p class="muted">plate-{{ plate }}</p>
+      <h1 class="mega">Experience Bitcoin differently.</h1>
+      <h2>Split the bill in seconds.</h2>
+      <h3>Pay friends by name</h3>
+      <p class="lead">Send Bitcoin to anyone in your contacts. It's free between Blitz users and lands in seconds.</p>
+      <div style="display:flex;gap:.75rem;flex-wrap:wrap">
+        <a class="btn btn-solid btn-lg" href="#">Get Blitz</a>
+        <a class="btn btn-line btn-lg" href="#">See how it works</a>
+        <a class="btn btn-quiet" href="#">Quiet</a>
+      </div>
+      {{ stores() }}
+      <div style="display:flex;gap:.75rem;flex-wrap:wrap;align-items:center">
+        {{ chip("MA", "Maya paid you", "₿21,000 · Tacos", "rose") }}
+        {{ avatar("JO") }}{{ avatar("SK","mint") }}{{ avatar("LE","sand") }}{{ avatar("RI","lilac") }}
+      </div>
+    </div>
+    {% call phone(plate if plate != "blue" and plate != "white" else "light", label="Blitz home screen") %}{{ app.home() }}{% endcall %}
+  </div>
+</section>
+{% endfor %}
+<section class="section plate-light" id="screens">
+  <div class="wrap">
+    <h2>Coded app screens</h2>
+    <p class="muted">Every shared <code>app.*</code> macro, in a light phone. Then dim and lights out.</p>
+    {%- set maya = { name: "Maya", ini: "MA", tone: "rose", handle: "maya" } %}
+    {%- set jordan = { name: "Jordan", ini: "JO", tone: "mint", handle: "jordan" } %}
+    {%- set sam = { name: "Sam", ini: "SA", tone: "lilac", handle: "sam" } %}
+    {%- set splitPeople = [{ name: "Maya", ini: "MA", tone: "rose", amount: "₿21,000" }, { name: "Jordan", ini: "JO", tone: "mint", amount: "₿21,000" }, { name: "Sam", ini: "SA", tone: "lilac", amount: "₿21,000" }, { name: "You", ini: "AL", tone: "sand", amount: "₿21,000", you: true }] %}
+    {%- set bars = [{ usd: 40, btc: 70 }, { usd: 65, btc: 30 }, { usd: 25, btc: 55 }, { usd: 80, btc: 45 }, { usd: 50, btc: 20 }] %}
+    <div class="kit-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:2.5rem 1.5rem;margin-top:2rem">
+      {% call phone("light", "", "People") %}{{ app.people([maya, jordan, sam], [maya, jordan, sam]) }}{% endcall %}
+      {% call phone("light", "", "Contact") %}{{ app.contact(maya, [{ dir: "in", label: "Maya sent you", memo: "🍕", time: "Dec 3", amount: "+₿21,000" }, { dir: "out", label: "You sent", memo: "☕", time: "Nov 28", amount: "−₿4,500" }]) }}{% endcall %}
+      {% call phone("light", "", "Send") %}{{ app.composer(maya, "₿21,000", "🍕") }}{% endcall %}
+      {% call phone("light", "", "Review") %}{{ app.review(maya, "₿21,000") }}{% endcall %}
+      {% call phone("light", "", "Success") %}{{ app.success(maya, "₿21,000") }}{% endcall %}
+      {% call phone("light", "", "Split") %}{{ app.split("₿84,000", splitPeople, "even") }}{% endcall %}
+      {% call phone("light", "", "Split, paid") %}{{ app.split("₿84,000", splitPeople, "custom", true) }}{% endcall %}
+      {% call phone("light", "", "Accounts") %}{{ app.accounts("personal", [{ name: "Spending", emoji: "🛍", amount: "₿120 000" }, { name: "Savings", emoji: "🏝", amount: "$250.00" }, { name: "Business", emoji: "💼" }]) }}{% endcall %}
+      {% call phone("light", "", "Managed accounts") %}{{ app.accounts("managed", [{ name: "Mom", emoji: "🌷" }]) }}{% endcall %}
+      {% call phone("light", "", "Join managed") %}{{ app.joinManaged("Alex") }}{% endcall %}
+      {% call phone("dim", "", "Review, dim") %}{{ app.review(maya, "₿21,000") }}{% endcall %}
+      {% call phone("out", "", "Split, lights out") %}{{ app.split("₿84,000", splitPeople, "even", true) }}{% endcall %}
+    </div>
+    <div style="--px:1.4px;max-width:24rem;margin-top:3rem">{{ app.money("December", "₿6,158", bars) }}</div>
+    <p style="margin-top:2rem"><button class="btn btn-quiet" type="button" data-dissolve-test>Dissolve test</button></p>
+    <div data-dissolve-target style="margin-top:1rem;padding:1.25rem;border-radius:var(--r-md);background:var(--surface);color:var(--ink);width:fit-content">Particles start here.</div>
+  </div>
+</section>
+<script type="module">
+  import { dissolve } from "/src/js/home/dissolve.js";
+  const btn = document.querySelector("[data-dissolve-test]");
+  const to = document.querySelector("[data-dissolve-target]");
+  btn?.addEventListener("click", async () => {
+    const el = document.querySelector("#screens .app-review__amount");
+    el.style.opacity = "";
+    const t0 = performance.now();
+    window.__frames = [];
+    let last = t0, id;
+    const tick = (n) => { window.__frames.push(n - last); last = n; id = requestAnimationFrame(tick); };
+    id = requestAnimationFrame(tick);
+    await dissolve(el, { to });
+    cancelAnimationFrame(id);
+    el.style.opacity = "";
+    window.__dissolveDone = true;
+  });
+</script>
+{% endblock %}

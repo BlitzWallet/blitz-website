@@ -1,0 +1,39 @@
+{% import "components/app.njk" as app %}
+{#- Act III. Opens on the Business card (from pos) and fans out. Markup is the
+    finished state (fanned, tiles shown); --p only plays it in on the way. -#}
+<section class="section plate-light accounts" id="accounts" aria-labelledby="accounts-title">
+  <div class="wrap">
+    <h2 id="accounts-title">Give every dollar a job.</h2>
+    <p class="lead accounts__lead">Split your money into accounts for spending, saving or your business. Each one has its own address.</p>
+    <p class="accounts__links">
+      <a class="link" href="/pages/accounts/">About accounts</a>
+      <a class="link" href="/pages/dollar-goals/">About Dollar Goals</a>
+    </p>
+  </div>
+
+  <div class="accounts__stage" data-progress="through">
+    <div class="accounts__fanwrap">
+      <ul class="accounts__fan" role="list">
+        <li class="accounts__card accounts__card--biz" style="--i:0"><span class="accounts__emoji" aria-hidden="true">💼</span><div><p class="accounts__name">Business</p><p class="accounts__bal">₿1,250,000</p><p class="accounts__cur">business.alex@blitzwalletapp.com</p></div></li>
+        <li class="accounts__card accounts__card--spend" style="--i:1"><span class="accounts__emoji" aria-hidden="true">🛍</span><div><p class="accounts__name">Spending</p><p class="accounts__bal">₿84,000</p><p class="accounts__cur">spending.alex@blitzwalletapp.com</p></div></li>
+        <li class="accounts__card accounts__card--save" style="--i:2"><span class="accounts__emoji" aria-hidden="true">🏝</span><div><p class="accounts__name">Savings</p><p class="accounts__bal">$1,240.00</p><p class="accounts__cur">savings.alex@blitzwalletapp.com</p></div></li>
+        <li class="accounts__card accounts__card--managed" style="--i:3"><span class="accounts__emoji" aria-hidden="true">🌷</span><div><p class="accounts__name">Managed · Mom</p><p class="accounts__bal">$300.00</p><p class="accounts__cur">Set up by you</p></div></li>
+      </ul>
+    </div>
+
+    <div class="wrap accounts__tiles">
+      <div class="accounts__tile accounts__goal-tile">
+        <p class="accounts__tilehead">Dollar goals</p>
+        <div class="accounts__ring" role="img" aria-label="Japan goal: $1,240 of $3,000">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="accounts__track" cx="60" cy="60" r="50" pathLength="1" /><circle class="accounts__fill" cx="60" cy="60" r="50" pathLength="1" /></svg>
+          <span class="accounts__ring-emoji" aria-hidden="true">🗾</span>
+        </div>
+        <p class="accounts__goal">Japan</p>
+        <p class="accounts__sub">$1,240 of $3,000</p>
+      </div>
+      <div class="accounts__money" style="--px: 1.3px">
+        {{ app.money("December", "₿6,158", [{ usd: 40, btc: 70 }, { usd: 65, btc: 30 }, { usd: 25, btc: 55 }, { usd: 80, btc: 45 }, { usd: 50, btc: 20 }]) }}
+      </div>
+    </div>
+  </div>
+</section>

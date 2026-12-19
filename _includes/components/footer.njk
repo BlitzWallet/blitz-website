@@ -1,0 +1,31 @@
+{% from "components/ui.njk" import stores %}
+<footer class="site-footer {{ footerPlate or 'plate-theme' }}">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <div class="site-footer__pitch">
+        <h2 class="visually-hidden">Blitz Wallet</h2>
+        <p>Send Bitcoin to friends by name, split the bill, and save in dollars. Free on iOS and Android.</p>
+        {{ stores() }}
+      </div>
+      {%- for col in site.footer %}
+      <nav aria-label="{{ col.title }}">
+        <h2>{{ col.title }}</h2>
+        <ul>
+          {%- for link in col.items %}
+          <li><a href="{{ link.href }}">{{ link.label }}</a></li>
+          {%- endfor %}
+        </ul>
+      </nav>
+      {%- endfor %}
+    </div>
+    <span class="wordmark site-footer__mark" aria-hidden="true"></span>
+    <div class="site-footer__base">
+      <p>&copy; {{ site.year }} Blitz Wallet LLC. All rights reserved.</p>
+      <div class="site-footer__social">
+        <a href="{{ site.links.x }}" rel="noopener">X (Twitter)</a>
+        <a href="{{ site.links.github }}" rel="noopener">GitHub</a>
+        <a href="mailto:support@blitzwalletapp.com">support@blitzwalletapp.com</a>
+      </div>
+    </div>
+  </div>
+</footer>

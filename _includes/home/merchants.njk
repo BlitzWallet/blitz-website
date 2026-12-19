@@ -1,0 +1,67 @@
+{% import "components/app.njk" as app %}
+{#- Act II opens: the address card became a pin; here it lands on the Bitcoin map.
+    Markup is the final state (café card open, paid). merchants.js arms the replay. -#}
+<section class="merchants section plate-light is-open is-paid" id="merchants" data-inview>
+  <div class="wrap">
+    <header class="merchants__head">
+      <h2>Spend it down the street.</h2>
+      <p class="lead">Blitz has a map of places that take Bitcoin. Find one near you, tap Pay, and you're done.</p>
+    </header>
+
+    <div class="merchants__frame">
+      <div class="merchants__bar">
+        <span class="app-round">{{ app.icon("map-pin") }}</span>
+        <p><strong>Bitcoin map</strong><small>Spend with Blitz locally</small></p>
+      </div>
+      <div class="merchants__map">
+        <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <rect width="800" height="500" class="m-ground" />
+          <g class="m-block">
+            <rect x="30" y="30" width="190" height="110" rx="16" /><rect x="260" y="30" width="130" height="110" rx="16" /><rect x="430" y="30" width="170" height="110" rx="16" /><rect x="640" y="30" width="130" height="110" rx="16" />
+            <rect x="30" y="180" width="110" height="130" rx="16" /><rect x="180" y="180" width="210" height="130" rx="16" /><rect x="430" y="180" width="90" height="130" rx="16" /><rect x="560" y="180" width="210" height="130" rx="16" />
+            <rect x="30" y="350" width="230" height="120" rx="16" /><rect x="300" y="350" width="150" height="120" rx="16" /><rect x="490" y="350" width="120" height="120" rx="16" /><rect x="650" y="350" width="120" height="120" rx="16" />
+          </g>
+          <path class="m-park" d="M430 180h90v130h-90z" />
+          <path class="m-river" d="M0 330c120-40 220 30 360 0s260-50 440-10v30c-180-40-300-10-440 20S120 360 0 360z" />
+        </svg>
+        {%- set pins = [[16,26],[34,64],[48,24],[62,60],[76,30],[86,68]] %}
+        {%- for p in pins %}
+        <span class="merchants__pin" style="--x: {{ p[0] }}%; --y: {{ p[1] }}%; --i: {{ loop.index0 }}" aria-hidden="true">₿</span>
+        {%- endfor %}
+        <button class="merchants__pin merchants__pin--cafe" type="button" style="--x: 62%; --y: 60%; --i: 3" aria-controls="merchants-card" aria-expanded="true" data-open>
+          <span class="visually-hidden">Corner Café</span>₿
+        </button>
+
+        <div class="merchants__card" id="merchants-card">
+          <span class="merchants__tile" aria-hidden="true">☕</span>
+          <div class="merchants__info">
+            <h3>Corner Café</h3>
+            <p>Coffee</p>
+          </div>
+          <div class="merchants__actions">
+            <span class="app-pill">Directions</span>
+            <button class="app-pill app-pill--accent merchants__pay" type="button" data-pay>Pay</button>
+          </div>
+          <div class="merchants__done">
+            <span class="merchants__check" aria-hidden="true">{{ app.icon("check") }}</span>
+            <p><strong>Paid Corner Café ₿5,000</strong><small>Done in seconds</small></p>
+            <button class="merchants__again" type="button" data-again>Replay</button>
+          </div>
+        </div>
+      </div>
+      <p class="visually-hidden" aria-live="polite" data-live></p>
+    </div>
+
+    <div class="merchants__shop">
+      <div>
+        <h3>Shop with Bitcoin</h3>
+        <p class="muted">Gift cards, eSIMs, and more</p>
+      </div>
+      <ul class="merchants__strip">
+        <li><span class="app-round">{{ app.icon("gift") }}</span>Gift cards</li>
+        <li><span class="app-round">{{ app.icon("qr") }}</span>eSIMs</li>
+        <li><span class="app-round">{{ app.icon("store") }}</span>And more</li>
+      </ul>
+    </div>
+  </div>
+</section>

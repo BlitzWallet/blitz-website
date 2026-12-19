@@ -6,7 +6,10 @@
 # `netlify dev` serves the source files directly, so edits show up on reload
 # without rebuilding dist/. dist/ is only a copy of these files for deploys.
 [dev]
-  publish = "."
+  framework = "#custom"
+  command = "npx @11ty/eleventy --serve --port 8787 --quiet"
+  targetPort = 8787
+  publish = "dist"
 
 [functions]
   "*" = { timeout = 20 }

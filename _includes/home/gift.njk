@@ -1,0 +1,21 @@
+{#- Section 4: a $25 birthday gift sent as a link. Markup is the finished
+    state (opened and claimed); CSS plays the opening once when seen. -#}
+{% from "components/ui.njk" import words %}
+<section class="gift-sec" id="gift" aria-labelledby="gift-title" data-inview>
+  <div class="wrap gift-sec__grid">
+    <div class="gift-sec__media" data-rise style="--d:2">
+      <div class="giftcard" data-play>
+        <p class="giftcard__link"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6.75 9.25a2.75 2.75 0 0 0 3.9 0l2-2a2.75 2.75 0 0 0-3.9-3.9l-.6.6"/><path d="M9.25 6.75a2.75 2.75 0 0 0-3.9 0l-2 2a2.75 2.75 0 0 0 3.9 3.9l.6-.6"/></svg>blitzwalletapp.com/gift/…</p>
+        <span class="giftcard__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg></span>
+        <p class="giftcard__amount">$25.00</p>
+        <p class="giftcard__note"><span class="giftcard__closed">For Sam, happy birthday</span><span class="giftcard__open">You've received a $25.00 gift!</span></p>
+        <span class="tag giftcard__claimed"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>Claimed by Sam</span>
+      </div>
+      <p class="gift-sec__back"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="8" r="5.75"/><path d="M8 5v3.25l2 1.25"/></svg>If it isn't claimed, you can get your money back.</p>
+    </div>
+    <div class="gift-sec__copy">
+      <h2 class="sec-title" id="gift-title">{{ words("Send a gift with a link.") }} <span class="tone">{{ words("Anyone with the link can claim it.", 5) }}</span></h2>
+      <p class="sec-line" data-rise>Gift Bitcoin with a link, and get it back if it isn't claimed. <a class="text-link" href="/pages/gifts/">Bitcoin gifts</a></p>
+    </div>
+  </div>
+</section>

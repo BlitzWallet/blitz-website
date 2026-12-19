@@ -1,0 +1,218 @@
+@layer sections {
+  .everyone {
+    position: relative;
+    isolation: isolate;
+    padding-block: var(--section);
+    overflow: clip;
+  }
+  /* The dim plate fades in over the light one as you scroll (opacity only). */
+  .everyone__dusk {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: clamp(0, calc((var(--p, 1) - 0.38) / 0.14), 1);
+  }
+  /* Content flips to the dim palette at one threshold (.is-dusk), not per variable. */
+  .everyone.is-dusk .everyone__wrap {
+    --surface: var(--navy-2);
+    --surface-2: var(--navy-3);
+    --ink: var(--white);
+    --muted: var(--navy-muted);
+    --line: var(--navy-line);
+    --link: var(--white);
+    color: var(--ink);
+  }
+  .everyone__wrap {
+    color: var(--ink);
+  }
+  .everyone__head {
+    max-width: 44rem;
+  }
+  .everyone__head .lead {
+    margin-top: 1.25rem;
+    color: var(--muted);
+  }
+  .everyone__grid {
+    display: grid;
+    gap: clamp(2rem, 4vw, 4rem);
+    margin-top: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+  @media (min-width: 961px) {
+    .everyone__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+
+  /* Gift: a text thread, then the claim card */
+  .everyone__gift {
+    display: grid;
+    gap: 1rem;
+  }
+  .everyone__thread {
+    display: grid;
+    gap: 0.5rem;
+    justify-items: start;
+    padding: 1.25rem;
+    border-radius: var(--r-lg);
+    background: var(--surface);
+  }
+  .everyone__bubble {
+    max-width: 85%;
+    padding: 0.625rem 1rem;
+    border-radius: 1.25rem;
+    background: var(--surface-2);
+    font-size: var(--fs-body);
+    line-height: 1.4;
+  }
+  .everyone__bubble--you {
+    background: var(--blue);
+    color: var(--white);
+    border-bottom-left-radius: 0.375rem;
+  }
+  .everyone__link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    max-width: 85%;
+    padding: 0.625rem 1rem 0.625rem 0.625rem;
+    border-radius: var(--r-md);
+    background: var(--surface-2);
+    color: var(--ink);
+    text-align: left;
+    transition: transform var(--dur-3) var(--ease-spring);
+  }
+  .everyone__link:active {
+    transform: scale(0.97);
+  }
+  .everyone__link small {
+    display: block;
+    font-size: var(--fs-tiny);
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+  .everyone__box {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    flex: none;
+    border-radius: var(--r-sm);
+    background: var(--blue);
+  }
+  .everyone__box i {
+    width: 1.5rem;
+    height: 1.25rem;
+    border-radius: 0.25rem;
+    background: var(--white);
+    box-shadow: 0 -0.375rem 0 -0.125rem var(--white);
+  }
+  .everyone__claim {
+    display: grid;
+    gap: 0.75rem;
+    justify-items: center;
+    padding: 1.5rem;
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    text-align: center;
+    transition:
+      opacity var(--dur-4) var(--ease-out),
+      transform var(--dur-4) var(--ease-spring);
+  }
+  .everyone__claim-title {
+    font-size: var(--fs-3);
+    font-weight: 600;
+    line-height: var(--lh-head);
+    letter-spacing: var(--track-3);
+  }
+  .everyone__claim-pill {
+    width: 10rem;
+    font-size: var(--fs-body);
+  }
+  .everyone__fine {
+    font-size: var(--fs-small);
+    color: var(--muted);
+  }
+  /* Armed (JS, motion allowed): the claim card waits for the link to be opened. */
+  .everyone.is-armed:not(.is-claimed) .everyone__claim {
+    opacity: 0;
+    transform: translateY(1rem);
+    pointer-events: none;
+  }
+
+  /* Pool */
+  .everyone__pool {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: center;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border-radius: var(--r-lg);
+    background: var(--surface);
+    text-align: center;
+  }
+  .everyone__pool h3 {
+    font-size: var(--fs-3);
+  }
+  .everyone__ring {
+    position: relative;
+    width: min(14rem, 60vw);
+    aspect-ratio: 1;
+  }
+  .everyone__ring svg {
+    width: 100%;
+    height: 100%;
+    rotate: -90deg;
+    fill: none;
+  }
+  .everyone__ring circle {
+    stroke-width: 14;
+    stroke-linecap: round;
+  }
+  .everyone__track {
+    stroke: var(--surface-2);
+  }
+  .everyone__fill {
+    stroke: var(--blue);
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0.28;
+    transition: stroke-dashoffset 1.4s var(--ease-out);
+  }
+  .everyone.is-armed:not(.was-inview) .everyone__fill {
+    stroke-dashoffset: 1;
+  }
+  .everyone__ring > div {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+  }
+  .everyone__ring strong {
+    font-size: var(--fs-3);
+    font-weight: 600;
+    letter-spacing: var(--track-3);
+  }
+  .everyone__ring span {
+    font-size: var(--fs-small);
+    color: var(--muted);
+  }
+  .everyone__who {
+    display: flex;
+    list-style: none;
+  }
+  .everyone__who li + li {
+    margin-left: -0.5rem;
+  }
+  .everyone__who .avatar {
+    --size: 2.5rem;
+    box-shadow: 0 0 0 3px var(--surface);
+  }
+  .everyone__share {
+    padding: 0.5rem 1rem;
+    border-radius: var(--r-pill);
+    background: var(--surface-2);
+    font-size: var(--fs-small);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+}

@@ -1,0 +1,76 @@
+{% from "components/ui.njk" import phone, avatar %}
+{% import "components/app.njk" as app %}
+{#- Set someone up: yours and theirs, rhyming with the people stage. Markup is the
+    finished step (5); managed.js plays 1 -> 5 once on inview, with Replay. -#}
+<section class="managed plate-light" id="managed" data-progress="through" data-inview>
+  <div class="managed__dusk plate-out" aria-hidden="true"></div>
+  <div class="wrap managed__wrap">
+    <div class="managed__copy">
+      <h2>Set someone up.</h2>
+      <p class="lead">Create a wallet for someone you look after. They can use Blitz without managing a recovery phrase, and you keep the recovery for them.</p>
+      <div class="managed__steps" aria-live="polite">
+        <p style="--at: 1">Open Accounts, choose Managed, and create an account.</p>
+        <p style="--at: 2">Give it a name. Here, Mom.</p>
+        <p style="--at: 3">Have them open Blitz on their phone and choose "Join managed wallet".</p>
+        <p style="--at: 4">They're in, with a wallet of their own.</p>
+        <p style="--at: 5">Set a spending limit. It's a soft budget tracked on their device.</p>
+      </div>
+      <button class="btn btn-quiet btn-sm managed__replay" type="button" data-replay hidden>Replay</button>
+    </div>
+
+    <div class="managed__phones">
+      <div class="managed__yours" role="img" aria-label="Your phone: create a managed account called Mom, then set a spending limit">
+        {% call phone("light", "managed__phone") %}
+          <div class="app-screen managed__layer" style="--at: 1">
+            {{ app.head("Accounts", false) }}
+            <div class="app-seg" role="presentation"><span>Personal</span><span class="is-active">Managed</span></div>
+            <p class="managed__empty">Nobody here yet.</p>
+            <span class="app-pill app-pill--accent managed__cta">Create Managed Account</span>
+          </div>
+          <div class="app-screen managed__layer" style="--at: 2">
+            {{ app.head("Create Managed Account") }}
+            <p class="app-label">Name</p>
+            <div class="app-card managed__field"><span class="app-emoji-disc">🌷</span><strong>Mom</strong></div>
+            <span class="app-pill app-pill--accent managed__cta">Continue</span>
+          </div>
+          <div class="app-screen managed__layer" style="--at: 3">
+            {{ app.head("Mom") }}
+            <div class="managed__qr" aria-hidden="true">{% for i in range(0, 169) %}<i{% if (i * 7 + (i // 13) * 5) % 3 == 0 %} class="on"{% endif %}></i>{% endfor %}</div>
+            <p class="managed__how">Have them open Blitz on their phone and choose "Join managed wallet".</p>
+          </div>
+          <div class="app-screen managed__layer" style="--at: 4">
+            {{ app.head("Accounts", false) }}
+            <div class="app-seg" role="presentation"><span>Personal</span><span class="is-active">Managed</span></div>
+            <div class="app-card app-list"><div class="app-list__row"><span class="app-emoji-disc">🌷</span><span><strong>Mom</strong><small>Joined</small></span></div></div>
+          </div>
+          <div class="app-screen managed__layer" style="--at: 5">
+            {{ app.head("Mom") }}
+            <p class="managed__title">Set a spending limit</p>
+            <p class="managed__sub">Set a monthly spending limit for this account. This is a soft budget tracked on their device.</p>
+            <div class="app-card managed__limit"><span>Monthly limit</span><strong>$300.00</strong></div>
+            <span class="app-pill app-pill--accent managed__cta">Save</span>
+          </div>
+        {% endcall %}
+      </div>
+
+      <div class="managed__theirs" aria-hidden="true">
+        {% call phone("light", "managed__phone") %}
+          <div class="managed__layer managed__layer--join" style="--from: 3">{{ app.joinManaged("Alex") }}</div>
+          <div class="managed__layer managed__layer--join" style="--from: 4">
+            <div class="app-screen app-success">
+              <span class="app-success__check">{{ app.icon("check") }}</span>
+              <p class="app-success__title">Your wallet is ready</p>
+              <span class="app-pill app-pill--accent app-success__done">Open Blitz</span>
+            </div>
+          </div>
+        {% endcall %}
+      </div>
+
+      <div class="managed__inset" aria-hidden="true">
+        <p>Their phone</p>
+        <strong>Join managed wallet</strong>
+        <small>You're joining a wallet that's managed for you.</small>
+      </div>
+    </div>
+  </div>
+</section>

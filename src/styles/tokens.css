@@ -1,0 +1,166 @@
+/* ============================================================================
+   Blitz design tokens (Eleventy layout pages). Legacy pages still use
+   src/assets/styles/index.css until they are migrated.
+   Colours come from the app itself (BlitzWallet app/constants/themes.js).
+   ========================================================================== */
+
+@layer tokens, base, components, sections, utilities;
+
+@layer tokens {
+  :root {
+    /* Raw palette ------------------------------------------------------- */
+    --blue: #0375f6;
+    --blue-deep: #0257be;
+    --white: #ffffff;
+    --ground: #f0f0f2;
+    --ink-raw: #15161a;
+    --grey: #66676e;
+    --grey-line: #e8e8eb;
+    --disc: #eeeef1;
+    --navy: #00254e;
+    --navy-2: #013167;
+    --navy-3: #154173;
+    --navy-line: #1f4a79;
+    --navy-muted: #a6b7ca;
+    --black: #000000;
+    --carbon: #1b1b1b;
+    --carbon-2: #2d2d2d;
+    --carbon-line: #363636;
+    --carbon-muted: #afafaf;
+    --btc: #ffac30;
+    --usd: #60d263;
+    --pastel-blue: #d6e4f5;
+    --pastel-rose: #f1d9d9;
+    --pastel-mint: #d5ebdd;
+    --pastel-sand: #f2e4c9;
+    --pastel-lilac: #e3ddf3;
+    --danger: #b42318;
+
+    /* Type: Poppins only, one fluid scale ------------------------------ */
+    --font: "Poppins", ui-sans-serif, system-ui, sans-serif;
+    --fs-mega: clamp(3.25rem, 0.9rem + 9.4vw, 10.5rem);
+    --fs-1: clamp(2.5rem, 1.25rem + 5vw, 6.25rem);
+    --fs-2: clamp(2rem, 1.3rem + 2.8vw, 4rem);
+    --fs-3: clamp(1.375rem, 1.15rem + 0.9vw, 2rem);
+    --fs-lead: clamp(1.0625rem, 0.98rem + 0.35vw, 1.3125rem);
+    --fs-body: 1rem;
+    --fs-small: 0.875rem;
+    --fs-tiny: 0.75rem;
+    --track-mega: -0.055em;
+    --track-1: -0.045em;
+    --track-2: -0.035em;
+    --track-3: -0.02em;
+    --lh-tight: 0.94;
+    --lh-head: 1.04;
+    --lh-body: 1.6;
+
+    /* Space + layout ---------------------------------------------------- */
+    --gutter: clamp(1.25rem, 4vw, 3rem);
+    --section: clamp(5.5rem, 11vw, 10rem);
+    --wrap: 1320px;
+    --wrap-text: 40rem;
+    --header-h: 4.25rem;
+
+    /* Radius: hierarchy, not one value everywhere ----------------------- */
+    --r-xs: 10px;
+    --r-sm: 16px;
+    --r-md: 24px;
+    --r-lg: 36px;
+    --r-xl: 56px;
+    --r-pill: 999px;
+
+    /* Motion ------------------------------------------------------------ */
+    --dur-1: 120ms;
+    --dur-2: 200ms;
+    --dur-3: 320ms;
+    --dur-4: 480ms;
+    --dur-5: 900ms;
+    --ease-out: cubic-bezier(0.15, 0.5, 0.5, 1);
+    --ease-spring: cubic-bezier(0.4, 1.25, 0.25, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+    /* Download modal (shared legacy component) reads these names. */
+    --color-surface: var(--surface);
+    --color-ink: var(--ink);
+    --color-brand: var(--blue);
+    --primary_color: var(--blue);
+    --lm-text: var(--ink);
+    --lm-backgroundOffset: var(--disc);
+    --radius-pill: var(--r-pill);
+  }
+
+  /* Plates: a section picks one; components only read the semantic vars.
+     .plate-theme follows the visitor's chosen app theme (html[data-theme]). */
+  :root,
+  .plate-light,
+  .plate-white,
+  .plate-theme {
+    --bg: var(--ground);
+    --surface: var(--white);
+    --surface-2: var(--disc);
+    --ink: var(--ink-raw);
+    --muted: var(--grey);
+    --line: var(--grey-line);
+    --accent: var(--blue);
+    --on-accent: var(--white);
+    --link: var(--blue-deep);
+    --glass: rgb(240 240 242 / 0.72);
+    --coin-usd: var(--usd);
+    --coin-btc: var(--btc);
+    color-scheme: light;
+  }
+
+  .plate-white {
+    --bg: var(--white);
+    --surface: var(--ground);
+    --surface-2: var(--disc);
+  }
+
+  :root[data-theme="dim"],
+  :root[data-theme="dim"] .plate-theme,
+  .plate-dim {
+    --bg: var(--navy);
+    --surface: var(--navy-2);
+    --surface-2: var(--navy-3);
+    --ink: var(--white);
+    --muted: var(--navy-muted);
+    --line: var(--navy-line);
+    --accent: var(--blue);
+    --on-accent: var(--white);
+    --link: var(--white);
+    --glass: rgb(0 37 78 / 0.72);
+    color-scheme: dark;
+  }
+
+  :root[data-theme="out"],
+  :root[data-theme="out"] .plate-theme,
+  .plate-out {
+    --bg: var(--black);
+    --surface: var(--carbon);
+    --surface-2: var(--carbon-2);
+    --ink: var(--white);
+    --muted: var(--carbon-muted);
+    --line: var(--carbon-line);
+    --accent: var(--white);
+    --on-accent: var(--black);
+    --link: var(--white);
+    --glass: rgb(0 0 0 / 0.66);
+    --coin-usd: #5a5a5a;
+    --coin-btc: #8c8c8c;
+    color-scheme: dark;
+  }
+
+  .plate-blue {
+    --bg: var(--blue);
+    --surface: rgb(255 255 255 / 0.14);
+    --surface-2: rgb(255 255 255 / 0.22);
+    --ink: var(--white);
+    --muted: rgb(255 255 255 / 0.8);
+    --line: rgb(255 255 255 / 0.24);
+    --accent: var(--white);
+    --on-accent: var(--blue);
+    --link: var(--white);
+    --glass: rgb(3 117 246 / 0.72);
+    color-scheme: dark;
+  }
+}

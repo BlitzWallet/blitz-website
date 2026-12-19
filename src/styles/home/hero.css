@@ -1,0 +1,239 @@
+@layer sections {
+  /* Static layout (no JS, reduced motion): the blue hero, then "Pay anyone
+     by name" with the payment already made. */
+  .hero {
+    --hw: min(17rem, 68vw);
+    position: relative;
+  }
+  .hero .plate-blue {
+    --on-accent: var(--blue-deep);
+  }
+  .hero__blue {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    min-height: 92svh;
+    padding: calc(var(--header-h) + 3rem) var(--gutter) clamp(1.75rem, 5svh, 3.5rem);
+  }
+  .hero__lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    stroke: currentColor;
+    stroke-width: 0.75;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.16;
+    pointer-events: none;
+  }
+  .hero__lines * {
+    vector-effect: non-scaling-stroke;
+  }
+  .hero__copy {
+    position: relative;
+    width: 100%;
+  }
+  .hero__title {
+    font-size: clamp(2.65rem, 1.2rem + 6.6vw, 8rem);
+    font-weight: 500;
+    line-height: 0.98;
+    letter-spacing: -0.05em;
+  }
+  .hero__foot {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: clamp(1.75rem, 4svh, 3rem);
+    padding-top: 1.5rem;
+    border-top: var(--hair);
+  }
+  .hero__lead {
+    max-width: 30rem;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  @media (min-width: 900px) {
+    .hero__foot {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+    }
+  }
+
+  /* Headline words fade in once on load. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__title .w {
+      animation: hero-word 480ms var(--ease-enter) both;
+      animation-delay: calc(120ms + var(--i) * 70ms);
+    }
+    .hero__foot {
+      animation: hero-rise 560ms var(--ease-enter) 380ms both;
+    }
+  }
+  @keyframes hero-word {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      translate: 0 12px;
+    }
+  }
+
+  .hero__m1 {
+    padding: var(--section) var(--gutter) 2.5rem;
+  }
+  .hero__device {
+    position: relative;
+    width: var(--hw);
+    margin: 0 auto;
+    padding-bottom: var(--section);
+  }
+  .hero__phone {
+    --phone-w: var(--hw);
+  }
+  @media (orientation: landscape) and (max-height: 599px) {
+    .hero {
+      --hw: 10rem; /* the whole phone fits a landscape screen */
+    }
+  }
+  .hero__video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  @media (min-width: 900px) {
+    .hero__stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+    }
+    .hero__blue {
+      grid-column: 1 / -1;
+    }
+    .hero__m1 {
+      padding: var(--section) clamp(2rem, 6vw, 6rem) var(--section) var(--gutter);
+    }
+    .hero__device {
+      margin: 0;
+      padding: var(--section) clamp(var(--gutter), 10vw, 11rem) var(--section) 0;
+    }
+  }
+
+  /* Device-aware actions, decided in CSS before first paint. */
+  .cta-desk {
+    display: none !important;
+  }
+  @media (min-width: 768px) {
+    .cta-phone {
+      display: none !important;
+    }
+    .cta-desk {
+      display: inline-flex !important;
+    }
+  }
+
+  /* Choreography. --p (0..1) comes from site.js; --t/--r/--b/--l/--rad from
+     hero.js: Sam Rivera's avatar rect inside the stage. Nothing else moves,
+     so the blue lands exactly on the avatar, fades into it, and the demo plays.
+     Classes from hero.js: is-landed (p >= .5), is-m1 (once). Short screens
+     (landscape phones) keep the static layout; hero.js uses the same query. */
+  @media (prefers-reduced-motion: no-preference) and (min-height: 600px) {
+    .js .hero {
+      --hw: min(56vw, 25svh);
+      height: 230svh;
+    }
+    .js .hero__stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      overflow: clip;
+      display: flex;
+      flex-direction: column;
+      padding-top: calc(var(--header-h) + 1.5rem);
+      --t: 0px;
+      --r: 0px;
+      --b: 0px;
+      --l: 0px;
+      --rad: 0px;
+    }
+    .js .hero__blue {
+      --k: clamp(0, calc(var(--p, 0) / 0.5), 1);
+      --e: calc(var(--k) * var(--k) * (3 - 2 * var(--k)));
+      position: absolute;
+      z-index: 3;
+      inset: 0;
+      grid-column: auto; /* the stage's padding box, not a grid area */
+      min-height: 0;
+      clip-path: inset(
+        calc(var(--t) * var(--e)) calc(var(--r) * var(--e))
+          calc(var(--b) * var(--e)) calc(var(--l) * var(--e)) round
+          calc(var(--rad) * min(1, var(--k) * 2.5))
+      );
+    }
+    .js .hero.is-landed .hero__blue {
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity 240ms var(--ease-ui),
+        visibility 0s 240ms;
+    }
+    .js .hero__copy {
+      opacity: clamp(0, calc(1 - var(--p, 0) / 0.1), 1);
+    }
+    .js .hero__lines {
+      opacity: calc(0.16 * clamp(0, calc(1 - var(--p, 0) / 0.3), 1));
+    }
+    .js .hero__m1 {
+      flex: none;
+      padding: 0 var(--gutter);
+    }
+    .js .hero__m1 .w {
+      opacity: 0;
+      transition: opacity 420ms var(--ease-enter) calc(var(--i) * 55ms);
+    }
+    .js .hero__m1 > :not(h2) {
+      opacity: 0;
+      translate: 0 12px;
+      transition:
+        opacity 520ms var(--ease-enter) 300ms,
+        translate 520ms var(--ease-enter) 300ms;
+    }
+    .js .hero.is-m1 .hero__m1 .w,
+    .js .hero.is-m1 .hero__m1 > * {
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    .js .hero__device {
+      flex: none;
+      margin-top: clamp(1.25rem, 3svh, 2rem);
+      padding: 0;
+    }
+    @media (min-width: 900px) {
+      .js .hero {
+        --hw: min(clamp(17rem, 22vw, 21rem), 38svh);
+      }
+      .js .hero__stage {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        padding: var(--header-h) clamp(var(--gutter), 10vw, 11rem) 0 var(--gutter);
+      }
+      .js .hero__m1 {
+        padding: 0 clamp(2rem, 6vw, 6rem) 0 0;
+      }
+      .js .hero__device {
+        margin: 0;
+      }
+    }
+  }
+}

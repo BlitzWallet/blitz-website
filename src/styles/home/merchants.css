@@ -1,0 +1,261 @@
+@layer sections {
+  .merchants {
+    --px: 1.3px; /* app primitives (.app-round, .app-icon, .app-pill) size from --px */
+    overflow: clip;
+  }
+  .merchants__head {
+    max-width: 44rem;
+  }
+  .merchants__head .lead {
+    margin-top: 1.25rem;
+    color: var(--muted);
+  }
+  .merchants__frame {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    overflow: hidden;
+    border-radius: var(--r-xl);
+    background: var(--surface);
+  }
+  .merchants__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 1rem 1.25rem;
+  }
+  .merchants__bar .app-round {
+    background: var(--bg);
+  }
+  .merchants__bar strong {
+    display: block;
+    font-size: var(--fs-lead);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .merchants__bar small {
+    display: block;
+    font-size: var(--fs-small);
+    color: var(--muted);
+  }
+  .merchants__map {
+    position: relative;
+    aspect-ratio: 1 / 1.05;
+    max-height: 70svh;
+    width: 100%;
+    overflow: hidden;
+  }
+  @media (min-width: 700px) {
+    .merchants__map {
+      aspect-ratio: 16 / 8;
+    }
+  }
+  .merchants__map > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .m-ground {
+    fill: var(--surface-2);
+  }
+  .m-block rect {
+    fill: var(--bg);
+  }
+  .m-park {
+    fill: color-mix(in srgb, var(--usd) 22%, var(--bg));
+  }
+  .m-river {
+    fill: color-mix(in srgb, var(--blue) 18%, var(--surface-2));
+  }
+
+  .merchants__pin {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    translate: -50% -100%;
+    border-radius: 50%;
+    background: var(--blue);
+    color: var(--white);
+    font-size: 1.125rem;
+    font-weight: 600;
+    box-shadow: 0 6px 14px -4px rgb(0 0 0 / 0.35);
+    transform-origin: 50% 100%;
+    transition: scale var(--dur-4) var(--ease-spring) calc(var(--i) * 90ms);
+  }
+  .merchants__pin::after {
+    content: "";
+    position: absolute;
+    top: 88%;
+    left: 50%;
+    width: 0.75rem;
+    height: 0.625rem;
+    translate: -50% 0;
+    background: var(--blue);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+  button.merchants__pin {
+    cursor: pointer;
+    z-index: 1;
+  }
+  /* Armed (JS, motion allowed): pins pop in once the section is seen. */
+  .merchants.is-armed:not(.was-inview) .merchants__pin {
+    scale: 0;
+  }
+
+  .merchants__card {
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.75rem 1rem;
+    align-items: center;
+    max-width: 28rem;
+    padding: 1rem;
+    border-radius: var(--r-md);
+    background: var(--surface);
+    box-shadow: 0 24px 48px -20px rgb(0 0 0 / 0.35);
+    transition:
+      opacity var(--dur-4) var(--ease-out),
+      translate var(--dur-4) var(--ease-spring);
+  }
+  .merchants.is-armed:not(.is-open) .merchants__card {
+    opacity: 0;
+    translate: 0 1rem;
+    pointer-events: none;
+  }
+  .merchants__tile {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: var(--r-sm);
+    background: var(--surface-2);
+    font-size: 1.5rem;
+  }
+  .merchants__info h3 {
+    font-size: var(--fs-lead);
+    letter-spacing: 0;
+  }
+  .merchants__info p {
+    font-size: var(--fs-small);
+    color: var(--muted);
+    line-height: 1.3;
+  }
+  .merchants__actions {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+  .merchants__actions .app-pill {
+    height: 3rem;
+    font-size: var(--fs-body);
+    background: var(--surface-2);
+  }
+  .merchants__actions .app-pill--accent {
+    background: var(--accent);
+    color: var(--on-accent);
+    transition: transform var(--dur-3) var(--ease-spring);
+  }
+  .merchants__actions .app-pill--accent:active {
+    transform: scale(0.96);
+  }
+  /* Paid swaps the actions for the confirmation. */
+  .merchants__done {
+    grid-column: 1 / -1;
+    display: none;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .merchants__done p {
+    flex: 1;
+    line-height: 1.3;
+  }
+  .merchants__done small {
+    display: block;
+    font-size: var(--fs-small);
+    color: var(--muted);
+  }
+  .merchants__check {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--blue);
+    color: var(--white);
+  }
+  .merchants__check .app-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    stroke-width: 2.2;
+  }
+  .merchants__again {
+    padding: 0.5rem 0.875rem;
+    border-radius: var(--r-pill);
+    background: var(--surface-2);
+    font-size: var(--fs-small);
+    font-weight: 500;
+  }
+  .merchants.is-paid .merchants__actions {
+    display: none;
+  }
+  .merchants.is-paid .merchants__done {
+    display: flex;
+  }
+
+  .merchants__shop {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+  .merchants__shop h3 {
+    font-size: var(--fs-3);
+  }
+  .merchants__strip {
+    display: flex;
+    gap: 0.75rem;
+    list-style: none;
+    padding-bottom: 0.5rem;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .merchants__strip::-webkit-scrollbar {
+    display: none;
+  }
+  .merchants__strip li {
+    scroll-snap-align: start;
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 12rem;
+    padding: 0.75rem 1.5rem 0.75rem 0.75rem;
+    border-radius: var(--r-pill);
+    background: var(--surface);
+    font-weight: 500;
+  }
+  .merchants__strip .app-round {
+    background: var(--bg);
+  }
+  @media (min-width: 961px) {
+    .merchants__shop {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+    }
+    .merchants__strip {
+      margin-inline: 0;
+      padding-inline: 0;
+    }
+  }
+}

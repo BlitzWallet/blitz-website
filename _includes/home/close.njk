@@ -1,0 +1,58 @@
+{#- Sections 7-8: there's more, the download close, and the FAQ (mirrors the
+    FAQPage in seo/home-jsonld.njk; technical words are fine from here on). -#}
+{% from "components/ui.njk" import stores, words %}
+{%- set more = [
+  { label: "Hold dollars", note: "Keep part of your money steady in dollars and still pay anywhere Bitcoin works.", href: "/pages/stablecoins/", icon: '<circle cx="10" cy="10" r="7"/><path d="M12.5 7.5c-.4-.9-1.3-1.4-2.5-1.4-1.4 0-2.5.8-2.5 1.9 0 2.6 5 1.3 5 4 0 1.1-1.1 1.9-2.5 1.9-1.3 0-2.2-.6-2.6-1.5M10 4.75v1.4M10 13.9v1.35"/>' },
+  { label: "Your own Blitz address", note: "you@blitzwalletapp.com, so anyone can pay you.", href: "/pages/lightning-address/", icon: '<circle cx="10" cy="10" r="3"/><path d="M13 10v1.25a2.25 2.25 0 0 0 4.5 0V10A7.5 7.5 0 1 0 14 16.1"/>' },
+  { label: "Point of sale", note: "Take payments at your counter, with tips.", href: "/pages/point-of-sale/", icon: '<path d="M3.5 8.5V16a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V8.5M2.5 4.5l1.5-2h12l1.5 2v2a2.25 2.25 0 0 1-4.5 0 2.25 2.25 0 0 1-4.5 0 2.25 2.25 0 0 1-4.5 0z"/><path d="M8 17v-4h4v4"/>' },
+  { label: "Savings goals", note: "Save toward something in dollars.", href: "/pages/dollar-goals/", icon: '<circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="4"/><circle cx="10" cy="10" r="1"/>' },
+  { label: "Accounts", note: "Spending, savings and business, apart.", href: "/pages/accounts/", icon: '<path d="M10 2.5l7.5 4-7.5 4-7.5-4z"/><path d="M2.5 10l7.5 4 7.5-4M2.5 13.5l7.5 4 7.5-4"/>' },
+  { label: "Spending insights", note: "See what came in and what went out each month.", href: "/pages/analytics/", icon: '<path d="M3 17h14M5.5 13.5V10M10 13.5V5.5M14.5 13.5v-6"/>' }
+] -%}
+<section class="more-sec" id="more" aria-labelledby="more-title" data-inview>
+  <div class="wrap">
+    <h2 class="sec-title" id="more-title">{{ words("And there's more.") }} <span class="tone">{{ words("Everything else Blitz does.", 3) }}</span></h2>
+    <ul class="more-sec__grid">
+      {%- for m in more %}
+      <li data-rise style="--d:{{ loop.index0 + 1 }}">
+        <a href="{{ m.href }}">
+          <span class="more-sec__icon"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ m.icon | safe }}</svg></span>
+          <strong>{{ m.label }}</strong>
+          <span>{{ m.note }}</span>
+          <svg class="more-sec__chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="close plate-blue" id="get" aria-labelledby="get-title" data-inview>
+  <div class="wrap">
+    <h2 class="close__title" id="get-title">{{ words("You control your money.") }}</h2>
+    <p class="close__line" data-rise>Blitz is a simple Bitcoin wallet that never holds your money. Free on iOS, Android and the web.</p>
+    <div class="close__actions" data-rise style="--d:2">
+      {{ stores("cta-phone") }}
+      <a class="cta cta--solid cta-desk" href="{{ site.links.web }}">Try the web wallet</a>
+      <a class="cta cta--ghost download-btn cta-desk" href="{{ site.links.download }}">Get the app</a>
+    </div>
+    <p class="close__rails" data-rise style="--d:3">Built on <a href="/pages/spark-wallet/">Spark</a> and <a href="/pages/lightning-wallet/">Lightning</a>, with <a href="/pages/self-custody/">self-custody</a> you can check.</p>
+  </div>
+</section>
+
+<section class="faq-sec" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq-sec__grid">
+    <div>
+      <h2 class="sec-title" id="faq-title">Questions</h2>
+      <p class="faq-sec__more"><a class="text-link" href="/pages/faq/">All questions</a></p>
+    </div>
+    <div class="faq-sec__list">
+      {%- for q in homeFaq %}
+      <details class="faq-sec__item">
+        <summary>{{ q.q }}<span class="faq-sec__sign" aria-hidden="true"></span></summary>
+        <p>{{ q.a }}</p>
+      </details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

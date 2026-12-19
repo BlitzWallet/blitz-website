@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is the **Blitz Wallet** marketing/PR website — a static site with Netlify serverless functions. It serves as the public-facing promotional site for a Bitcoin Lightning wallet app.
+This is the **Blitz Wallet** marketing/PR website — a static site built with Eleventy, plus Netlify serverless functions. It serves as the public-facing promotional site for a Bitcoin Lightning wallet app.
 
 ## Development Commands
 
@@ -12,17 +12,32 @@ This is the **Blitz Wallet** marketing/PR website — a static site with Netlify
 # Install dependencies
 npm install
 
-# Start dev server (netlify dev, serves source files directly; no rebuild needed)
+# Dev server with functions + redirects (netlify dev → Eleventy --serve on 8787)
 npm run dev
 
-# No build step or test suite is configured
+# Eleventy only (no functions), http://localhost:8787
+npm run serve
+
+# Production build → dist/ (sitemap, icons, then eleventy)
+npm run build
 ```
 
-`npm run dev` runs `netlify dev` (http://localhost:8888) with functions and redirects. The `[dev] publish = "."` setting in `netlify.toml` serves the repo root instead of `dist/`.
+No test suite is configured.
 
 ## Architecture
 
-**Stack**: Vanilla HTML/CSS/JavaScript — no frontend framework, no bundler, no TypeScript on the frontend.
+**Stack**: Eleventy 3 static site generator (`eleventy.config.js`) + vanilla CSS/JS. No frontend framework, no bundler, no client-side framework JS.
+
+### Eleventy and the component system
+
+- Every URL keeps its file path (global permalink in `eleventy.config.js`), e.g. `pages/about/index.html` → `/pages/about/`.
+- **Legacy pages** are `.html` files passed through *untemplated* (byte-identical). They still use the old chrome and `src/assets/styles/index.css`.
+- **New/migrated pages** are `.njk` and extend `_includes/layouts/base.njk` (head/SEO meta, header, footer, download modal). Front matter: `title`, `description`, optional `ogImage`, `robots`, `getBar`.
+- Site data (store links, nav, footer columns) lives in `_data/site.js`, the only place to change links.
+- Components: `_includes/components/` (`header`, `footer`, `ui.njk` macros: `phone`, `stores`, `avatar`, `chip`; `app.njk`: coded Blitz app screens).
+- Design system for layout pages: `src/styles/tokens.css` (tokens + theme "plates" built from the app's Light/Dim/Lights out palettes), `base.css`, `components.css`, all in cascade layers. `src/js/site.js`: header, menus, theme (`setTheme`), and the `data-progress` / `data-inview` scroll engine.
+- Homepage is `index.njk`, composed of `_includes/home/<section>.njk` with matching `src/styles/home/<section>.css` and `src/js/home/<section>.js`. The build contract for sections is `docs/plans/2026-12-10-homepage-build-contract.md`.
+- `npm run icons` regenerates `src/js/icons.js` from `data-lucide` usage in `.html`/`.njk`/`.js`.
 
 **Hosting**: Netlify with serverless functions in `/netlify/`. All redirects and routing rules are in `netlify.toml`.
 

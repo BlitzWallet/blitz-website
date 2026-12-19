@@ -1,0 +1,39 @@
+---
+title: "Blitz Wallet — Experience Bitcoin Differently | Bitcoin Payments Wallet"
+description: "Blitz is a simple Bitcoin payments wallet: pay friends by name, split bills, send Bitcoin gifts, collect with pools and your Lightning address, spend at merchants and on gift cards, and hold dollars to pay Bitcoin invoices on Spark and Lightning."
+ogDescription: "Use Bitcoin as money. Pay friends by name, split the bill, send a gift with a link and spend it in real life. A simple Bitcoin payments wallet for iOS, Android and the web."
+getBar: true
+bodyPlate: plate-light
+footerPlate: plate-light
+homeFaq:
+  - q: What is Blitz Wallet?
+    a: Blitz is a Bitcoin and Lightning wallet for iOS, Android, and the web. It uses Spark for payments and also supports on-chain Bitcoin.
+  - q: Who controls my 12-word seed phrase?
+    a: You control your seed phrase; Blitz does not store it. Spark operators co-sign normal Spark transfers. If they go offline, Spark's unilateral exit lets you withdraw to Bitcoin without them, though today it's a technical process.
+  - q: Can I send and receive on-chain Bitcoin?
+    a: Yes. Blitz supports on-chain Bitcoin as well as Lightning payments. The app shows the payment route and any applicable fee before you confirm.
+---
+{% extends "layouts/base.njk" %}
+{% block styles %}
+    <link rel="stylesheet" href="/src/styles/home/home.css" />
+    <link rel="stylesheet" href="/src/styles/home/hero.css" />
+    <link rel="stylesheet" href="/src/styles/home/split.css" />
+    <link rel="stylesheet" href="/src/styles/home/gift.css" />
+    <link rel="stylesheet" href="/src/styles/home/pools.css" />
+    <link rel="stylesheet" href="/src/styles/home/spend.css" />
+    <link rel="stylesheet" href="/src/styles/home/close.css" />
+{% endblock %}
+{% block scripts %}
+    <script src="/src/js/home/hero.js" defer></script>
+    <script src="/src/js/home/split.js" defer></script>
+    <script src="/src/js/home/moments.js" defer></script>
+{% endblock %}
+{% block head %}{% include "seo/home-jsonld.njk" %}{% endblock %}
+{% block content %}
+  {% include "home/hero.njk" %}
+  {% include "home/dinner.njk" %}
+  {% include "home/gift.njk" %}
+  {% include "home/pools.njk" %}
+  {% include "home/spend.njk" %}
+  {% include "home/close.njk" %}
+{% endblock %}

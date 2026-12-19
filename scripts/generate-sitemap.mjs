@@ -75,6 +75,16 @@ const staticPages = [
     priority: "0.80",
   },
   {
+    loc: "/pages/merchants/",
+    file: "pages/merchants/index.njk",
+    priority: "0.80",
+  },
+  {
+    loc: "/pages/gift-cards/",
+    file: "pages/gift-cards/index.njk",
+    priority: "0.80",
+  },
+  {
     loc: "/pages/accounts/",
     file: "pages/accounts/index.html",
     priority: "0.60",

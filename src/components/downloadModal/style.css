@@ -38,6 +38,9 @@
   margin: 0 auto;
   box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.2);
   position: relative;
+  max-height: 100vh;
+  max-height: 100dvh;
+  overflow-y: auto;
 }
 
 .modal-close {

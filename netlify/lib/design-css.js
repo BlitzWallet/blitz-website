@@ -21,35 +21,35 @@ export const designCss = /* css */ `
   :root {
     --color-brand: #0375f6;
     --color-brand-strong: rgba(3, 117, 246, 0.28);
-    --color-green: #44be82;
+    --color-green: #60d263;
     --color-orange: #ffac30;
 
-    --color-ink: #121111;
-    --color-ink-70: rgba(18, 17, 17, 0.68);
-    --color-ink-60: rgba(18, 17, 17, 0.6);
-    --color-ink-45: rgba(18, 17, 17, 0.45);
-    --color-hairline: rgba(18, 17, 17, 0.08);
+    --color-ink: #15161a;
+    --color-ink-70: rgba(21, 22, 26, 0.72);
+    --color-ink-60: #66676e;
+    --color-ink-45: rgba(21, 22, 26, 0.45);
+    --color-hairline: #e8e8eb;
 
-    --color-bg: #fbfaf7;
+    --color-bg: #f0f0f2;
     --color-surface: #ffffff;
-    --color-surface-warm: #f6f4ef;
-    --color-surface-offset: #edebe7;
+    --color-surface-warm: #f0f0f2;
+    --color-surface-offset: #eeeef1;
 
     --color-error-bg: #fef2f2;
     --color-error-border: #fecaca;
-    --color-error-text: #991b1b;
+    --color-error-text: #b42318;
     --color-success: var(--color-green);
 
     --font-sans: "Poppins", "Noto Sans", sans-serif;
-    --radius-card: 8px;
+    --radius-card: 24px;
     --radius-pill: 999px;
 
-    --shadow-card: 0 22px 52px rgba(18, 17, 17, 0.09);
-    --shadow-nav: 0 12px 34px rgba(18, 17, 17, 0.08);
+    --shadow-card: 0 22px 52px rgba(21, 22, 26, 0.09);
+    --shadow-nav: 0 12px 34px rgba(21, 22, 26, 0.08);
     --shadow-btn: 0 12px 24px rgba(0, 0, 0, 0.22);
 
-    --ease-micro: 260ms ease;
-    --ease-spring: cubic-bezier(0.22, 1.18, 0.36, 1);
+    --ease-micro: 200ms cubic-bezier(0.15, 0.5, 0.5, 1);
+    --ease-spring: cubic-bezier(0.4, 1.25, 0.25, 1);
 
     /* Back-compat aliases used throughout the function markup */
     --primary_color: var(--color-brand);

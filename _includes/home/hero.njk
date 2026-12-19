@@ -1,0 +1,38 @@
+{#- Section 1 + 2. The blue hero collapses exactly onto Sam Rivera's avatar
+    in the send demo (hero.js measures it), revealing "Pay anyone by name",
+    then the demo plays. -#}
+{% from "components/ui.njk" import words %}
+<section class="hero" id="hero" data-progress data-getbar-after aria-labelledby="hero-title">
+  <div class="hero__stage plate-white">
+    <div class="hero__blue plate-blue">
+      <svg class="hero__lines" viewBox="0 0 1000 1000" fill="none" aria-hidden="true">
+        <circle cx="760" cy="420" r="120" /><circle cx="760" cy="420" r="240" /><circle cx="760" cy="420" r="380" /><circle cx="760" cy="420" r="540" />
+        <path d="M0 420H1000M760 0V1000" />
+      </svg>
+      <div class="hero__copy">
+        <h1 class="hero__title" id="hero-title">{{ words("Experience Bitcoin differently.") }}</h1>
+        <div class="hero__foot">
+          <p class="hero__lead">Blitz is the Bitcoin payments wallet that lets you use Bitcoin as money: pay friends by name, split the bill, send gifts and spend it in real life.</p>
+          <div class="hero__actions">
+            <a class="cta cta--solid download-btn cta-phone" href="{{ site.links.download }}">Get Blitz</a>
+            <a class="cta cta--solid cta-desk" href="{{ site.links.web }}">Try the web wallet</a>
+            <a class="cta cta--ghost download-btn cta-desk" href="{{ site.links.download }}">Get the app</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__m1">
+      <h2 class="sec-title" id="pay-title">{{ words("Pay anyone by name.") }} <span class="tone">{{ words("It lands in seconds.", 4) }}</span></h2>
+      <p class="sec-line">Pay friends with Bitcoin by name, free between Blitz users. <a class="text-link" href="/learn/send-bitcoin-to-friends/">How to send Bitcoin to friends</a></p>
+    </div>
+
+    <div class="hero__device">
+      <div class="phone phone--bare hero__phone">
+        <div class="phone__screen">
+          <video class="hero__video" src="/src/assets/app_videos/send-it-demo.mp4" poster="/src/assets/app_videos/send-it-demo-poster.jpg" muted playsinline preload="auto" aria-label="Blitz app: paying Sam Rivera $30 by name"></video>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

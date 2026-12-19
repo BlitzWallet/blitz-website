@@ -1,0 +1,43 @@
+{% import "components/app.njk" as app %}
+{#- Spend and Replace. Markup is the final state (refilled, toast shown).
+    replace.js drives the numbers from scroll (desktop) or plays once (mobile). -#}
+<section class="replace plate-light is-done" id="replace" data-progress data-inview>
+  <div class="replace__stage">
+    <div class="wrap replace__grid">
+      <div class="replace__copy">
+        <p class="replace__tag">Spend and Replace</p>
+        <h2>Spend Bitcoin. Keep your stack.</h2>
+        <p class="lead">Each Bitcoin payment you send is replaced by swapping the same amount from your dollar balance.</p>
+        <p class="replace__fine">If your dollar balance is smaller, all of it is swapped. Tiny payments are skipped.</p>
+      </div>
+
+      <div class="replace__scene" role="group" aria-label="Spend and Replace: a ₿5,000 payment is refilled from your dollar balance">
+        <div class="replace__pay" data-pay aria-hidden="true">
+          <span class="replace__pay-tile">☕</span><span><strong>Corner Café</strong><small>Paid ₿5,000</small></span>
+        </div>
+
+        <div class="replace__meter" data-meter="btc">
+          <span class="app-coin" style="background: var(--coin-btc)"><img src="/src/assets/images/bitcoinIcon.png" alt="" width="39" height="39" /></span>
+          <span class="replace__meter-text"><small>Bitcoin</small><strong data-btc>₿120,000</strong></span>
+          <span class="replace__delta" data-delta-btc>+₿5,000</span>
+        </div>
+
+        <div class="replace__stream" data-stream aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+        <div class="replace__meter" data-meter="usd">
+          <span class="app-coin" style="background: var(--coin-usd)"><img src="/src/assets/images/dollarIcon.png" alt="" width="39" height="39" /></span>
+          <span class="replace__meter-text"><small>Dollars</small><strong data-usd>$245.00</strong></span>
+          <span class="replace__delta" data-delta-usd>about −$5.00</span>
+        </div>
+
+        <div class="replace__toast" data-toast>
+          <span class="avatar" data-tone="blue" aria-hidden="true">₿</span>
+          <span><strong>Bitcoin balance refilled</strong><small>Swapped from your dollar balance</small></span>
+        </div>
+        <p class="visually-hidden" aria-live="polite" data-live></p>
+
+        <div class="replace__counter" aria-hidden="true"><span></span></div>
+      </div>
+    </div>
+  </div>
+</section>

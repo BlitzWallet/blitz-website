@@ -1,0 +1,112 @@
+{#- Homepage structured data. FAQ answers come from homeFaq (index.njk) and are also shown on the page. -#}
+<script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://blitzwalletapp.com/#organization",
+            "name": "Blitz Wallet",
+            "url": "https://blitzwalletapp.com/",
+            "logo": "https://blitzwalletapp.com/public/BlitzFull.png",
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "customer support",
+              "email": "support@blitzwalletapp.com",
+              "url": "https://blitzwalletapp.com/pages/contact/"
+            },
+            "sameAs": [
+              "https://github.com/BlitzWallet/BlitzWallet",
+              "https://twitter.com/blitzwalletapp",
+              "https://apps.apple.com/us/app/blitz-wallet/id6476810582",
+              "https://play.google.com/store/apps/details?id=com.blitzwallet"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://blitzwalletapp.com/#website",
+            "url": "https://blitzwalletapp.com/",
+            "name": "Blitz Wallet",
+            "alternateName": ["Blitz", "blitzwalletapp.com"],
+            "publisher": {
+              "@id": "https://blitzwalletapp.com/#organization"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://blitzwalletapp.com/#app",
+            "name": "Blitz Wallet",
+            "operatingSystem": "iOS, Android",
+            "applicationCategory": "FinanceApplication",
+            "url": "https://blitzwalletapp.com/",
+            "description": "Blitz Wallet is a Bitcoin and Lightning wallet built on Spark, with on-chain Bitcoin support. Users hold a 12-word seed phrase that Blitz does not store, and Spark operators co-sign normal transfers.",
+            "keywords": "Bitcoin wallet, Lightning wallet, Spark wallet, Lightning address, Bitcoin gifts, payment links, stablecoin payments, group payments, Bitcoin point of sale",
+            "sameAs": [
+              "https://apps.apple.com/us/app/blitz-wallet/id6476810582",
+              "https://play.google.com/store/apps/details?id=com.blitzwallet",
+              "https://www.spark.money/ecosystem"
+            ],
+            "subjectOf": {
+              "@type": "WebPage",
+              "url": "https://walletscrutiny.com/android/com.blitzwallet/",
+              "name": "WalletScrutiny Android assessment"
+            },
+            "downloadUrl": [
+              "https://apps.apple.com/us/app/blitz-wallet/id6476810582",
+              "https://play.google.com/store/apps/details?id=com.blitzwallet"
+            ],
+            "featureList": [
+              "Pay contacts by name, free between Blitz users",
+              "Split a bill with up to 10 contacts, evenly or custom",
+              "Request payments from one or many contacts",
+              "Bitcoin gifts sent by link, refundable if unclaimed",
+              "Group payment pools with a shared goal",
+              "Lightning address and public profile",
+              "Spend with local merchants on the Bitcoin map",
+              "Gift cards for everyday brands",
+              "Hold dollars and pay any Bitcoin invoice",
+              "Merchant point of sale with items, employees and tips",
+              "Personal and managed accounts",
+              "Dollar savings goals and spending insights",
+              "Light, Dim and Lights out themes",
+              "Open-source Spark recovery tools"
+            ],
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "MobileApplication",
+            "@id": "https://blitzwalletapp.com/#mobile-app",
+            "name": "Blitz Wallet",
+            "applicationCategory": "FinanceApplication",
+            "operatingSystem": "iOS, Android",
+            "url": "https://blitzwalletapp.com/pages/download/",
+            "downloadUrl": [
+              "https://apps.apple.com/us/app/blitz-wallet/id6476810582",
+              "https://play.google.com/store/apps/details?id=com.blitzwallet"
+            ],
+            "isPartOf": { "@id": "https://blitzwalletapp.com/#app" }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://blitzwalletapp.com/#web-app",
+            "name": "Blitz Wallet Web",
+            "applicationCategory": "FinanceApplication",
+            "url": "https://wallet.blitzwalletapp.com/",
+            "isPartOf": { "@id": "https://blitzwalletapp.com/#app" }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://blitzwalletapp.com/#faq",
+            "mainEntity": [
+              {%- for q in homeFaq %}
+              { "@type": "Question", "name": {{ q.q | dump | safe }}, "acceptedAnswer": { "@type": "Answer", "text": {{ q.a | dump | safe }} } }{% if not loop.last %},{% endif %}
+              {%- endfor %}
+            ]
+          }
+        ]
+      }
+    </script>

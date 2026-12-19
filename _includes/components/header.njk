@@ -1,0 +1,74 @@
+{%- set chev -%}
+<svg class="site-nav__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+{%- endset -%}
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <div class="site-header__bar">
+      <a class="site-header__logo" href="/" aria-label="Blitz Wallet home"><span class="wordmark"></span></a>
+      <nav class="site-nav" aria-label="Primary">
+        {%- for item in site.nav %}
+          {%- if item.groups %}
+            <button class="site-nav__link" type="button" popovertarget="features-panel" aria-expanded="false" data-features-toggle>{{ item.label }}{{ chev | safe }}</button>
+          {%- else %}
+            <a class="site-nav__link" href="{{ item.href }}"{% if page.url.startsWith(item.href) %} aria-current="page"{% endif %}>{{ item.label }}</a>
+          {%- endif %}
+        {%- endfor %}
+      </nav>
+      <div class="site-header__actions">
+        <a class="site-header__web" href="{{ site.links.web }}">Web wallet</a>
+        <a class="btn btn-solid btn-sm download-btn" href="{{ site.links.download }}">Get Blitz</a>
+        <button class="menu-toggle" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="menu-sheet" data-menu-open><span></span><span></span></button>
+      </div>
+    </div>
+  </div>
+  {%- for item in site.nav %}{% if item.groups %}
+  <div class="features-panel" id="features-panel" popover>
+    {%- for group in item.groups %}
+    <div>
+      <p class="nav-group">{{ group.title }}</p>
+      {%- for link in group.items %}
+      <a href="{{ link.href }}"><strong>{{ link.label }}</strong><span>{{ link.note }}</span></a>
+      {%- endfor %}
+    </div>
+    {%- endfor %}
+  </div>
+  {%- endif %}{% endfor %}
+</header>
+
+<dialog class="menu-sheet" id="menu-sheet" aria-label="Menu">
+  <div class="menu-sheet__bar">
+    <a class="site-header__logo" href="/" aria-label="Blitz Wallet home"><span class="wordmark"></span></a>
+    <button class="menu-toggle menu-sheet__close" type="button" aria-label="Close menu" data-menu-close>
+      <span style="transform: rotate(45deg)"></span><span style="transform: rotate(-45deg)"></span>
+    </button>
+  </div>
+  <nav class="menu-sheet__body" aria-label="Menu">
+    {%- for item in site.nav %}{% if item.groups %}
+    {#- Open the group holding the current page, else the first one. #}
+    {%- set current = 0 %}
+    {%- for group in item.groups %}{% for link in group.items %}{% if link.href == page.url and link.href != item.href %}{% set current = loop.parent.loop.index0 %}{% endif %}{% endfor %}{% endfor %}
+    {%- for group in item.groups %}
+    <details class="menu-group" name="menu-group"{% if loop.index0 == current %} open{% endif %}>
+      <summary>{{ group.title }}{{ chev | safe }}</summary>
+      <ul>
+        {%- for link in group.items %}{% if link.href != item.href %}
+        <li><a href="{{ link.href }}"{% if link.href == page.url %} aria-current="page"{% endif %}>
+          <span class="menu-group__icon">{% icon link.icon %}</span>
+          <span><strong>{{ link.label }}</strong><small>{{ link.note }}</small></span>
+        </a></li>
+        {%- endif %}{% endfor %}
+      </ul>
+    </details>
+    {%- endfor %}
+    {%- endif %}{% endfor %}
+    <ul class="menu-sheet__primary">
+      {%- for item in site.nav %}
+      <li><a href="{{ item.href }}"{% if page.url.startsWith(item.href) %} aria-current="page"{% endif %}>{% if item.groups %}All {{ item.label | lower }}{% else %}{{ item.label }}{% endif %}</a></li>
+      {%- endfor %}
+    </ul>
+  </nav>
+  <div class="menu-sheet__actions">
+    <a class="cta cta--solid download-btn" href="{{ site.links.download }}">Get Blitz</a>
+    <a class="cta cta--ghost" href="{{ site.links.web }}">Web wallet</a>
+  </div>
+</dialog>

@@ -1,142 +1,207 @@
 # Blitz Wallet Design System
 
-The website has one aesthetic: the **simplistic, minimal, warm-neutral** look of the
-home page (`index.html` / `pages/home/home.css`). **Home is the reference. Everything
-else conforms to it.** When in doubt, open the home page and match it.
+The look is set by the homepage ([`index.njk`](../index.njk)): **quiet, flat, and close to the app.** Large medium-weight headlines with a grey second sentence, hairline-bordered white panels, pill buttons, and coded product UI that plays once when you reach it. Every other page should look like it came from the same place.
 
-Two files hold the system:
+## 1. Principles
+
+1. **The product is the art.** Show a bill being split or a gift being claimed, built in HTML/CSS or as a real app video. No stock photos, decorative gradients or illustration filler.
+2. **Flat.** Separate with hairlines and ground colour, not shadows.
+3. **One idea per section.** One `h2`, one supporting line, one link, one demo.
+4. **Two sentences in a headline.** The first says the feature (ink), the second says the payoff (grey). Never colour a single word.
+5. **Motion explains, once.** The finished state is the markup; motion rewinds and replays it.
+
+## 2. Where it lives
+
+| File | Holds | Loaded by |
+| --- | --- | --- |
+| [`src/styles/tokens.css`](../src/styles/tokens.css) | Colour plates, type scale, space, radius, motion | `base.njk` |
+| [`src/styles/base.css`](../src/styles/base.css) | Reset, element defaults, `.wrap`, `.section`, `.lead`, `.muted`, `.visually-hidden` | `base.njk` |
+| [`src/styles/components.css`](../src/styles/components.css) | Header and mobile menu, footer, `.cta`, `--hair` / `--r-card` / `--tone` / easings, store buttons, phone frame, avatar, chip, download bar, app screens, `.btn` | `base.njk` |
+| [`src/styles/home/home.css`](../src/styles/home/home.css) | The homepage look: `.sec-title`, `.sec-line`, `.text-link`, `.tag`, entrances | `index.njk` only |
+| `src/styles/home/<section>.css` | One file per section | `index.njk` |
+
+**Carrying the look to another page:** extend `layouts/base.njk` and link `/src/styles/home/home.css` in `{% block styles %}`. When a second page depends on it, move those primitives into `components.css`.
+
+Cascade layers, in order: `tokens, base, components, sections, utilities`. Page and section CSS goes in `@layer sections`, with class names prefixed by the section (`.pool__ring`).
+
+## 3. Colour
+
+### Plates
+
+A section picks one plate; everything inside reads only the semantic variables.
+
+| Variable | `plate-light` | `plate-white` | `plate-dim` | `plate-out` | `plate-blue` |
+| --- | --- | --- | --- | --- | --- |
+| `--bg` | `#F0F0F2` | `#FFFFFF` | `#00254E` | `#000000` | `#0375F6` |
+| `--surface` | `#FFFFFF` | `#F0F0F2` | `#013167` | `#1B1B1B` | white 14% |
+| `--surface-2` | `#EEEEF1` | `#EEEEF1` | `#154173` | `#2D2D2D` | white 22% |
+| `--ink` | `#15161A` | `#15161A` | white | white | white |
+| `--muted` | `#66676E` | `#66676E` | `#A6B7CA` | `#AFAFAF` | white 80% |
+| `--line` | `#E8E8EB` | `#E8E8EB` | `#1F4A79` | `#363636` | white 24% |
+| `--accent` / `--on-accent` | blue / white | blue / white | blue / white | white / black | white / blue |
+
+Also: `--link`, `--glass`, `--coin-usd`, `--coin-btc`. `plate-theme` follows the visitor's app theme (`html[data-theme]`, set by `setTheme()` in `site.js`).
+
+On a blue plate, set `--on-accent: var(--blue-deep)` so button text stays readable (the hero and closing section do this).
+
+### How the homepage uses them
+
+The homepage is fixed light (`bodyPlate` and `footerPlate: plate-light`). Its rhythm:
+
+| Beat | Ground | Job |
+| --- | --- | --- |
+| Hero | Blue, collapsing into White | The one loud opening |
+| Feature | `#F6F6F8` recessed, or White | Alternate so neighbours never match |
+| One feature | `plate-dim` | A single break from light (Pools) |
+| Close | `plate-blue` | The second loud moment |
+| FAQ | White | Plain reference |
+
+Use blue as a full ground at most twice per page: opening and close. Elsewhere it marks actions, progress, "paid" and "claimed".
+
+### Homepage greys without a token
+
+These are literals in the section CSS today. Reuse these values exactly; turn them into tokens when a second page needs them (they don't follow themes).
+
+| Value | Use |
+| --- | --- |
+| `#F6F6F8` | Recessed section ground, or a media well inside a white section |
+| `#F3F3F5` | Inset control track, link pill |
+| `#E4E4E7` | 1px dividers in a tiled grid |
+| `#DCDCDF` | Hairline colour (via `--hair`) |
+| `#FAFAFB` | Hover on a white tile |
+
+Raw palette variables (`--btc`, `--usd`, `--pastel-*`) carry meaning only: coins, people, categories.
+
+## 4. Type
+
+Poppins only, weights 400 / 500 / 600. **Headlines are 500**; `base.css` defaults headings to 600, so use the classes below.
+
+| Role | Class | Size | Weight | Tracking / leading |
+| --- | --- | --- | --- | --- |
+| Hero `h1` | `.hero__title` | `clamp(2.65rem, 1.2rem + 6.6vw, 8rem)` | 500 | -0.05em / 0.98 |
+| Closing statement | `.close__title` | `clamp(2.65rem, 1.4rem + 5.4vw, 6.5rem)` | 500 | -0.05em / 1 |
+| Section `h2` | `.sec-title` | `clamp(2rem, 1.25rem + 3vw, 3.5rem)`; `1.75rem` under 480px | 500 | -0.035em / 1.06 |
+| Card `h3` | — | `1.25rem` | 500 | -0.02em |
+| Supporting line | `.sec-line` | `1rem`, max `32rem`, `--muted` | 400 | 1.6 |
+| Card text | — | `0.875–0.9375rem`, `--muted` | 400 | 1.5 |
+| Meta / labels | — | `0.75–0.8125rem` | 400 | — |
+| Big number | — | `2–4.25rem` | 500 | -0.03 to -0.045em, `tabular-nums` |
+
+The grey second sentence is `.tone` inside `.sec-title`. It's for large text only: its contrast is too low for body copy.
+
+The `--fs-*` scale in `tokens.css` still serves older `.njk` pages; on new work prefer the sizes above.
+
+## 5. Space, shape, depth
+
+- **Width:** `.wrap` (`--wrap` 1320px plus `--gutter`).
+- **Section padding:** `var(--section)`.
+- **Head to content:** `clamp(2.5rem, 5vw, 4rem)`.
+- **Line under a headline:** `1.25rem`.
+- **Columns:** stack by default; split at 900–1024px, usually `5fr 7fr` (or reversed).
+- **Radius:** panels and cards `--r-card` (24px); inner tiles 14–22px; pills `--r-pill`. A nested art well uses `calc(var(--r-card) - 0.75rem)`.
+- **Hairline:** `border: var(--hair)` (0.5px; becomes `--line` on dark and blue plates). `components.css` defines `--hair`, `--r-card`, `--tone`, `--ease-enter` and `--ease-ui`.
+- **Shadow:** none on panels. Only things that float or are physical: the phone frame, header menu, chips and download bar.
+
+## 6. Components
+
+### Section head
+
+```njk
+{% from "components/ui.njk" import words %}
+<section class="my-sec" aria-labelledby="x-title" data-inview>
+  <div class="wrap">
+    <h2 class="sec-title" id="x-title">{{ words("Split the bill.") }} <span class="tone">{{ words("Everyone gets a request.", 3) }}</span></h2>
+    <p class="sec-line" data-rise>One plain sentence. <a class="text-link" href="/learn/…">How it works</a></p>
+  </div>
+</section>
+```
+
+The second argument of `words()` is the number of words before it, so the fade continues in order. Centre the head for a wide panel; left-align it when the demo sits beside it.
+
+### Buttons and links
+
+| Use | Class |
+| --- | --- |
+| Primary action | `.cta.cta--solid` |
+| Secondary action | `.cta.cta--ghost` |
+| Navigation ("Bitcoin pools") | `.text-link` |
+| Header and download bar only | `.btn.btn-solid.btn-sm` |
+| App Store / Google Play | `stores()` macro |
+
+`.cta` is flat: 48px pill, no lift, no shadow. `.btn` (spring press, three variants) predates the homepage and is still used by the header, merchants, gift cards and design kit; don't add new uses in page content.
+
+Add `download-btn` to anything that should open the download modal (desktop) or store (mobile). For device-specific actions use `.cta-phone` / `.cta-desk` (from `hero.css`; move to `home.css` if another page needs them). No arrows in button text.
+
+### Panels and cards
+
+White or `--surface`, `var(--hair)`, `var(--r-card)`, no shadow.
+
+- **Split panel** (`.bill`): input on the left, live result on the right, one hairline between.
+- **Art-over-words card** (`.spend-card`): recessed card, white art well on top, `h3`, line, `.text-link`.
+- **Tiled grid** (`.more-sec__grid`): one rounded frame, 1px gaps, a whole tile is the link, chevron top right.
+- **Object card** (`.giftcard`, `.pool`): the thing itself, centred, amount large.
+- **FAQ** (`.faq-sec`): heading left, native `<details>` with hairlines right.
+
+### Small pieces
+
+- `.tag`: icon plus short label ("Dinner at Lupa", "Claimed by Sam").
+- Segmented control: pill track, buttons with `aria-pressed`, active one white with a hairline.
+- Progress: 4px pill bar or a ring, blue on `--surface-2`, always with the numbers in text.
+- Macros in `components/ui.njk`: `phone(plate, class, label)`, `avatar(initials, tone)`, `chip(initials, title, sub, tone)`, `stores()`. App screens are in `components/app.njk`.
+- **Phone:** `.phone.phone--bare` (screen only, soft shadow) with a real app video and poster, as in the hero.
+
+### Icons
+
+Inline SVG, outline, `stroke="currentColor"`, width 1.4–1.6 (1.8 for small checks), 16 or 20 viewBox, `aria-hidden="true"`.
+
+## 7. Motion
+
+| Behaviour | How |
+| --- | --- |
+| Headline words fade in | `words()` inside a `[data-inview]` section |
+| Elements rise 12px | `data-rise`, stagger with `style="--d:2"` |
+| A demo plays once | `data-play` gets `.is-played`; `data-count` counts up (`moments.js`) |
+| Scroll-driven scene | `data-progress` writes `--p` (0–1); used by the hero only |
+
+- Entrances: `--ease-enter` `cubic-bezier(0.22, 1, 0.36, 1)`, 420–520ms.
+- UI state changes: `--ease-ui` `cubic-bezier(0.4, 0, 0.2, 1)`, 160–200ms. Panel demos run longer (bar 600ms, ring 1400ms).
+- Gate with `prefers-reduced-motion: no-preference` and `.js`, so without either the finished state shows.
+- Nothing loops. Nothing runs off screen.
+- One scroll-driven scene per page. It needs a static layout for reduced motion and short screens.
+
+## 8. Writing
+
+- Plain, warm, specific: real names, real amounts (`$96.00`, "Lake house weekend").
+- Sentence case. No all-caps eyebrows, no 01/02/03 unless it is a real sequence.
+- No "seamless", "revolutionary", "unlock", "empower", "effortless".
+- Save protocol words (Spark, Lightning, self-custody) for the close and FAQ.
+- Claim only what the app does. The verified list is in the [build contract](plans/2026-12-10-homepage-build-contract.md#writing-rules).
+
+## 9. Accessibility
+
+- One `h1` per page, one `h2` per section.
+- Real buttons for actions, links for navigation; keep the focus ring from `base.css`.
+- Demos work by keyboard; decorative art is `aria-hidden`, meaningful art has a label.
+- Text contrast at least 4.5:1 (3:1 for large headlines).
+- No horizontal overflow at 375px.
+
+## 10. Legacy pages and Netlify functions
+
+Legacy `.html` pages and the `/u/`, `/gift/`, `/pools/` functions **do not have the homepage look yet**. They use:
 
 | File | Purpose |
 | --- | --- |
-| [`src/assets/styles/index.css`](../src/assets/styles/index.css) | Design tokens (`:root`) + minimal base element styles |
-| [`src/assets/styles/components.css`](../src/assets/styles/components.css) | Reusable component primitives (buttons, spinner, error box, loader, toast) |
+| [`src/assets/styles/index.css`](../src/assets/styles/index.css) | Tokens (`--color-*`, light palette mirrored from `tokens.css`) |
+| [`src/assets/styles/components.css`](../src/assets/styles/components.css) | `.btn-primary`, `.btn-secondary`, `.spinner`, `.loading-screen`, `.error-box`, `.overlay-backdrop` |
+| [`netlify/lib/design-css.js`](../netlify/lib/design-css.js) | The same tokens and primitives as a string for the functions |
 
-Serverless functions can't `<link>` these, so the same tokens + primitives are
-exported as a string from [`netlify/lib/design-css.js`](../netlify/lib/design-css.js)
-and injected into each function's `<style>` block. **Keep the two in sync** — if you
-change a token or primitive here, mirror it there.
+Keep those three in sync. On these pages use their tokens, not literals. Every failed fetch shows `.error-box`; notifications use the overlay, never `alert()`.
 
-## The rule
+When migrating one, rebuild it as `.njk` with the sections above. Don't mix the two class systems on one page.
 
-**Never hardcode a color, spacing, radius, shadow, or duration that a token exists
-for.** If you're typing `#0375f6`, `#fbfaf7`, `rgba(18,17,17,…)`, `8px`, `999px`, or
-`260ms`, use the token instead. If no token fits, add one to `index.css` (and
-`design-css.js`) rather than inventing a local literal — that's how fragmentation
-started.
+## Known gaps
 
-## Tokens
-
-### Color
-
-| Token | Value | Use |
-| --- | --- | --- |
-| `--color-brand` | `#0375f6` | Primary accent, links, active states, primary buttons |
-| `--color-brand-strong` | `rgba(3,117,246,0.28)` | Primary button hover shadow |
-| `--color-green` | `#44be82` | Success / secondary accent |
-| `--color-orange` | `#ffac30` | BTC token accent |
-| `--color-ink` | `#121111` | Primary text |
-| `--color-ink-70` | `rgba(18,17,17,0.68)` | Nav links, strong secondary text |
-| `--color-ink-60` | `rgba(18,17,17,0.60)` | Body copy |
-| `--color-ink-45` | `rgba(18,17,17,0.45)` | Muted / meta text |
-| `--color-hairline` | `rgba(18,17,17,0.08)` | 1px card borders |
-| `--color-bg` | `#fbfaf7` | Page background |
-| `--color-surface` | `#ffffff` | Cards / panels |
-| `--color-surface-warm` | `#f6f4ef` | Footer, subtle sections |
-| `--color-surface-offset` | `#edebe7` | Chips, offsets, borders |
-| `--color-error-bg` / `-border` / `-text` | `#fef2f2` / `#fecaca` / `#991b1b` | Error box only |
-
-**Surfaces:** page = `--color-bg`; cards on the page = `--color-surface`; a section
-that needs to recede = `--color-surface-warm`; small chips/offsets =
-`--color-surface-offset`. **Ink:** headings/primary text = `--color-ink`; supporting
-copy steps down the ramp (`-70` → `-60` → `-45`).
-
-### Type, spacing, radius, shadow, motion
-
-| Token | Value | Use |
-| --- | --- | --- |
-| `--font-sans` | `"Poppins", sans-serif` | Everything (loaded by `font-loader.js`) |
-| `--fs-hero` / `--fs-h2` | `clamp(4.1rem,8.4vw,5rem)` / `clamp(2.75rem,6vw,4.9rem)` | Display headings |
-| `--fs-lead` / `--fs-body` / `--fs-label` | `1.15rem` / `1rem` / `0.85rem` | Copy sizes |
-| `--space-section` | `clamp(5rem,9vw,8rem)` | Section vertical padding |
-| `--space-gutter` | `2rem` (→ `1rem` under 680px) | Horizontal gutter |
-| `--container-max` | `1120px` | Content max-width |
-| `--radius-card` / `--radius-pill` | `8px` / `999px` | Cards & panels / buttons, pills & badges |
-| `--shadow-card` / `--shadow-nav` / `--shadow-btn` | (see file) | Cards / nav / buttons |
-| `--ease-micro` | `260ms ease` | Buttons, hovers, micro-interactions |
-| `--ease-spring` | `cubic-bezier(0.22,1.18,0.36,1)` | Signature moments (word rotate, etc.) |
-
-Legacy aliases (`--primary_color`, `--lm-background`, `--lm-text`, …) still resolve to
-the semantic tokens so existing CSS keeps working. Prefer the semantic names in new or
-updated code.
-
-## Primitives
-
-### Buttons
-
-```html
-<button class="btn-primary">Download the app</button>
-<button class="btn-secondary">Learn more</button>
-```
-
-Solid Blitz-blue primary with a `translateY(-2px)` lift on hover; brand-outline
-secondary for light surfaces. All buttons use the pill radius shared by the Home and
-About references. Do **not** rebuild buttons per page and do **not** use a
-blue→green gradient (that variant is retired). The home hero ships its own over-dark
-`.btn-secondary` for placement on dark elements — that's the only sanctioned override.
-
-### Spinner
-
-```html
-<div class="spinner"></div>
-<div class="spinner" style="--spinner-size: 32px"></div>
-```
-
-One spinner. Size with `--spinner-size` (default 40px). There is exactly one
-`@keyframes spin`.
-
-### Full-screen loader
-
-```html
-<div class="loading-screen">
-  <div class="loading-screen-content">
-    <img class="loading-wordmark" src="/public/…/wordmark.svg" alt="Blitz Wallet" />
-    <div class="spinner"></div>
-    <div class="loading-copy"><p>Loading…</p></div>
-  </div>
-</div>
-```
-
-### Error box
-
-```html
-<div class="error-box">
-  <h2>Gift Not Found</h2>
-  <p>This gift doesn't exist or has already been claimed.</p>
-</div>
-```
-
-Every failure/not-found state uses this. Every fetch that can fail must render it —
-never silently fall back to an empty page.
-
-### Toast / overlay
-
-```html
-<div class="overlay-backdrop">          <!-- add .active to show -->
-  <div class="overlay-card">
-    <div class="overlay-title">Copied!</div>
-    <div class="overlay-body">Payment link copied to your clipboard.</div>
-    <button class="btn-primary">OK</button>
-  </div>
-</div>
-```
-
-This is the **only** notification mechanism. Do not use native `alert()` and do not
-signal by swapping a button's text.
-
-## Out of scope (follow-up)
-
-- The 16 per-article blog stylesheets (`pages/blog/*/style.css`) and
-  `masterBlogTheme.css` still carry local literals; migrate them in a later pass.
-  `masterBlogTheme.css` also references stale modal selectors (`.modal`,
-  `.modalContainer.active`) that no longer match the real download modal.
-- No dark mode yet; tokens are structured so a `[data-theme]` layer can be added later.
+- `.sec-title`, `.sec-line`, `.text-link` and `.tag` still live in `home/home.css`, not the shared stylesheet.
+- The greys in section 3 aren't tokens, so `#F6F6F8` sections don't follow Dim or Lights out.
+- Merchants, gift cards and the design kit still use the earlier 600-weight, `.btn` style.
+- `index.njk` uses `hero`, `dinner`, `gift`, `pools`, `spend` and `close`. The other files in `_includes/home/` (and their CSS and JS) are from an earlier version; don't copy their styling.

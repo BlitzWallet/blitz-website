@@ -1,0 +1,258 @@
+@layer sections {
+  .pos {
+    padding-block: var(--section);
+    overflow: clip;
+  }
+  .pos__wrap {
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: center;
+  }
+  .pos__copy .lead {
+    margin-top: 1.25rem;
+    color: var(--muted);
+  }
+  .pos__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: 2rem;
+  }
+  @media (min-width: 961px) {
+    .pos__wrap {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    }
+  }
+
+  .pos__stage {
+    display: grid;
+    gap: 1rem;
+    justify-items: center;
+    perspective: 1600px;
+  }
+  /* Tablet: landscape on desktop, a portrait phone-width frame on mobile. */
+  .pos__tablet {
+    --k: 1;
+    width: min(100%, 22rem);
+    aspect-ratio: 3 / 4;
+    padding: 0.875rem;
+    border-radius: var(--r-lg);
+    background: #0e0f12;
+    box-shadow:
+      inset 0 0 0 1.5px #3a3b40,
+      0 50px 100px -40px rgb(0 0 0 / 0.4);
+    backface-visibility: hidden;
+  }
+  @media (min-width: 700px) {
+    .pos__tablet {
+      width: min(100%, 38rem);
+      aspect-ratio: 4 / 3;
+      padding: 1.125rem;
+      border-radius: var(--r-xl);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pos__tablet {
+      --k: clamp(0, calc(var(--p, 1) / 0.25), 1);
+      transform: rotateY(calc((1 - var(--k)) * 180deg));
+    }
+  }
+  .pos__screen {
+    container-type: inline-size;
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    border-radius: calc(var(--r-lg) - 0.5rem);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+  }
+  .pos__screen > * {
+    --u: calc(100cqi / 100); /* 1u = 1% of the tablet width */
+  }
+  .pos__bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: calc(var(--u) * 3.5) calc(var(--u) * 5);
+    font-size: calc(var(--u) * 4);
+  }
+  .pos__bar strong {
+    font-weight: 600;
+  }
+  .pos__bar span {
+    color: var(--muted);
+  }
+
+  .pos__layer {
+    --o: clamp(0, calc((var(--p, 1) - var(--s)) / 0.04), 1) * clamp(0, calc((var(--e) + 0.04 - var(--p, 1)) / 0.04), 1);
+    position: absolute;
+    inset: calc(var(--u) * 12) 0 0;
+    display: grid;
+    align-content: start;
+    gap: calc(var(--u) * 4);
+    padding: 0 calc(var(--u) * 5) calc(var(--u) * 5);
+    opacity: calc(var(--o));
+    font-size: calc(var(--u) * 4);
+  }
+  .pos__items {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: calc(var(--u) * 3);
+    list-style: none;
+  }
+  .pos__items li {
+    display: grid;
+    justify-items: center;
+    gap: calc(var(--u) * 1);
+    padding: calc(var(--u) * 4) calc(var(--u) * 2);
+    border-radius: calc(var(--u) * 4);
+    background: var(--surface);
+    box-shadow: inset 0 0 0 calc(var(--u) * 0.4) transparent;
+    text-align: center;
+  }
+  .pos__items li.is-in {
+    box-shadow: inset 0 0 0 calc(var(--u) * 0.6) var(--blue);
+  }
+  .pos__items span {
+    font-size: calc(var(--u) * 9);
+    line-height: 1.1;
+  }
+  .pos__items strong {
+    font-size: calc(var(--u) * 3.6);
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .pos__items small {
+    font-size: calc(var(--u) * 3.6);
+    color: var(--muted);
+  }
+  .pos__total {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--u) * 3);
+    padding: calc(var(--u) * 3) calc(var(--u) * 3) calc(var(--u) * 3) calc(var(--u) * 5);
+    border-radius: var(--r-pill);
+    background: var(--surface);
+  }
+  .pos__total span:first-child {
+    color: var(--muted);
+  }
+  .pos__total strong {
+    flex: 1;
+    font-size: calc(var(--u) * 6);
+    font-weight: 500;
+  }
+  .pos__total .app-pill {
+    --px: calc(var(--u) * 0.26);
+    padding-inline: calc(var(--u) * 6);
+    font-size: calc(var(--u) * 4);
+  }
+  .pos__layer--qr,
+  .pos__layer--paid {
+    justify-items: center;
+    text-align: center;
+  }
+  .pos__qr {
+    display: grid;
+    grid-template-columns: repeat(21, 1fr);
+    width: calc(var(--u) * 40);
+    aspect-ratio: 1;
+    padding: calc(var(--u) * 2.5);
+    border-radius: calc(var(--u) * 3);
+    background: var(--white);
+  }
+  .pos__qr i,
+  .pos__qr b {
+    display: block;
+  }
+  .pos__qr i {
+    background: var(--ink-raw);
+  }
+  .pos__layer p strong {
+    display: block;
+    font-size: calc(var(--u) * 6);
+    font-weight: 600;
+  }
+  .pos__layer p small {
+    display: block;
+    color: var(--muted);
+  }
+  .pos__check {
+    display: grid;
+    place-items: center;
+    width: calc(var(--u) * 16);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--blue);
+    color: var(--white);
+  }
+  .pos__check .app-icon {
+    width: 55%;
+    height: 55%;
+    stroke-width: 2.2;
+  }
+  .pos__tip {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--u) * 2.5);
+    padding: calc(var(--u) * 2) calc(var(--u) * 4) calc(var(--u) * 2) calc(var(--u) * 2);
+    border-radius: var(--r-pill);
+    background: var(--surface);
+  }
+  .pos__tip .avatar {
+    --size: calc(var(--u) * 8);
+  }
+  .pos__tip span {
+    color: var(--muted);
+    padding-left: calc(var(--u) * 2);
+  }
+  .pos__tip em {
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  /* Seam out: the day's sales land in a Business card. */
+  .pos__sales {
+    --k: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    width: min(100%, 22rem);
+    padding: 1rem 1.25rem;
+    border-radius: var(--r-md);
+    background: var(--surface);
+    box-shadow: 0 24px 48px -28px rgb(0 0 0 / 0.35);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pos__sales {
+      --k: clamp(0, calc((var(--p, 1) - 0.62) / 0.2), 1);
+      opacity: var(--k);
+      translate: 0 calc((1 - var(--k)) * -3rem);
+    }
+  }
+  .pos__sales-emoji {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: var(--surface-2);
+    font-size: 1.375rem;
+  }
+  .pos__sales p {
+    flex: 1;
+    line-height: 1.25;
+  }
+  .pos__sales small {
+    display: block;
+    font-size: var(--fs-small);
+    color: var(--muted);
+  }
+  .pos__sales em {
+    font-style: normal;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+}

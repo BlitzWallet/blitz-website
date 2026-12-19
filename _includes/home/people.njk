@@ -1,0 +1,103 @@
+{% from "components/ui.njk" import phone, chip %}
+{% import "components/app.njk" as app %}
+{#- Act I: pay by name, then split. One phone stays pinned in the middle while
+    the headline (left) and the detail (right) change beside it, like the real
+    send flow advancing screen by screen.
+    Markup is the final, readable state: a stacked sequence of seven beats.
+    people.js adds .is-armed (motion allowed), pins one stage and marks the beat
+    matching --p with .is-on. --s/--e are each beat's scroll range. -#}
+{%- set maya = { name: "Maya", ini: "MA", tone: "rose", handle: "maya" } -%}
+{%- set jordan = { name: "Jordan", ini: "JO", tone: "mint", handle: "jordan" } -%}
+{%- set sam = { name: "Sam", ini: "SA", tone: "lilac", handle: "sam" } -%}
+{%- set friends = [maya, jordan, sam] -%}
+<section class="people plate-light" id="people" data-progress data-inview data-getbar-after>
+  <div class="people__stage">
+    <div class="people__beats">
+
+      <article class="people__beat" data-beat="0" style="--s: -1; --e: 0.13">
+        <div class="people__device" aria-hidden="true">
+          {% call phone("light", "people__phone") %}{{ app.people(friends, friends) }}{% endcall %}
+        </div>
+        <div class="people__cap">
+          <h2 class="people__h">Pay friends by name.</h2>
+          <p class="people__body">No addresses. Pick a person, like you'd text them.</p>
+        </div>
+      </article>
+
+      <article class="people__beat" data-beat="1" style="--s: 0.13; --e: 0.26">
+        <div class="people__device" aria-hidden="true">
+          {% call phone("light", "people__phone") %}{{ app.contact(maya, [
+            { day: "Today", dir: "in", label: "Maya sent you", memo: "🍕", time: "8:55 PM", amount: "+₿21 000" },
+            { day: "Yesterday", dir: "out", label: "You paid Maya", memo: "☕", time: "9:12 AM", amount: "-₿4 500" },
+            { day: "Dec 8", dir: "out", label: "You paid Maya", memo: "🎟", time: "7:44 PM", amount: "-₿30 000" },
+            { day: "Dec 8", dir: "in", label: "Maya sent you", memo: "🛒", time: "6:02 PM", amount: "+₿12 000" }
+          ]) }}{% endcall %}
+        </div>
+        <div class="people__cap">
+          <p class="people__h">Every payment, in one conversation.</p>
+          <p class="people__body">Maya's page keeps your history together: what she sent, what you sent, and what each one was for.</p>
+        </div>
+      </article>
+
+      <article class="people__beat" data-beat="2" style="--s: 0.26; --e: 0.39">
+        <div class="people__device" aria-hidden="true">
+          {% call phone("light", "people__phone") %}{{ app.composer(maya, "₿21 000", "🍕") }}{% endcall %}
+        </div>
+        <div class="people__cap">
+          <p class="people__h">Say what it's for.</p>
+          <p class="people__body">Pay Maya ₿21 000 for 🍕. Type a note or tap an emoji, the way you'd text it.</p>
+        </div>
+      </article>
+
+      <article class="people__beat" data-beat="3" style="--s: 0.39; --e: 0.52">
+        <div class="people__device" aria-hidden="true">
+          {% call phone("light", "people__phone") %}{{ app.review(maya, "₿21 000", "$21.00") }}{% endcall %}
+        </div>
+        <div class="people__cap">
+          <p class="people__h">Fee ₿0. Arrives instant.</p>
+          <p class="people__body">Free between Blitz users. Check the amount, then slide to send.</p>
+        </div>
+      </article>
+
+      <article class="people__beat" data-beat="4" style="--s: 0.52; --e: 0.65">
+        <div class="people__device" aria-hidden="true">
+          {% call phone("light", "people__phone") %}{{ app.success(maya, "₿21 000") }}{% endcall %}
+        </div>
+        <div class="people__cap">
+          <p class="people__h">Gone in a blink. There in a blink.</p>
+          <p class="people__body">Sent successfully, and Maya sees it right away.</p>
+        </div>
+      </article>
+
+      <article class="people__beat" data-beat="5" style="--s: 0.65; --e: 0.8">
+        <div class="people__device" aria-hidden="true">
+          {% call phone("light", "people__phone") %}{{ app.addFriends([maya, jordan, sam, { name: "Alex", ini: "AL", tone: "sand", handle: "alex" }], 3) }}{% endcall %}
+        </div>
+        <div class="people__cap">
+          <h3 class="people__h">Split it with up to 10 friends.</h3>
+          <p class="people__body">Tap the plus next to a name and add the rest of the table. 3 of 10 selected.</p>
+        </div>
+      </article>
+
+      <article class="people__beat" data-beat="6" style="--s: 0.8; --e: 2">
+        <div class="people__device" aria-hidden="true">
+          {% call phone("light", "people__phone") %}{{ app.split("₿63 000", [
+            { name: "Maya", ini: "MA", tone: "rose", handle: "maya", amount: "₿21 000" },
+            { name: "Jordan", ini: "JO", tone: "mint", handle: "jordan", amount: "₿21 000" },
+            { name: "Sam", ini: "SA", tone: "lilac", handle: "sam", amount: "₿21 000" }
+          ]) }}{% endcall %}
+        </div>
+        <div class="people__cap">
+          <p class="people__h">Request sent to 3 contacts</p>
+          <p class="people__body">Enter the total and Blitz works out each share. Any leftover sats stay with you.</p>
+          <div class="people__chips">
+            {{ chip("MA", "Maya", "₿21 000 requested", "rose", "plate-light") }}
+            {{ chip("JO", "Jordan", "₿21 000 requested", "mint", "plate-light") }}
+            {{ chip("SA", "Sam", "₿21 000 requested", "lilac", "plate-light") }}
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>

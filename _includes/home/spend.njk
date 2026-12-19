@@ -1,0 +1,56 @@
+{#- Section 6: spend it in real life. Two cards side by side: the map of
+    places that take Bitcoin, and gift cards. Markup is the finished state. -#}
+{% from "components/ui.njk" import words %}
+{%- set tiles = [
+  { label: "Groceries", tone: "#2f9e5b", icon: '<path d="M3 4h2l1.6 7.2a1 1 0 0 0 1 .8h6.2a1 1 0 0 0 1-.76L17 6H6"/><circle cx="8" cy="15.5" r="1.1"/><circle cx="14" cy="15.5" r="1.1"/>' },
+  { label: "Travel", tone: "#0375f6", icon: '<path d="M10 3v5l6 3v1.5l-6-1.5v3.5l2 1.5v1l-2-.5-2 .5v-1l2-1.5V10.5L4 12v-1.5L10 8"/>' },
+  { label: "Games", tone: "#6d4fd8", icon: '<rect x="3" y="6.5" width="14" height="8" rx="4"/><path d="M7 9v3M5.5 10.5h3"/><circle cx="13" cy="9.75" r=".6"/><circle cx="14.5" cy="11.25" r=".6"/>' },
+  { label: "Food delivery", tone: "#e8590c", icon: '<path d="M6 3v6a2 2 0 0 0 4 0V3M8 9v8M14 3c-1.5 1-2 3-2 5s1 2.5 2 2.5V17"/>' },
+  { label: "Streaming", tone: "#c92a2a", icon: '<rect x="3" y="4.5" width="14" height="10" rx="2"/><path d="M8.5 7.5v4l3.5-2z"/><path d="M7 17h6"/>' },
+  { label: "Top-ups", tone: "#1b1b1b", icon: '<rect x="6" y="2.5" width="8" height="15" rx="2"/><path d="M9 14.5h2"/>' }
+] -%}
+{%- set pins = [[14,30],[30,68],[44,22],[58,58],[72,34],[86,70],[22,46],[80,18]] -%}
+<section class="spend-sec" id="spend" aria-labelledby="spend-title" data-inview>
+  <div class="wrap">
+    <header class="spend-sec__head">
+      <h2 class="sec-title" id="spend-title">{{ words("Spend it in real life.") }} <span class="tone">{{ words("Down the street or online.", 5) }}</span></h2>
+      <p class="sec-line" data-rise>Use Bitcoin as money at shops near you, or turn it into gift cards for everyday brands.</p>
+    </header>
+
+    <div class="spend-sec__cards">
+      <article class="spend-card" data-rise style="--d:2">
+        <div class="spend-card__art spend-map" data-play aria-hidden="true">
+          <svg class="spend-map__streets" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice"><path d="M0 70h400M0 150h400M0 220h400M60 0v260M150 0v260M250 0v260M340 0v260M0 250L400 20"/></svg>
+          {%- for p in pins %}
+          <span class="spend-map__pin" style="--x:{{ p[0] }}%;--y:{{ p[1] }}%;--i:{{ loop.index0 }}">₿</span>
+          {%- endfor %}
+          <div class="spend-map__card">
+            <span class="spend-map__tile">☕</span>
+            <span class="spend-map__name">Corner Café<small>Coffee · 0.2 mi</small></span>
+            <span class="spend-map__pay"><span class="spend-map__btn">Pay</span><span class="spend-map__paid"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3.5 8.5l3 3 6-7"/></svg>Paid $4.50</span></span>
+          </div>
+        </div>
+        <div class="spend-card__text">
+          <h3>Pay at places near you</h3>
+          <p>Find shops that take Bitcoin on the map in Blitz, then pay in seconds.</p>
+          <a class="text-link" href="/pages/merchants/">Places that take Bitcoin</a>
+        </div>
+      </article>
+
+      <article class="spend-card" data-rise style="--d:3">
+        <div class="spend-card__art spend-cards" data-play>
+          <ul class="spend-cards__grid" aria-label="Gift card categories">
+            {%- for t in tiles %}
+            <li style="--i:{{ loop.index0 }}"><span class="spend-cards__tile" style="--tone:{{ t.tone }}"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ t.icon | safe }}</svg></span>{{ t.label }}</li>
+            {%- endfor %}
+          </ul>
+        </div>
+        <div class="spend-card__text">
+          <h3>Buy gift cards</h3>
+          <p>Shop everyday brands with Bitcoin or dollars, right in the app.</p>
+          <a class="text-link" href="/pages/gift-cards/">Gift cards with Bitcoin</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

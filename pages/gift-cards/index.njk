@@ -1,0 +1,180 @@
+---
+title: "Buy Gift Cards with Bitcoin — Shop Brands in Seconds | Blitz Wallet"
+description: "Turn Bitcoin into gift cards for everyday brands in seconds. Buy gift cards with Bitcoin or dollars directly inside Blitz Wallet with instant delivery."
+ogDescription: "Turn Bitcoin into everyday gift cards in seconds—right inside Blitz Wallet."
+getBar: true
+---
+{% extends "layouts/base.njk" %}
+{% from "components/ui.njk" import phone, stores, chip %}
+{% import "components/app.njk" as app %}
+
+{% block styles %}
+  <link rel="stylesheet" href="/src/styles/pages/spend-feature.css" />
+{% endblock %}
+
+{% block head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Buy Gift Cards with Bitcoin — Blitz Wallet",
+  "description": "Turn Bitcoin into gift cards for everyday brands in seconds inside Blitz Wallet.",
+  "url": "https://blitzwalletapp.com/pages/gift-cards/"
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="feat-hero plate-blue" data-getbar-after>
+  <div class="wrap feat-hero__grid">
+    <div class="feat-hero__copy">
+      <span class="feat-eyebrow">Shop Gift Cards</span>
+      <h1>Buy gift cards with Bitcoin in seconds.</h1>
+      <p class="lead">Turn your Bitcoin—or your dollar balance—into gift cards for groceries, coffee, dining, travel, and retail right inside Blitz Wallet.</p>
+      <div class="feat-actions">
+        <a class="btn btn-solid btn-lg download-btn" href="{{ site.links.download }}">Get Blitz</a>
+        <a class="btn btn-line btn-lg" href="{{ site.links.web }}" rel="noopener">Try Web Wallet</a>
+      </div>
+    </div>
+    <div class="feat-hero__media">
+      {% call phone("light", label="Blitz Wallet gift card checkout preview") %}
+        {{ app.home() }}
+      {% endcall %}
+    </div>
+  </div>
+</section>
+
+<section class="section plate-light">
+  <div class="wrap">
+    <div class="feat-head">
+      <h2>Spend Bitcoin at thousands of everyday brands.</h2>
+      <p>Pick a category, choose an amount, and get your digital gift card code delivered instantly inside your wallet.</p>
+    </div>
+
+    <div class="feat-filters" role="group" aria-label="Filter gift card categories">
+      <button class="feat-pill" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="feat-pill" type="button" data-filter="dining" aria-pressed="false">Coffee &amp; Dining</button>
+      <button class="feat-pill" type="button" data-filter="groceries" aria-pressed="false">Groceries</button>
+      <button class="feat-pill" type="button" data-filter="shopping" aria-pressed="false">Shopping</button>
+      <button class="feat-pill" type="button" data-filter="travel" aria-pressed="false">Travel &amp; Rides</button>
+    </div>
+
+    <div class="feat-grid" data-filter-grid>
+      <article class="feat-card" data-category="dining">
+        <div class="feat-card__top">
+          <span class="feat-card__icon" aria-hidden="true">☕</span>
+          <span class="feat-card__badge">Coffee &amp; Dining</span>
+        </div>
+        <h3>Coffee &amp; Quick Bites</h3>
+        <p>Grab your morning coffee or lunch with an instant digital card—no bank card required.</p>
+      </article>
+      <article class="feat-card" data-category="groceries">
+        <div class="feat-card__top">
+          <span class="feat-card__icon" aria-hidden="true">🛒</span>
+          <span class="feat-card__badge">Groceries</span>
+        </div>
+        <h3>Supermarkets &amp; Essentials</h3>
+        <p>Cover weekly groceries using sats or USDB directly from your self-custodial wallet.</p>
+      </article>
+      <article class="feat-card" data-category="shopping">
+        <div class="feat-card__top">
+          <span class="feat-card__icon" aria-hidden="true">🛍️</span>
+          <span class="feat-card__badge">Shopping</span>
+        </div>
+        <h3>Online &amp; Department Stores</h3>
+        <p>Shop major retail brands online or at the register with exact-amount digital cards.</p>
+      </article>
+      <article class="feat-card" data-category="travel">
+        <div class="feat-card__top">
+          <span class="feat-card__icon" aria-hidden="true">✈️</span>
+          <span class="feat-card__badge">Travel &amp; Rides</span>
+        </div>
+        <h3>Rides, Flights &amp; Hotels</h3>
+        <p>Book rideshares, flights, and stays around the world using Bitcoin as everyday travel money.</p>
+      </article>
+      <article class="feat-card" data-category="dining">
+        <div class="feat-card__top">
+          <span class="feat-card__icon" aria-hidden="true">🍔</span>
+          <span class="feat-card__badge">Coffee &amp; Dining</span>
+        </div>
+        <h3>Food Delivery</h3>
+        <p>Order dinner to your door and check out in seconds with a freshly issued card code.</p>
+      </article>
+      <article class="feat-card" data-category="shopping">
+        <div class="feat-card__top">
+          <span class="feat-card__icon" aria-hidden="true">🎮</span>
+          <span class="feat-card__badge">Shopping</span>
+        </div>
+        <h3>Gaming &amp; Entertainment</h3>
+        <p>Top up digital stores, streaming, and gaming accounts straight from Blitz.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section plate-white">
+  <div class="wrap">
+    <div class="feat-head">
+      <h2>Three steps. Zero friction.</h2>
+      <p>No exchange withdrawals, no waiting days for bank transfers.</p>
+    </div>
+    <div class="feat-steps">
+      <article class="feat-step">
+        <span class="feat-step__num">1</span>
+        <h3>Pick a brand &amp; amount</h3>
+        <p>Open the Shop tab in Blitz, search the brand you want, and select the exact dollar value.</p>
+      </article>
+      <article class="feat-step">
+        <span class="feat-step__num">2</span>
+        <h3>Pay with BTC or dollars</h3>
+        <p>Confirm the payment over Spark or Lightning—or pay directly from your <a href="/pages/stablecoins/">dollar balance</a>.</p>
+      </article>
+      <article class="feat-step">
+        <span class="feat-step__num">3</span>
+        <h3>Redeem immediately</h3>
+        <p>Your gift card code appears right in Blitz, ready to scan in-store or paste at online checkout.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section plate-dim">
+  <div class="wrap feat-split">
+    <div class="feat-hero__copy">
+      <span class="feat-eyebrow">More Ways to Spend</span>
+      <h2>Pair gift cards with local Bitcoin merchants.</h2>
+      <p class="lead">Looking for businesses that accept Bitcoin directly, or want to send Bitcoin to a friend as a claimable gift link?</p>
+      <div class="feat-actions">
+        <a class="btn btn-solid btn-lg" href="/pages/merchants/">Browse Merchants</a>
+        <a class="btn btn-line btn-lg" href="/pages/gifts/">Gift Bitcoin Links</a>
+      </div>
+    </div>
+    <div style="display:grid;gap:1rem">
+      {{ chip("GC", "Gift card ready · $50.00", "Paid instantly from Blitz", "mint") }}
+      {{ chip("BTC", "Spend & Replace active", "Keep your Bitcoin stack balanced", "sand") }}
+    </div>
+  </div>
+</section>
+
+<section class="section plate-blue feat-cta-band">
+  <div class="wrap">
+    <h2>Start shopping with Bitcoin today.</h2>
+    <p>Get Blitz Wallet on iOS or Android, or open the Web Wallet on desktop.</p>
+    {{ stores() }}
+  </div>
+</section>
+
+<script type="module">
+  const buttons = document.querySelectorAll("[data-filter]");
+  const cards = document.querySelectorAll("[data-filter-grid] [data-category]");
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.filter;
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      cards.forEach((card) => {
+        card.hidden = target !== "all" && card.dataset.category !== target;
+      });
+    });
+  });
+</script>
+{% endblock %}
