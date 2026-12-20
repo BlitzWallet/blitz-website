@@ -206,6 +206,10 @@
   .get-sheet__stores {
     justify-content: center;
   }
+  .get-sheet .store {
+    background: var(--blue);
+    color: var(--white);
+  }
 
   /* Store buttons: official-feeling, built from the site's own svgs. */
   .stores {

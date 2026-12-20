@@ -1,0 +1,89 @@
+/* /u/:username: a blue page hero beside the app's share card
+   (showProfileQr.js). */
+@layer sections {
+  .profile [hidden],
+  .profile-error[hidden] {
+    display: none !important;
+  }
+  .profile .page-hero__grid {
+    align-items: center;
+  }
+  /* The QR card stays dark on white in every theme so it always scans. */
+  .profile__card {
+    --accent: var(--blue);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    width: 100%;
+    max-width: 23rem;
+    padding: 1.5rem;
+    border-radius: 28px;
+    background: #fff;
+    color: #15161a;
+  }
+  .profile__head { display: flex; align-items: center; gap: 0.875rem; }
+  .profile__name {
+    min-width: 0;
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+  .profile__qr { cursor: pointer; }
+  .profile__qr svg { width: 100%; height: auto; }
+  .profile__address {
+    color: #66676e;
+    font-size: 0.9375rem;
+    overflow-wrap: anywhere;
+  }
+  .profile-error {
+    padding-top: calc(var(--header-h) + var(--section));
+    padding-bottom: var(--section);
+  }
+
+    .avatar-toggle {
+      position: relative;
+      flex-shrink: 0;
+      width: 3.5rem;
+      height: 3.5rem;
+      padding: 0;
+    }
+    .avatar-primary,
+    .avatar-badge {
+      position: absolute;
+      overflow: hidden;
+      border-radius: 50%;
+      transform-origin: bottom right;
+      transition: all 0.3s var(--ease-ui);
+    }
+    .avatar-primary {
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--blue);
+      color: #fff;
+      font-size: 1.25rem;
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+    .avatar-primary img { width: 100%; height: 100%; object-fit: cover; }
+    .avatar-badge {
+      right: -2px;
+      bottom: -2px;
+      z-index: 2;
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+    .avatar-badge svg { width: 100%; height: 100%; }
+    .avatar-toggle.flipped .avatar-primary { z-index: 2; transform: scale(0.36); }
+    .avatar-toggle.flipped .avatar-badge {
+      right: 0;
+      bottom: 0;
+      z-index: 1;
+      width: 3.5rem;
+      height: 3.5rem;
+    }
+}

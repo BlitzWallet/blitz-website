@@ -1,0 +1,46 @@
+---
+# Template for /u/:username. netlify/dynamic-profile.js replaces the
+# __NAME__, __INITIAL__ and __URL__ placeholders (already escaped).
+permalink: /profile-template.html
+title: "Blitz Wallet | @__NAME__"
+description: "Add @__NAME__ as a friend on Blitz Wallet, or pay them from any Lightning wallet."
+canonical: "__URL__"
+ogImage: "https://blitzwalletapp.com/public/twitterCardAddContact.png"
+robots: "noindex, nofollow"
+---
+{% extends "layouts/base.njk" %}
+{% from "components/sections.njk" import pageHero %}
+{% from "components/ui.njk" import emptyState %}
+{% block styles %}<link rel="stylesheet" href="/src/styles/pages/profile.css" />{% endblock %}
+{% block scripts %}<script src="/src/js/profile.js" defer></script>{% endblock %}
+{% block head %}<meta name="apple-itunes-app" content="app-id=6476810582, app-argument=__URL__" />{% endblock %}
+{% block content %}
+  <div class="profile" id="profile" data-username="__NAME__">
+    {% call pageHero({
+      title: "Add your friend",
+      tone: "on Blitz.",
+      lead: "Open @__NAME__ in Blitz to add them. Any Lightning wallet can scan the code to pay them.",
+      actions: [
+        { label: "Open in Blitz", href: "#", device: "phone" },
+        { label: "Get Blitz Wallet", href: site.links.download, ghost: true, download: true }
+      ]
+    }) %}
+    <div class="profile__card">
+      <div class="profile__head">
+        <button type="button" class="avatar-toggle" id="avatar-toggle" aria-label="Switch profile picture">
+          <span class="avatar-primary" id="avatar-primary">__INITIAL__</span>
+          <span class="avatar-badge" id="avatar-badge"></span>
+        </button>
+        <h2 class="profile__name">@__NAME__</h2>
+      </div>
+      <div class="profile__qr" id="qr" role="img" aria-label="QR code to pay @__NAME__"></div>
+      <button type="button" class="profile__address" id="address" title="Copy address">__NAME__@blitzwalletapp.com</button>
+    </div>
+    {% endcall %}
+  </div>
+  <div class="profile-error wrap" id="error" role="alert" hidden>
+    {% call emptyState("user-round", "Profile not found", "This profile may not exist, or something went wrong. Check the link and try again.", class="empty--large") %}
+      <a class="cta cta--ghost" href="/">Go to Blitz Wallet</a>
+    {% endcall %}
+  </div>
+{% endblock %}
