@@ -44,6 +44,9 @@ export default function (eleventyConfig) {
     "pages/blog/template/**", "**/README.md", "AGENTS.md", "CLAUDE.md", "SECURITY.md",
   ]) eleventyConfig.ignores.add(p);
 
+  // Design kit is a local reference: visible under --serve, never deployed.
+  if (process.env.ELEVENTY_RUN_MODE === "build") eleventyConfig.ignores.add("pages/design-kit/**");
+
   // Blog authoring template is source-only; never ship it.
   eleventyConfig.on("eleventy.after", () =>
     rmSync("dist/pages/blog/template", { recursive: true, force: true }),

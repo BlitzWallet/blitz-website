@@ -32,12 +32,6 @@ const BANNED = [
   /\bnext-gen\b/i, /\beffortless(ly)?\b/i,
 ];
 
-const KIT = [
-  "People", "Favorites", "All contacts", "Request", "Pay with", "Review", "Fee ₿0", "Arrives", "Instant",
-  "Slide to send", "Sent successfully", "Split", "Spent in December", "Personal",
-  "Managed", "Add account", "You're joining a wallet that's managed for you",
-];
-
 export const textOf = (html) =>
   html
     .replace(/<(script|style)[\s\S]*?<\/\1>/g, " ")
@@ -220,13 +214,6 @@ check("jsBudget", () => {
   return jsKB < 100 ? "" : `${jsKB.toFixed(1)}KB gzipped`;
 });
 /* Shared pieces other pages rely on. -------------------------------------- */
-check("kit", () => {
-  const p = "dist/pages/design-kit/index.html";
-  if (!existsSync(p)) return "design kit not built";
-  const t = textOf(readFileSync(p, "utf8"));
-  const miss = KIT.filter((s) => !t.includes(s));
-  return miss.length ? `missing: ${miss.join(", ")}` : "";
-});
 check("otherPages", () => {
   const miss = ["pages/merchants", "pages/gift-cards", "pages/download", "pages/gifts"].filter((p) => !existsSync(`dist/${p}/index.html`));
   return miss.length ? `not built: ${miss.join(", ")}` : "";
