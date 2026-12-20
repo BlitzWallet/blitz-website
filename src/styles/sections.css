@@ -181,6 +181,9 @@
       grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
     }
   }
+  .cards + .cards {
+    margin-top: 1rem;
+  }
   .card {
     display: flex;
     flex-direction: column;
@@ -247,12 +250,18 @@
      One rounded frame, 1px gaps, each whole tile is a link. */
   .tiles {
     display: grid;
-    gap: 1px;
     overflow: hidden;
     list-style: none;
     border: var(--hair);
     border-radius: var(--r-card);
-    background: var(--rule);
+    background: var(--card);
+  }
+  /* Real borders, not a 1px gap: gaps vanish on half-pixel columns. The
+     negative margin tucks the outer edges under the list's own border. */
+  .tiles li {
+    margin: -1px 0 0 -1px;
+    border-top: 1px solid var(--rule);
+    border-left: 1px solid var(--rule);
   }
   .tiles a {
     position: relative;
@@ -368,6 +377,20 @@
     .steps {
       grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
     }
+  }
+
+  /* Inline links in body copy, and a source note under a block. */
+  :is(.card p, .steps p, .sec-line, .sec-note) a:not(.text-link) {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+  .sec-note {
+    max-width: 46rem;
+    margin-top: 1.25rem;
+    color: var(--muted);
+    font-size: 0.875rem;
   }
 
   /* -------------------------------------------------------- Compare table */

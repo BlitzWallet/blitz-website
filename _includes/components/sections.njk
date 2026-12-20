@@ -117,8 +117,8 @@
 {%- endmacro %}
 
 {#- Numbered steps: { title, text }. Same list feeds HowTo JSON-LD via `howTo`. -#}
-{% macro steps(items) -%}
-<ol class="steps" style="--cols:{{ items | length if items | length < 4 else 4 }}">
+{% macro steps(items, cols=0) -%}
+<ol class="steps" style="--cols:{{ cols or (items | length if items | length < 4 else 4) }}">
   {%- for s in items %}
   <li data-rise style="--d:{{ loop.index }}">
     <h3>{{ s.title or s.name }}</h3>

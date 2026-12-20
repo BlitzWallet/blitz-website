@@ -1,0 +1,73 @@
+---
+title: "How to Send Bitcoin to Friends (No Address Needed)"
+description: "Send Bitcoin to friends by name, link, or QR. No long addresses. Learn contacts, gifts, pools, and payment links in Blitz Wallet."
+ogType: article
+ogDescription: "Pay Blitz contacts. Share gift links and collect with pools. Review route fees before confirming."
+getBar: true
+crumb: How to Send Bitcoin to Friends
+headline: "How to Send Bitcoin to Friends (No Address Needed)"
+article: { datePublished: "2026-09-03", dateModified: "2026-12-20" }
+hero:
+  title: "Send Bitcoin to friends"
+  tone: "with no address."
+  lead: "Pick a name. Enter an amount. Done. No long codes. No copy and paste mistakes."
+  actions:
+    - { label: "Get Blitz to send", href: /pages/download/, download: true }
+    - { label: "Send a gift link", href: /pages/gifts/, ghost: true }
+howTo:
+  name: "How to Send Bitcoin to Friends in Blitz Wallet"
+  description: "Pay a Blitz contact by name, send a gift link, or collect with a pool. No Bitcoin address needed."
+  steps:
+    - title: "Add your friend once"
+      text: "Go to Contacts in Blitz and add your friend by their Blitz username or Lightning Address."
+    - title: "Pick a name and amount"
+      text: "Tap Send, choose their name, and enter dollars or sats. Blitz-to-Blitz contact payments carry no Blitz fee."
+    - title: "Review and confirm"
+      text: "Check the recipient, amount, route, and fee before confirming, then check the payment status in Blitz."
+    - title: "No Blitz yet? Send a gift"
+      text: "Set an amount and expiry and share the link. Your friend creates a wallet from it and claims. Reclaim it if it expires unclaimed."
+close:
+  title: "Pay your first friend today."
+  line: "Create your wallet. Add one contact. Send one dollar. See how fast it lands."
+  actions:
+    - { label: "Create your wallet", href: "/pages/download/#free-bitcoin-wallet-download", download: true }
+    - { label: "What self-custody means", href: /pages/self-custody/, ghost: true }
+faqTitle: "Common questions"
+faq:
+  - q: "Can I send Bitcoin to a friend with no wallet?"
+    a: "Yes. Send a gift link. They open the link, create a Blitz wallet from it, and claim the gift. <a href='/pages/gifts/'>How gifts work</a>."
+  - q: "Do I need my friend's Bitcoin address?"
+    a: "No. If they use Blitz, save them as a contact and pay by name. If they use another wallet, use their Lightning Address (like name@wallet.com) or scan their QR code."
+  - q: "What does it cost?"
+    a: "Blitz-to-Blitz contact payments have no Blitz transaction fee. Network or service fees may apply on other routes; the payment details show applicable fees before confirmation."
+  - q: "How fast is it?"
+    a: "Contact, Lightning, and supported Spark payments are designed for fast transfers. On-chain confirmation time depends on network conditions and the fee."
+  - q: "What if I pay the wrong person?"
+    a: "Bitcoin payments cannot be undone. Check the name and amount first. Send a small test for new contacts."
+---
+{% extends "layouts/page.njk" %}
+{% from "components/sections.njk" import section, cards, steps, compare %}
+
+{% block body %}
+{% call section("ways", "Four ways to pay someone.", "Pick what fits the moment.") %}
+  {{ compare(["Method", "Use it when", "Cost", "Speed"], [
+    ["Contact payment", "Your friend uses Blitz. Pay by name, best for repeats.", "No Blitz fee", "Route-dependent"],
+    ["Gift link", "Your friend has no wallet yet. Birthdays too.", "No Blitz fee to create", "Recipient opens the link and claims it"],
+    ["Pool link", "Many people chip in. Trips, gifts, causes.", "No Blitz fee to create", "Live as it arrives"],
+    ["QR or address", "Your friend uses another Bitcoin wallet.", "Tiny network fee", "Route-dependent"]
+  ], false, "Ways to send Bitcoin to a friend") }}
+{% endcall %}
+
+{% call section("steps", "Pay a friend.", "In four steps.", recess=true) %}
+  {{ steps(howTo.steps) }}
+{% endcall %}
+
+{% call section("examples", "When to use which.", "Real moments.") %}
+  {{ cards([
+    { icon: "users", title: "Split dinner", text: "You both use Blitz. One person pays the bill and the rest send their share by contact name, with no Blitz transaction fee." },
+    { icon: "gift", title: "Birthday sats", text: "Your cousin has no wallet yet. Send a $10 gift link. They create a Blitz wallet and claim it. Reclaim it if it expires unclaimed." },
+    { icon: "globe", title: "Family abroad", text: "Send money home over a supported route. Network or service fees may apply, and timing depends on the route." },
+    { icon: "qr-code", title: "Friend on another wallet", text: "They send you a QR or Lightning Address from Phoenix, Cash App, or another compatible wallet. Review amount, route, and fee before confirming." }
+  ], 2) }}
+{% endcall %}
+{% endblock %}

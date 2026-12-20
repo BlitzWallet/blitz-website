@@ -1,0 +1,105 @@
+---
+title: "Learn Blitz Wallet: Bitcoin and Lightning Guides | Blitz"
+description: "Learn Blitz Wallet with clear guides to Bitcoin, Lightning, self-custody, receiving payments, stablecoins, and wallet features."
+ogTitle: "Learn Blitz Wallet: Bitcoin and Lightning Guides"
+ogDescription: "Start with Bitcoin basics, then Lightning & Spark, receiving, self-custody, and stablecoins. Pick a guide and go."
+getBar: true
+crumb: Learn
+hero:
+  title: "Learn Blitz."
+  tone: "One guide at a time."
+  lead: "Start with Bitcoin basics. Then learn Lightning and <a href='https://docs.spark.money' target='_blank' rel='noopener'>Spark</a>, how to receive payments, self-custody, and stablecoins."
+  actions:
+    - { label: "How to receive Bitcoin", href: /learn/how-to-receive-bitcoin/ }
+    - { label: "See all features", href: /features/, ghost: true }
+close:
+  title: "Receive your first payment."
+  line: "Download Blitz, copy your Lightning Address, and get paid from any wallet. You can also share an accumulation address for stablecoins."
+  actions:
+    - { label: "Download Blitz", href: /pages/download/, download: true }
+    - { label: "Read the guide", href: /learn/how-to-receive-bitcoin/, ghost: true }
+itemList:
+  - { name: "How to Receive Bitcoin", href: /learn/how-to-receive-bitcoin/ }
+  - { name: "Best Bitcoin Wallet for Beginners", href: /learn/best-bitcoin-wallet-for-beginners/ }
+  - { name: "How to Send Bitcoin to Friends", href: /learn/send-bitcoin-to-friends/ }
+  - { name: "What Is a Seed Phrase", href: /learn/what-is-seed-phrase/ }
+  - { name: "BTC Rewards on USD", href: /learn/usd-btc-rewards/ }
+  - { name: "Lightning Address", href: /pages/lightning-address/ }
+  - { name: "Bitcoin Wallet", href: /pages/bitcoin-wallet/ }
+  - { name: "Self-Custody", href: /pages/self-custody/ }
+  - { name: "Stablecoins", href: /pages/stablecoins/ }
+  - { name: "Accumulation Addresses", href: /pages/accumulation-addresses/ }
+  - { name: "Download", href: /pages/download/ }
+  - { name: "FAQ", href: /pages/faq/ }
+---
+{% extends "layouts/page.njk" %}
+{% from "components/sections.njk" import section, cards, tiles %}
+
+{% block head %}
+{{ super() }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Learn Blitz Wallet",
+  "description": "Central hub for Blitz Wallet guides: Bitcoin & Lightning basics, self-custody, receiving Bitcoin, Lightning Addresses, and stablecoins.",
+  "url": "{{ canonical }}",
+  "isPartOf": { "@id": "{{ site.origin }}/#website" },
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      {%- for i in itemList %}
+      { "@type": "ListItem", "position": {{ loop.index }}, "name": {{ i.name | dump | safe }}, "url": "{{ site.origin }}{{ i.href }}" }{{ "," if not loop.last }}
+      {%- endfor %}
+    ]
+  }
+}
+</script>
+{% endblock %}
+
+{% block body %}
+{% call section("start", "Guides for getting paid.", "Start with these.", line="New to Blitz or switching from another wallet? Begin here.") %}
+  {{ cards([
+    { icon: "download", title: "How to receive Bitcoin", text: "Five ways in Blitz: Lightning Address, Spark and Lightning QR, on-chain, USDT and USDC via accumulation addresses on 9 chains, and swaps between USD and BTC.", href: "/learn/how-to-receive-bitcoin/", link: "Read the guide" },
+    { icon: "at-sign", title: "Get a Lightning Address", text: "Claim <code>yourname@blitzwalletapp.com</code> free. Use it for tips, invoices, Nostr, and POS. It is self-custodial and works with any Lightning wallet.", href: "/pages/lightning-address/", link: "Get yours" }
+  ], 2) }}
+  {{ cards([
+    { icon: "scale", title: "Best wallet for beginners", text: "Blitz vs Coinbase, Cash App, and Muun. Keys, fees, and ease of use in one table.", href: "/learn/best-bitcoin-wallet-for-beginners/", link: "Compare wallets" },
+    { icon: "send", title: "Send Bitcoin to friends", text: "Pay contacts by name, send gift links, collect with pools. No address needed.", href: "/learn/send-bitcoin-to-friends/", link: "See how" },
+    { icon: "key-round", title: "What are 12 words?", text: "Your seed phrase in plain English. Store it right and recover any phone.", href: "/learn/what-is-seed-phrase/", link: "Read the guide" }
+  ], 3) }}
+{% endcall %}
+
+{% call section("basics", "Bitcoin and Lightning.", "The basics.", recess=true) %}
+  {{ tiles([
+    { label: "Bitcoin wallet", note: "Create a wallet, save its 12-word seed phrase, and learn what the phrase does and does not recover.", href: "/pages/bitcoin-wallet/", icon: "wallet" },
+    { label: "Self-custody", note: "You hold the keys. Learn how backup and recovery work.", href: "/pages/self-custody/", icon: "shield-check" },
+    { label: "Download", note: "iOS, Android, and web. Same wallet everywhere.", href: "/pages/download/", icon: "download" },
+    { label: "FAQ", note: "Plain English answers about fees, recovery, and payments.", href: "/pages/faq/", icon: "circle-help" }
+  ], 4) }}
+{% endcall %}
+
+{% call section("money", "Dollars and rails.", "How Blitz moves money.", line="USD in Blitz is a stablecoin on Spark, issued by <a href='https://brale.xyz' target='_blank' rel='noopener'>Brale</a>. These guides show how dollars and Bitcoin move in Blitz.") %}
+  {{ tiles([
+    { label: "Stablecoins", note: "USD on Spark, plus supported USDT/USDC auto-convert routes.", href: "/pages/stablecoins/", icon: "circle-dollar-sign" },
+    { label: "Accumulation addresses", note: "Static addresses for USDT/USDC on 9 chains. Auto-convert to BTC or USD.", href: "/pages/accumulation-addresses/", icon: "layers" },
+    { label: "Lightning address", note: "How contact names map to addresses, USD and BTC preferences, and per-account addresses.", href: "/pages/lightning-address/", icon: "at-sign" },
+    { label: "Dollar Goals", note: "Save in USD and earn BTC. Set targets and track history.", href: "/pages/dollar-goals/", icon: "target" },
+    { label: "Nostr", note: "NIP-05 and NWC. Each sub-account has its own LNURL.", href: "/pages/nostr/", icon: "radio" },
+    { label: "BTC rewards on USD", note: "Hold USD on Spark and earn 3.5% to 6% a year, paid daily in Bitcoin.", href: "/learn/usd-btc-rewards/", icon: "gift" }
+  ], 3) }}
+{% endcall %}
+
+{% call section("features", "More ways to use it.", "Browse as you need.", recess=true) %}
+  {{ tiles([
+    { label: "Accounts", note: "Personal and managed sub-wallets. One 12-word backup covers all.", href: "/pages/accounts/" },
+    { label: "Gifts", note: "Send Bitcoin or USD gift links, reclaim if expired.", href: "/pages/gifts/" },
+    { label: "Pools", note: "Collect as a group. Set a goal, share a link, and withdraw when ready.", href: "/pages/pools/" },
+    { label: "Point of Sale", note: "For shops and freelancers: logo, prices, and tip payouts.", href: "/pages/point-of-sale/" },
+    { label: "Analytics", note: "Income, spending, BTC vs USD, budgets.", href: "/pages/analytics/" },
+    { label: "Spend and Replace", note: "Auto-replace BTC spends from your dollar balance.", href: "/pages/spend-and-replace/" },
+    { label: "All features", note: "Everything Blitz can do.", href: "/features/" },
+    { label: "Blog", note: "Updates on Spark, gifts, POS, and Bitcoin basics.", href: "/pages/blog/" }
+  ], 4) }}
+{% endcall %}
+{% endblock %}

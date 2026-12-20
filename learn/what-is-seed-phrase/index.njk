@@ -1,0 +1,78 @@
+---
+title: "What Are 12 Words? Seed Phrase for Beginners"
+description: "Learn what Blitz's 12-word seed phrase restores, how to protect it, and why key recovery is different from moving Spark funds during an operator outage."
+ogType: article
+ogDescription: "What Blitz's 12 words restore, how to keep them private, and how to think about wallet recovery."
+getBar: true
+crumb: What Is a Seed Phrase
+headline: "What Are 12 Words? Seed Phrase for Beginners"
+article: { datePublished: "2026-09-03", dateModified: "2026-12-20" }
+hero:
+  title: "What are 12 words?"
+  tone: "Your wallet's backup."
+  lead: "When you make a Blitz wallet, you get 12 ordinary words that help restore it. Here is what they mean and how to protect them."
+  actions:
+    - { label: "Get Blitz and save yours", href: /pages/download/, download: true }
+    - { label: "What self-custody means", href: /pages/self-custody/, ghost: true }
+howTo:
+  name: "How to Back Up and Recover 12 Words"
+  description: "Write down the Blitz 12-word seed phrase, store it safely, and understand what restoring wallet keys does and does not establish."
+  steps:
+    - title: "Write them on paper"
+      text: "Copy all 12 words by hand in exact order, numbered 1 to 12. No screenshots, no notes apps."
+    - title: "Check every word twice"
+      text: "Read the paper back against the screen. One wrong word can block recovery, so fix mistakes while the screen is still open."
+    - title: "Store the paper offline"
+      text: "Keep it dry and protected, such as in a locked drawer or safe. Digital copies can be exposed if an account or device is compromised."
+    - title: "Restore on a new phone"
+      text: "The 12 words can restore your wallet keys. That does not by itself mean Spark funds can move if operators are unavailable."
+close:
+  title: "Make your backup today."
+  line: "Write down your 12 words and keep them private and offline. They're how you restore your wallet if you lose your phone."
+  actions:
+    - { label: "Create your wallet", href: "/pages/download/#free-bitcoin-wallet-download", download: true }
+    - { label: "What self-custody means", href: /pages/self-custody/, ghost: true }
+faqTitle: "Questions beginners ask"
+faq:
+  - q: "What is a seed phrase in simple terms?"
+    a: "A seed phrase is a set of 12 words that derives wallet keys. Anyone who obtains the phrase may be able to control those keys. Keep it private and enter it only in a verified restore or recovery flow."
+  - q: "What if I lose my phone?"
+    a: "On a new device, your 12 words can restore wallet keys. This does not by itself establish that Spark funds can move if operators are unavailable. Read the <a href='/pages/security/'>security and recovery guide</a> before relying on a recovery path."
+  - q: "What if I lose the 12 words?"
+    a: "If you lose the phrase and can no longer access the wallet on a device, you may be unable to restore the wallet keys. Blitz cannot recreate your phrase. Keep a protected backup."
+  - q: "Can I screenshot them?"
+    a: "Digital screenshots may sync to other devices or online backups and can be exposed if an account is compromised. Prefer a written offline backup, or another secure method you understand."
+  - q: "Will Blitz ever ask for my words?"
+    a: "Blitz support will never ask you to send the words by email, chat, or form. The official Blitz app and browser-based recovery tool may ask you to enter them. Verify the official source and understand the risks before using a recovery tool. Read <a href='/pages/security/'>the recovery guidance</a>."
+  - q: "How is this different from a bank password?"
+    a: "A seed phrase can derive wallet keys, but what it can restore depends on the wallet design. In Blitz, the phrase restores wallet keys; it does not by itself establish that Spark funds can move when operators are unavailable."
+---
+{% extends "layouts/page.njk" %}
+{% from "components/sections.njk" import section, cards, steps, compare %}
+
+{% block body %}
+{% call section("what-is-a-seed-phrase", "What is a seed phrase?", "Words that hold your keys.", line="Blitz uses 12 words. In a compatible app, they can restore the corresponding wallet on another device.") %}
+  {{ cards([
+    { icon: "key-round", title: "A key, not a password", text: "A company can reset a password. It can't reset these words. They create your keys right on your phone, and Blitz never sees them." },
+    { icon: "smartphone", title: "Your money is not on your phone", text: "Your Bitcoin lives in the network. Your phone just holds the key. Lose the phone and the money still sits there, waiting for your words." },
+    { icon: "copy", title: "Same words, same wallet", text: "Type the same 12 words in order and the same wallet opens. That is how recovery works, and why sharing them gives everything away." }
+  ], 3) }}
+{% endcall %}
+
+{% call section("steps", "Back up your words.", "Do it once, the day you start.", line="It takes about five minutes. If you lose the phrase and can't open the wallet on a device, Blitz cannot recreate it for you.", recess=true) %}
+  {{ steps(howTo.steps) }}
+{% endcall %}
+
+{% call section("never-share", "Never share your 12 words.", "Support will never ask.", line="Don't send them by email, chat, or form. Official restore and recovery tools may ask you to enter them, so verify the destination first.", plate="dim") %}{% endcall %}
+
+{% call section("storage", "Store it right.", "Paper beats a screenshot.", recess=true) %}
+  {{ compare(["Habit", "Verdict", "Why"], [
+    ["Pen and paper in a safe place", "Do this", "Keep it offline and protect it from damage or theft."],
+    ["Second copy with someone you trust", "Smart for large amounts", "Fire or flood will not take both copies."],
+    ["Screenshot or phone photos", "Never", "Digital copies can sync or be exposed if a device or account is compromised."],
+    ["Notes app, email, or cloud drive", "Never", "A compromised account can expose a digital copy of the phrase."],
+    ["Typing words into any website", "Never", "Enter the phrase only in a verified restore or recovery flow you intend to use."],
+    ["Reading words aloud on a call", "Never", "Support will never ask. Scammers always do."]
+  ], false, "Seed phrase storage habits") }}
+{% endcall %}
+{% endblock %}

@@ -1,0 +1,89 @@
+---
+title: "BTC Rewards on USD: Earn Bitcoin on Spark | Blitz"
+description: "Earn BTC rewards on a USD balance on Spark. Get 3.5% to 6% a year, paid daily in Bitcoin, with no staking or lock-up. Rates, math, and FAQ."
+ogType: article
+ogTitle: "Earn BTC Rewards on Your USD Balance"
+ogDescription: "How BTC rewards on USD work: rate tiers, daily payouts, limits, funding, and risks."
+getBar: true
+crumb: BTC Rewards on USD
+headline: "BTC Rewards on USD: Earn Bitcoin on Spark"
+article: { datePublished: "2026-12-20", dateModified: "2026-12-20" }
+hero:
+  title: "Hold USD."
+  tone: "Earn BTC on Spark."
+  lead: "Keep USD on <a href='https://docs.spark.money' target='_blank' rel='noopener'>Spark</a>, a Bitcoin layer 2, and eligible balances earn BTC rewards of 3.5% to 6% a year, paid daily in Bitcoin. No staking and no lock-up. Rates are variable."
+  actions:
+    - { label: "Get Blitz and hold USD", href: /pages/download/, download: true }
+    - { label: "How USD works", href: /pages/stablecoins/, ghost: true }
+close:
+  title: "Turn a dollar balance into sats."
+  line: "Swap Bitcoin to USD in Blitz and hold at least $10. Eligible balances earn BTC rewards automatically."
+  actions:
+    - { label: "Download Blitz", href: /pages/download/, download: true }
+    - { label: "See Dollar Goals", href: /pages/dollar-goals/, ghost: true }
+faqTitle: "BTC rewards questions"
+faq:
+  - q: "Can I earn Bitcoin by holding USD?"
+    a: "Yes, Hold USD on Spark in Blitz and eligible balances earn rewards paid daily in BTC to your Spark wallet. The USD is a dollar-backed stablecoin on Spark, not money in a bank account."
+  - q: "What is the BTC reward rate on USD?"
+    a: "3.5% to 6% a year. The base rate is 3.5% with no trading. Your rolling 24-hour trading volume can raise it to 6%. Rates can change and future rates are not guaranteed."
+  - q: "How often are BTC rewards paid?"
+    a: "Daily. Rewards are calculated at midnight UTC and payouts are scheduled for 01:00 UTC."
+  - q: "What is the minimum and maximum balance?"
+    a: "Your daily time-weighted average balance must reach $10. Each eligible wallet earns on the first $5,000 of that average. Amounts above $5,000 earn nothing."
+  - q: "Do I have to stake or lock my USD?"
+    a: "No. There is no staking, minimum holding period, or lock-up. You can keep sending and swapping your USD. What counts is your time-weighted average balance over the day."
+  - q: "Do I need to trade to get rewards?"
+    a: "No. Trading is optional. It only affects which rate tier you are in."
+  - q: "Who pays the BTC rewards?"
+    a: "Flashnet funds them from protocol fees and other revenue and converts a portion to BTC. They are separate from the reserves that back the USD on Spark, and there is no guarantee of how long they will be funded."
+  - q: "Is this interest or a bank savings account?"
+    a: "No. USD on Spark is a stablecoin, not a bank deposit, and these rewards are a program run by Flashnet rather than bank interest. It carries issuer and platform risk, and the value of the BTC you receive moves with the market."
+  - q: "Who issues the USD on Spark and what backs it?"
+    a: "It is issued by <a href='https://brale.xyz' target='_blank' rel='noopener'>Brale</a>, a regulated US-based stablecoin issuer. Brale reports that it is fully backed by US Treasury bills, cash, and cash equivalents. Check the date and scope of the latest attestation, which is not the same as a full audit."
+  - q: "How do I cash out my USD?"
+    a: "Swap USD back to BTC in Blitz, reviewing the rate and any fee before you confirm. Direct redemption for US dollars goes through Brale and requires an account and verification."
+---
+{% extends "layouts/page.njk" %}
+{% from "components/sections.njk" import section, cards, steps, compare %}
+
+{% block body %}
+{% call section("rates", "Reward rates.", "3.5% to 6% in BTC.", line="Your trading volume over the last 24 hours sets your annual rate. The window is rolling, so your rate can move as trades enter or leave it.") %}
+  {{ compare(["24-hour trading volume", "Annual reward rate"], [
+    ["$0 (no trading)", "3.5%"],
+    ["$500+", "4.0%"],
+    ["$2,500+", "4.5%"],
+    ["$5,000+", "5.0%"],
+    ["$10,000+", "5.5%"],
+    ["$25,000+", "6.0%"]
+  ], false, "USD on Spark reward rate tiers") }}
+{% endcall %}
+
+{% call section("how", "How it works.", "Dollars in, sats out.", line="An eligible balance earns automatically.", recess=true) %}
+  {{ steps([
+    { title: "Get USD on Spark", text: "Swap BTC to USD in Blitz, or receive USDT or USDC through an <a href='/pages/accumulation-addresses/'>accumulation address</a> and have it converted." },
+    { title: "Hold $10 or more", text: "Your daily average balance must reach $10. The first $5,000 earns rewards." },
+    { title: "Receive BTC daily", text: "Payouts are scheduled for 01:00 UTC and arrive as sats in your Spark wallet." }
+  ]) }}
+{% endcall %}
+
+{% call section("math", "The math.", "What you could earn.", line="Daily reward in dollars = average balance (up to $5,000) × annual rate ÷ 365, converted to BTC at the current price.") %}
+  {{ compare(["USD balance (rate)", "Per day", "Per 30 days"], [
+    ["$1,000 (3.5%)", "96 sats", "2,877 sats"],
+    ["$1,000 (4.0%)", "110 sats", "3,288 sats"],
+    ["$5,000 (3.5%)", "479 sats", "14,384 sats"],
+    ["$10,000 (3.5%)", "479 sats", "14,384 sats"],
+    ["$5,000 (5.0%)", "685 sats", "20,548 sats"],
+    ["$5,000 (6.0%)", "822 sats", "24,658 sats"]
+  ], false, "Example BTC rewards by USD balance") }}
+  <p class="sec-line" style="margin-top:1rem">Examples assume BTC at $100,000 and a constant balance and rate. Your payout will vary with your balance, rate, and the BTC price.</p>
+{% endcall %}
+
+{% call section("details", "Read before you hold.", "Limits and risks.", recess=true) %}
+  {{ cards([
+    { icon: "clock", title: "Time-weighted balance", text: "Balances count for as long as you hold them. $1,000 for 12 hours then $2,000 for 12 hours averages $1,500. A deposit just before the cutoff counts very little." },
+    { icon: "shield-check", title: "Not guaranteed", text: "Rates are variable and the program can change. Flashnet can remove users suspected of sybil attacks or other abuse." },
+    { icon: "banknote", title: "Separate from reserves", text: "Brale issues the USD on Spark and manages its reserves. Flashnet runs and funds the BTC rewards. See the <a href='https://docs.flashnet.xyz/usdb/rewards.md' target='_blank' rel='noopener'>official reward terms</a>." }
+  ]) }}
+{% endcall %}
+{% endblock %}

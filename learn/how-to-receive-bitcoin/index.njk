@@ -1,0 +1,85 @@
+---
+title: "How to Receive Bitcoin: 5 Ways | Blitz"
+description: "Learn five ways to receive Bitcoin in Blitz: Lightning address, payment request, on-chain address, or supported USDT/USDC deposits."
+ogType: article
+getBar: true
+crumb: How to Receive Bitcoin
+headline: "How to Receive Bitcoin: 5 Ways"
+article: { datePublished: "2026-09-03", dateModified: "2026-12-20" }
+hero:
+  title: "How to receive Bitcoin"
+  tone: "in Blitz Wallet."
+  lead: "Blitz Wallet lets you receive money 5 simple ways, as Bitcoin or dollars, whichever you prefer."
+  actions:
+    - { label: "Get Blitz to receive", href: /pages/download/, download: true }
+    - { label: "See the steps", href: "#steps", ghost: true }
+howTo:
+  name: "How to receive Bitcoin in Blitz Wallet"
+  steps:
+    - title: "Create your Blitz wallet"
+      text: "Download Blitz for <a href='https://apps.apple.com/us/app/blitz-wallet/id6476810582' target='_blank' rel='noopener'>iOS</a>, <a href='https://play.google.com/store/apps/details?id=com.blitzwallet' target='_blank' rel='noopener'>Android</a>, or <a href='https://wallet.blitzwalletapp.com' target='_blank' rel='noopener'>web</a>. Write your 12-word recovery phrase on paper and store it safely. Blitz does not store the phrase; enter it only in a verified restore or recovery flow."
+    - title: "Share your Lightning Address"
+      text: "Share your <a href='/pages/lightning-address/'>Lightning address</a> anywhere to receive payments from compatible Lightning wallets."
+    - title: "Request an exact amount"
+      text: "Create an invoice with an amount and an optional note, then show the QR code. The sender scans it to pay."
+    - title: "Use a regular Bitcoin address"
+      text: "For exchange withdrawals or large transfers, use an on-chain address beginning with <code>bc1...</code>. Confirmation time and fees depend on network conditions."
+    - title: "Get paid in USDT or USDC"
+      text: "Create an <a href='/pages/accumulation-addresses/'>accumulation address</a> and share it with the correct network. Blitz supports Arbitrum, Base, BNB Chain, Ethereum, Optimism, Plasma, Polygon, Solana, and Tron."
+    - title: "Keep dollars or Bitcoin"
+      text: "Move between BTC and dollars after reviewing the current quote, route, and fee. <a href='/pages/stablecoins/'>Learn about USDB</a>."
+close:
+  title: "Ready for your first payment?"
+  line: "Create your Blitz Wallet, copy your address, and share it with anyone."
+  actions:
+    - { label: "Create wallet and receive", href: /pages/download/, download: true }
+    - { label: "Get a Lightning Address", href: /pages/lightning-address/, ghost: true }
+faqTitle: "Common questions"
+faq:
+  - q: "How do I receive Bitcoin for the first time?"
+    a: "Create a free Blitz wallet and save your 12 words. Tap Receive, copy your Lightning Address (you@blitzwalletapp.com), and share it with the sender. Payment speed depends on the route and service availability. Keep the balance as Bitcoin or USDB where supported. New to backups? <a href='/learn/what-is-seed-phrase/'>What 12 words mean</a>."
+  - q: "My sender only has USDT on Tron. Can they still pay me?"
+    a: "Yes. In Blitz create a Tron digital dollar accumulation address and choose to auto-convert to Bitcoin or keep as dollars. They send USDT on Tron and it shows up in Blitz as the balance you chose. The same works for USDT or USDC on Arbitrum, Base, BNB Chain, Ethereum, Optimism, Plasma, Polygon, and Solana. <a href='/pages/accumulation-addresses/'>Learn about accumulation addresses</a>."
+  - q: "What is the difference between Lightning, Spark, and on-chain?"
+    a: "Lightning and supported Spark payment flows are designed for fast everyday payments; speed and fees depend on the route. On-chain is a Bitcoin network transaction, and confirmation time depends on network conditions and the fee. Review the payment details before confirming."
+  - q: "Should I receive in Bitcoin (BTC) or dollars (USDB)?"
+    a: "Choose the balance that fits how you plan to use it. Bitcoin's price changes; USDB is a dollar-denominated stablecoin with issuer, redemption, and network risks. Check the current quote, route, and fee before confirming a swap. <a href='/pages/stablecoins/'>What is USDB?</a>"
+  - q: "Is this safe? Who controls my money?"
+    a: "Blitz does not store your 12-word seed phrase, and you control the phrase. Spark operators co-sign ordinary transfers. If they go offline, Spark's unilateral exit lets you withdraw to Bitcoin without them, though today it's a technical process that isn't built into Blitz. See the <a href='/pages/security/'>security and recovery guide</a>."
+---
+{% extends "layouts/page.njk" %}
+{% from "components/sections.njk" import section, cards, steps, compare %}
+
+{% block body %}
+{% call section("ways", "Pick your way.", "Match what your sender has.", line="You only need one wallet. Share the address that matches how the other person wants to pay, and keep it as Bitcoin (BTC) or dollars (USDB). USDB is a dollar-denominated stablecoin with issuer and redemption risks.") %}
+  {{ compare(["Method", "Use it when", "How fast", "Cost to you"], [
+    ["Lightning Address", "Everyday payments, tips, or your bio. It looks like an email: <code>you@blitzwalletapp.com</code>.", "Usually fast, route-dependent", "Route-dependent, check payment details"],
+    ["Lightning QR code", "You want an exact amount with a note. Works even if your phone is offline.", "Usually fast, route-dependent", "Route-dependent, check payment details"],
+    ["Bitcoin on-chain address", "Large amounts, or sending from an exchange. Starts with <code>bc1...</code>.", "Waits for network confirmations", "Network fee varies with how busy Bitcoin is"],
+    ["Digital dollar address", "Your sender only has USDT or USDC on a network like Ethereum, Solana, or Tron.", "Network-dependent, check route status", "Review the current fee before confirming"],
+    ["Swap dollars and Bitcoin", "After you receive: you want Bitcoin for savings, or dollars to spend.", "Route-dependent", "Current fee shown before confirming"]
+  ], false, "Ways to receive Bitcoin in Blitz") }}
+{% endcall %}
+
+{% call section("steps", "Six steps.", "No technical knowledge needed.", line="First time? Create your wallet, tap Receive, copy your Lightning Address, and share it with whoever pays you. <a href='/learn/what-is-seed-phrase/'>What are 12 words?</a>", recess=true) %}
+  {{ steps(howTo.steps, 3) }}
+{% endcall %}
+
+{% call section("examples", "Real examples.", "Same wallet for all of them.", line="Pick the simplest one for your sender.") %}
+  {{ cards([
+    { icon: "at-sign", title: "Lightning Address", text: "Add <code>username@blitzwalletapp.com</code> to your bio or tip page so anyone with a Lightning wallet can pay. It uses your Blitz username and also powers <code>blitzwalletapp.com/u/yourname</code>." },
+    { icon: "zap", title: "Spark or Lightning QR code", text: "For an exact in-person request, create an invoice with an amount and note. Shops can use <a href='/pages/point-of-sale/'>Point of Sale</a> to add a logo and local prices." },
+    { icon: "link", title: "Regular Bitcoin address", text: "For an exchange withdrawal or a larger transfer. Copy your <code>bc1...</code> address and follow its status in Blitz while the network confirms it." },
+    { icon: "coins", title: "USDT and USDC", text: "Create an accumulation address for your sender's network and choose whether to receive BTC or USDB." },
+    { icon: "repeat-2", title: "Swap dollars and Bitcoin", text: "Received dollars but want to save in Bitcoin, or the other way round? Choose a direction and review the rate and fee before confirming." },
+    { icon: "users", title: "Blitz contact", text: "When you both use Blitz, add each other as contacts, then send or request by name. No address or QR code needed." }
+  ], 3) }}
+{% endcall %}
+
+{% call section("control", "Your keys.", "Your choice of balance.", recess=true) %}
+  {{ cards([
+    { icon: "shield-check", title: "You control your seed phrase", text: "Blitz does not store your 12-word phrase. Spark operators co-sign ordinary transfers.", href: "/pages/self-custody/", link: "How self-custody works" },
+    { icon: "wallet", title: "One wallet, two views", text: "View your balance as BTC or USDB. Supported networks and routes can change, so check the payment details in the app.", href: "/pages/stablecoins/", link: "About stablecoins" }
+  ], 2) }}
+{% endcall %}
+{% endblock %}

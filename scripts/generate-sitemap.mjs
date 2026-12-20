@@ -127,25 +127,30 @@ const staticPages = [
     file: "pages/nwc/index.njk",
     priority: "0.80",
   },
-  { loc: "/learn/", file: "learn/index.html", priority: "0.80" },
+  { loc: "/learn/", file: "learn/index.njk", priority: "0.80" },
   {
     loc: "/learn/how-to-receive-bitcoin/",
-    file: "learn/how-to-receive-bitcoin/index.html",
+    file: "learn/how-to-receive-bitcoin/index.njk",
     priority: "0.90",
   },
   {
     loc: "/learn/best-bitcoin-wallet-for-beginners/",
-    file: "learn/best-bitcoin-wallet-for-beginners/index.html",
+    file: "learn/best-bitcoin-wallet-for-beginners/index.njk",
     priority: "0.90",
   },
   {
     loc: "/learn/send-bitcoin-to-friends/",
-    file: "learn/send-bitcoin-to-friends/index.html",
+    file: "learn/send-bitcoin-to-friends/index.njk",
     priority: "0.90",
   },
   {
     loc: "/learn/what-is-seed-phrase/",
-    file: "learn/what-is-seed-phrase/index.html",
+    file: "learn/what-is-seed-phrase/index.njk",
+    priority: "0.90",
+  },
+  {
+    loc: "/learn/usd-btc-rewards/",
+    file: "learn/usd-btc-rewards/index.njk",
     priority: "0.90",
   },
 ];
