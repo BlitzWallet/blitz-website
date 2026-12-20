@@ -29,7 +29,9 @@
     font-weight: 500;
     line-height: 1;
     white-space: nowrap;
-    transition: background-color 160ms var(--ease-ui), color 160ms var(--ease-ui);
+    transition:
+      background-color 160ms var(--ease-ui),
+      color 160ms var(--ease-ui);
   }
   .cta--solid {
     background: var(--accent);
@@ -101,6 +103,108 @@
   .btn svg {
     width: 1.15em;
     height: 1.15em;
+  }
+
+  /* Download sheet: a bottom half sheet, opened by .download-btn on desktop. */
+  .get-sheet {
+    width: min(100%, 1320px);
+    max-width: none;
+    max-height: calc(100dvh - 1rem);
+    margin: auto auto 0;
+    padding: 0;
+    border: var(--hair);
+    border-bottom: 0;
+    border-radius: var(--r-card) var(--r-card) 0 0;
+    background: var(--paper);
+    color: var(--ink);
+    overscroll-behavior: contain;
+    translate: 0 100%;
+    transition:
+      translate var(--dur-4) var(--ease-enter),
+      overlay var(--dur-4) allow-discrete,
+      display var(--dur-4) allow-discrete;
+  }
+  .get-sheet[open] {
+    translate: 0 0;
+  }
+  .get-sheet::backdrop {
+    background: rgb(0 0 0 / 0);
+    transition:
+      background-color var(--dur-4) var(--ease-ui),
+      overlay var(--dur-4) allow-discrete,
+      display var(--dur-4) allow-discrete;
+  }
+  .get-sheet[open]::backdrop {
+    background: rgb(0 0 0 / 0.5);
+  }
+  @starting-style {
+    .get-sheet[open] {
+      translate: 0 100%;
+    }
+    .get-sheet[open]::backdrop {
+      background: rgb(0 0 0 / 0);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .get-sheet,
+    .get-sheet::backdrop {
+      transition: none;
+    }
+  }
+  html:has(.get-sheet[open]) {
+    overflow: hidden;
+  }
+  .get-sheet__body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+  .get-sheet__close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--track);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .get-sheet__close svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .get-sheet .get-sheet__title {
+    margin-top: 1.5rem; /* clears the close button */
+    font-size: 2rem;
+  }
+  /* Always dark on white so it scans in every theme; padding is the quiet zone. */
+  .get-sheet__qr {
+    width: min(19rem, 100%, 42dvh);
+    aspect-ratio: 1;
+    padding: 1rem;
+    border: var(--hair);
+    border-radius: var(--r-card);
+    background: #fff;
+  }
+  .get-sheet__qr svg {
+    width: 100%;
+    height: 100%;
+  }
+  .get-sheet__note {
+    max-width: 20rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  .get-sheet__stores {
+    justify-content: center;
   }
 
   /* Store buttons: official-feeling, built from the site's own svgs. */
