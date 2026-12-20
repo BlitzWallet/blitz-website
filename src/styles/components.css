@@ -420,6 +420,17 @@
     color: var(--muted);
   }
 
+  .features-panel .features-panel__all {
+    grid-column: 1 / -1;
+    justify-items: center;
+    margin-top: 0.5rem;
+    background: var(--bg);
+    font-weight: 500;
+  }
+  .features-panel .features-panel__all:hover {
+    background: var(--line);
+  }
+
   /* Mobile menu: native <dialog> (focus trap + Esc for free). */
   .menu-sheet {
     position: fixed;

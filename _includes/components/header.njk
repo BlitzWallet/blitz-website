@@ -31,6 +31,7 @@
       {%- endfor %}
     </div>
     {%- endfor %}
+    <a class="features-panel__all" href="{{ item.href }}">All features</a>
   </div>
   {%- endif %}{% endfor %}
 </header>
@@ -46,17 +47,17 @@
     {%- for item in site.nav %}{% if item.groups %}
     {#- Open the group holding the current page, else the first one. #}
     {%- set current = 0 %}
-    {%- for group in item.groups %}{% for link in group.items %}{% if link.href == page.url and link.href != item.href %}{% set current = loop.parent.loop.index0 %}{% endif %}{% endfor %}{% endfor %}
+    {%- for group in item.groups %}{% for link in group.items %}{% if link.href == page.url %}{% set current = loop.parent.loop.index0 %}{% endif %}{% endfor %}{% endfor %}
     {%- for group in item.groups %}
     <details class="menu-group" name="menu-group"{% if loop.index0 == current %} open{% endif %}>
       <summary>{{ group.title }}{{ chev | safe }}</summary>
       <ul>
-        {%- for link in group.items %}{% if link.href != item.href %}
+        {%- for link in group.items %}
         <li><a href="{{ link.href }}"{% if link.href == page.url %} aria-current="page"{% endif %}>
           <span class="menu-group__icon">{% icon link.icon %}</span>
           <span><strong>{{ link.label }}</strong><small>{{ link.note }}</small></span>
         </a></li>
-        {%- endif %}{% endfor %}
+        {%- endfor %}
       </ul>
     </details>
     {%- endfor %}

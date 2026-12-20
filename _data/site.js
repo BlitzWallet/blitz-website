@@ -23,31 +23,29 @@ export default {
       href: "/features/",
       groups: [
         {
-          title: "Pay and get paid",
+          title: "Send and receive",
           items: [
             { label: "Pay contacts", href: "/pages/bitcoin-wallet/", note: "Send by name, free between Blitz users", icon: "users" },
+            { label: "Lightning address", href: "/pages/lightning-address/", note: "you@blitzwalletapp.com", icon: "at-sign" },
             { label: "Gifts", href: "/pages/gifts/", note: "Send Bitcoin with a link", icon: "gift" },
             { label: "Pools", href: "/pages/pools/", note: "Collect money as a group", icon: "hand-coins" },
-            { label: "Lightning address", href: "/pages/lightning-address/", note: "you@blitzwalletapp.com", icon: "at-sign" },
+            { label: "Stablecoins", href: "/pages/stablecoins/", note: "Receive USDT and USDC, hold dollars", icon: "circle-dollar-sign" },
           ],
         },
         {
-          title: "Save and organize",
-          items: [
-            { label: "Accounts", href: "/pages/accounts/", note: "Spending, savings and business", icon: "wallet" },
-            { label: "Dollar Goals", href: "/pages/dollar-goals/", note: "Save toward something in dollars", icon: "target" },
-            { label: "Stablecoins", href: "/pages/stablecoins/", note: "Hold and swap USD", icon: "circle-dollar-sign" },
-            { label: "Analytics", href: "/pages/analytics/", note: "See where your money goes", icon: "chart-column" },
-          ],
-        },
-        {
-          title: "For business & spend",
+          title: "Ways to spend",
           items: [
             { label: "Merchants", href: "/pages/merchants/", note: "Places that accept Bitcoin", icon: "store" },
             { label: "Gift Cards", href: "/pages/gift-cards/", note: "Shop everyday brands with BTC", icon: "credit-card" },
-            { label: "Point of Sale", href: "/pages/point-of-sale/", note: "Take Bitcoin at the counter", icon: "calculator" },
             { label: "Wallet Connect", href: "/pages/nwc/", note: "Connect apps with budgets", icon: "plug" },
-            { label: "All features", href: "/features/", note: "Everything Blitz can do" },
+          ],
+        },
+        {
+          title: "Manage your money",
+          items: [
+            { label: "Accounts", href: "/pages/accounts/", note: "Spending, savings and business", icon: "wallet" },
+            { label: "Dollar Goals", href: "/pages/dollar-goals/", note: "Save toward something in dollars", icon: "target" },
+            { label: "Analytics", href: "/pages/analytics/", note: "See where your money goes", icon: "chart-column" },
           ],
         },
       ],
