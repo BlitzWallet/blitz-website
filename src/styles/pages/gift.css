@@ -40,10 +40,18 @@
       transform-origin: 500px 500px;
       animation: gift-ring 7s ease-in-out infinite alternate;
     }
-    .gift__lines circle:nth-child(2) { animation-delay: -5.6s; }
-    .gift__lines circle:nth-child(3) { animation-delay: -4.2s; }
-    .gift__lines circle:nth-child(4) { animation-delay: -2.8s; }
-    .gift__lines circle:nth-child(5) { animation-delay: -1.4s; }
+    .gift__lines circle:nth-child(2) {
+      animation-delay: -5.6s;
+    }
+    .gift__lines circle:nth-child(3) {
+      animation-delay: -4.2s;
+    }
+    .gift__lines circle:nth-child(4) {
+      animation-delay: -2.8s;
+    }
+    .gift__lines circle:nth-child(5) {
+      animation-delay: -1.4s;
+    }
   }
   @keyframes gift-ring {
     from {
@@ -103,6 +111,28 @@
     color: var(--muted);
     line-height: 1.6;
   }
+  .gift__done {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    max-width: 26rem;
+    padding: 2.5rem 1.75rem 2rem;
+    border-radius: 28px;
+    background: var(--bg);
+    color: var(--ink);
+    text-align: center;
+  }
+  .gift__done .gift__actions {
+    --on-accent: var(--white);
+    margin-top: 0.5rem;
+  }
+  .gift__done .gift__logo {
+    margin-bottom: 1.5rem;
+    color: var(--blue);
+  }
   .gift__loading {
     display: grid;
     justify-items: center;
@@ -122,21 +152,6 @@
     to {
       rotate: 1turn;
     }
-  }
-  .gift__icon {
-    display: grid;
-    place-items: center;
-    align-self: center;
-    width: 4rem;
-    height: 4rem;
-    margin-bottom: 1rem;
-    border-radius: 50%;
-    background: var(--accent);
-    color: var(--on-accent);
-  }
-  .gift__icon svg {
-    width: 1.75rem;
-    height: 1.75rem;
   }
   .gift__amount {
     font-family: "Blitz Sats", Poppins, sans-serif;
