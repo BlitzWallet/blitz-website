@@ -238,9 +238,9 @@ Inline SVG, outline, `stroke="currentColor"`, width 1.4–1.6 (1.8 for small che
 
 ## 10. Legacy pages and Netlify functions
 
-Content pages under `/pages/` are migrated. Page-specific CSS lives in `src/styles/pages/`.
+Content pages under `/pages/`, the 404, tips, pay and child pages are migrated. Page-specific CSS lives in `src/styles/pages/`. `flow.css` holds the payment-flow panel (`.flow`, `.flow__panel`, `.flow__input`, `.flow__qr`) used by tips and pay. `pages/pay/` is standalone (not `base.njk`) so no analytics ever sees the invoice in the URL.
 
-The remaining legacy `.html` pages (`learn/`, root pages, `pages/pay/`, `pages/child/`) and the `/u/`, `/gift/`, `/pools/` functions **do not have the homepage look yet**. They use:
+The remaining legacy `.html` pages (`learn/` and `200.html`) and the `/u/`, `/gift/`, `/pools/` functions **do not have the homepage look yet**. They use:
 
 | File | Purpose |
 | --- | --- |

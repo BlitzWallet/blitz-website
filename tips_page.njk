@@ -1,0 +1,406 @@
+---
+title: "Bitcoin Tips"
+description: "Receive payments from anyone with Blitz Wallet. Accept Bitcoin, Lightning payments, and supported stablecoins through simple payment pages."
+robots: "noindex, follow"
+---
+{#- Served for /:username (netlify.toml). pages/tips/tips.js drives the screens by id. -#}
+{% extends "layouts/base.njk" %}
+{% block styles %}
+    <link rel="stylesheet" href="/src/styles/pages/flow.css" />
+    <link rel="stylesheet" href="/src/styles/pages/tips.css" />
+    <link rel="stylesheet" href="/src/styles/flow-shell.css" />
+{%- endblock %}
+{% block scripts %}
+    <script src="/pages/tips/tips.js" defer></script>
+{%- endblock %}
+{% block head %}
+    <meta name="apple-itunes-app" content="app-id=6476810582, app-argument=https://blitzwalletapp.com/" />
+{%- endblock %}
+{% block content %}
+<div class="flow">
+      <div class="profile-loader" id="profile-loader">
+        <div class="profile-loader__spinner"></div>
+      </div>
+      <div class="tips-container flow__panel">
+        <!-- Input Screen -->
+        <div class="input-screen flow-step" id="input-screen">
+          <div class="input-actions">
+            <button
+              type="button"
+              class="input-action-btn"
+              id="currency-button"
+              aria-label="Switch currency"
+              title="Switch currency"
+            >
+              <i data-lucide="circle-dollar-sign"></i>
+            </button>
+            <button
+              type="button"
+              class="input-action-btn"
+              aria-label="Past swaps"
+              title="Past swaps"
+              onclick="showSwapHistory(event)"
+            >
+              <i data-lucide="menu"></i>
+            </button>
+          </div>
+
+          <div class="profile-section">
+            <div class="avatar-toggle" id="avatar-toggle">
+              <div class="avatar-primary" id="avatar-primary">
+                <i
+                  style="width: 40px; height: 40px"
+                  data-lucide="user-round"
+                ></i>
+              </div>
+              <div class="avatar-badge" id="avatar-badge"></div>
+            </div>
+            <span class="username-display" id="username-display">username</span>
+          </div>
+
+          <div class="amount-section">
+            <div class="amount-display">
+              <span class="dollar-sign" id="currency-symbol">$</span>
+              <input
+                type="text"
+                class="amount-input"
+                id="amount-input"
+                aria-label="Amount"
+                placeholder="0"
+                inputmode="decimal"
+              />
+            </div>
+          </div>
+
+          <button class="cta cta--solid tip-button" id="tip-button">Continue</button>
+
+          <div class="currency-dropdown" id="currency-dropdown">
+            <div class="currency-dropdown-header">
+              <span class="currency-dropdown-title">Select currency</span>
+              <button
+                type="button"
+                class="currency-dropdown-close"
+                id="currency-dropdown-close"
+                aria-label="Close"
+              >
+                <i data-lucide="x"></i>
+              </button>
+            </div>
+            <input
+              type="text"
+              class="currency-search flow__input"
+              id="currency-search"
+              placeholder="Search currency..."
+            />
+            <div class="currency-list" id="currency-list"></div>
+          </div>
+
+          <!-- historical swaps (mirrors the currency dropdown) -->
+          <div class="swap-history-dropdown" id="tip-swap-history-overlay">
+            <div class="currency-dropdown-header">
+              <span class="currency-dropdown-title">Past swaps</span>
+              <button
+                type="button"
+                class="currency-dropdown-close"
+                id="swap-history-close"
+                aria-label="Close"
+              >
+                <i data-lucide="x"></i>
+              </button>
+            </div>
+            <div class="swap-history-list" id="tip-swap-history-list"></div>
+          </div>
+        </div>
+
+        <!-- Payment Type Screen -->
+        <div class="tips-screen flow-step" id="payment-type-screen">
+          <h2 class="flow__title">How would you like to pay?</h2>
+          <div class="payment-options">
+            <button
+              class="payment-option-btn"
+              id="pay-lightning"
+              onclick="selectPaymentMethod('lightning')"
+            >
+              <div
+                class="payment-option-icon-wrap payment-option-icon-wrap--bitcoin"
+              >
+                <img
+                  alt="Bitcoin icon"
+                  src="/src/assets/images/bitcoinIcon.png"
+                />
+              </div>
+              <div class="payment-option-text">
+                <span class="payment-option-label">Bitcoin</span>
+                <span class="payment-option-sub">Via Lightning</span>
+              </div>
+            </button>
+
+            <button
+              class="payment-option-btn"
+              id="pay-usdc"
+              onclick="selectPaymentMethod('usdc')"
+            >
+              <div
+                class="payment-option-icon-wrap payment-option-icon-wrap--stable"
+              >
+                <img
+                  alt="Dollar icon"
+                  src="/src/assets/images/dollarIcon.png"
+                />
+              </div>
+              <div class="payment-option-text">
+                <span class="payment-option-label">Stablecoins</span>
+                <span class="payment-option-sub">USDC or USDT</span>
+              </div>
+            </button>
+          </div>
+
+          <button
+            class="cta cta--ghost"
+            onclick="resetToInputScreen()"
+          >
+            Back
+          </button>
+        </div>
+
+        <!-- Network Select Screen -->
+        <div class="tips-screen flow-step" id="network-screen">
+          <h2 class="flow__title">Select Network</h2>
+          <div class="currency-toggle">
+            <button
+              class="currency-toggle-btn active"
+              id="toggle-usdc"
+              onclick="selectCryptoToken('USDC')"
+            >
+              USDC
+            </button>
+            <button
+              class="currency-toggle-btn"
+              id="toggle-usdt"
+              onclick="selectCryptoToken('USDT')"
+            >
+              USDT
+            </button>
+          </div>
+          <div class="network-grid" id="network-grid"></div>
+          <button
+            class="cta cta--solid"
+            onclick="showRefundAddressScreen()"
+          >
+            Continue
+          </button>
+          <button
+            class="cta cta--ghost"
+            onclick="showScreen('payment-type-screen')"
+          >
+            Back
+          </button>
+        </div>
+
+        <!-- Refund Address Screen -->
+        <div class="tips-screen flow-step" id="refund-address-screen">
+          <h2 class="flow__title">Refund Address</h2>
+          <p class="flow__note">
+            If the swap fails, funds will be returned to this address.
+          </p>
+          <input
+            type="text"
+            class="refund-input flow__input"
+            id="refund-address-input"
+            placeholder="Your address (optional)"
+          />
+          <button
+            class="cta cta--solid"
+            onclick="confirmStablecoin()"
+          >
+            Continue
+          </button>
+          <button
+            class="cta cta--ghost"
+            onclick="showScreen('network-screen')"
+          >
+            Back
+          </button>
+        </div>
+
+        <!-- Creating Swap Screen -->
+        <div class="tips-screen flow-step" id="creating-swap-screen">
+          <div class="creating-content">
+            <div class="creating-spinner" id="creating-spinner"></div>
+            <p class="creating-status flow__note" id="creating-status">Creating swap…</p>
+            <p
+              class="creating-error flow__error"
+              id="creating-error"
+              style="display: none"
+            ></p>
+            <button
+              class="cta cta--ghost"
+              id="creating-back-btn"
+              style="display: none"
+              onclick="showScreen('network-screen')"
+            >
+              Go back
+            </button>
+          </div>
+        </div>
+
+        <!-- Stable Pay Screen -->
+        <div class="tips-screen flow-step" id="stable-pay-screen">
+          <p class="qr-screen-title flow__title" id="stable-screen-title">
+            Send USDC on Ethereum
+          </p>
+          <p class="qr-amount flow__amount" id="stable-amount">0.00 USDC</p>
+          <div class="flow__qr clickable" id="stable-qr-wrapper">
+            <div id="qr-stable-address"></div>
+            <span class="qr-tap-hint">Tap to copy</span>
+          </div>
+          <div class="qr-copy-row">
+            <span class="qr-copy-text" id="stable-address-text"></span>
+            <button
+              class="qr-clipboard-btn"
+              id="copy-stable-addr-btn"
+              aria-label="Copy address"
+            >
+              <i size="18" data-lucide="copy"></i>
+            </button>
+          </div>
+          <div
+            class="stable-tron-submit"
+            id="stable-tron-submit"
+            style="display: none"
+          >
+            <p class="flow__note">
+              Paste your Tron transaction hash to confirm your payment.
+            </p>
+            <input
+              type="text"
+              class="refund-input flow__input"
+              id="stable-tron-txhash"
+              placeholder="Transaction hash"
+            />
+            <p
+              class="creating-error flow__error"
+              id="stable-tron-error"
+              style="display: none"
+            ></p>
+            <button
+              class="cta cta--solid"
+              onclick="submitTronDeposit()"
+            >
+              Submit payment
+            </button>
+          </div>
+          <div class="qr-actions">
+            <button class="cta cta--solid" id="stable-primary-btn">
+              Connect and Pay
+            </button>
+            <button
+              class="cta cta--ghost"
+              id="stable-cancel-btn"
+              onclick="resetToInputScreen()"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+
+        <!-- Processing Screen -->
+        <div class="tips-screen flow-step" id="stable-processing-screen">
+          <div class="creating-content">
+            <div class="creating-spinner" id="stable-processing-spinner"></div>
+            <p class="creating-status flow__note" id="stable-processing-status">
+              Waiting for payment…
+            </p>
+            <p
+              class="creating-error flow__error"
+              id="stable-processing-error"
+              style="display: none"
+            ></p>
+            <button
+              class="cta cta--solid"
+              id="stable-processing-restart-btn"
+              style="display: none"
+              onclick="resetToInputScreen()"
+            >
+              Start over
+            </button>
+          </div>
+        </div>
+
+        <!-- Success Screen -->
+        <div class="tips-screen flow-step" id="stable-success-screen">
+          <div class="success-content">
+            <div class="success-icon" aria-hidden="true"><i data-lucide="check"></i></div>
+            <h2 class="success-title flow__title">Payment Received!</h2>
+            <p class="success-sub flow__note">The swap was completed successfully.</p>
+            <button
+              class="cta cta--solid"
+              onclick="resetToInputScreen()"
+            >
+              Pay Again
+            </button>
+          </div>
+        </div>
+
+        <!-- Creating invoice Screen -->
+        <div class="tips-screen flow-step" id="creating-invoice-screen">
+          <div class="creating-content">
+            <div class="creating-spinner"></div>
+            <p class="creating-status flow__note">
+              Creating invoice…
+            </p>
+
+            <button
+              class="cta cta--ghost"
+              style="display: none"
+              onclick="resetToInputScreen()"
+            >
+              Go back
+            </button>
+          </div>
+        </div>
+
+        <!-- Invoice Screen -->
+        <div class="tips-screen flow-step" id="invoice-screen">
+          <p class="qr-screen-title flow__title">Send Bitcoin Via Lightning</p>
+          <p class="qr-amount flow__amount" id="invoice-amount"></p>
+          <div class="flow__qr clickable" id="invoice-qr-wrapper">
+            <div id="invoice-qr-code"></div>
+            <span class="qr-tap-hint">Tap to copy</span>
+          </div>
+          <div class="qr-actions">
+            <button class="cta cta--solid" id="invoice-primary-btn">
+              Copy Invoice
+            </button>
+            <button class="cta cta--ghost" id="invoice-cancel-btn">
+              Cancel
+            </button>
+          </div>
+        </div>
+
+        <!-- Success Screen -->
+        <div class="tips-screen flow-step" id="bitcoin-success-screen">
+          <div class="success-content">
+            <div class="success-icon" aria-hidden="true"><i data-lucide="check"></i></div>
+            <h2 class="success-title flow__title">Payment Received!</h2>
+            <p class="success-sub flow__note">The payment was completed successfully.</p>
+            <button
+              class="cta cta--solid"
+              onclick="resetToInputScreen()"
+            >
+              Pay Again
+            </button>
+          </div>
+        </div>
+
+        <!-- Copy overlay -->
+        <div id="alert-overlay" class="overlay-backdrop">
+          <div class="overlay-card">
+            <p class="overlay-title">Notice</p>
+            <p id="alert-message" class="overlay-body"></p>
+            <button type="button" class="cta cta--solid" onclick="closeAlert()">OK</button>
+          </div>
+        </div>
+      </div>
+</div>
+{% endblock %}

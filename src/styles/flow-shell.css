@@ -1,0 +1,21 @@
+/* Shared by every step-by-step payment screen (tips_page.njk, handle-paylink,
+   handle-pool): each new step fades in and rises slightly. Unlayered so the
+   Netlify pages (old design) can link it. */
+
+/* backwards, not both: a held transform would trap absolute/fixed children. */
+.flow-step {
+  animation: flow-in 300ms cubic-bezier(0.15, 0.5, 0.5, 1) backwards;
+}
+
+@keyframes flow-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-step {
+    animation: none;
+  }
+}

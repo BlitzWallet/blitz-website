@@ -31,7 +31,7 @@ No test suite is configured.
 ### Eleventy and the component system
 
 - Every URL keeps its file path (global permalink in `eleventy.config.js`), e.g. `pages/about/index.html` → `/pages/about/`.
-- **Legacy pages** are `.html` files passed through *untemplated* (byte-identical), using the old chrome and `src/assets/styles/index.css`. Every content page under `/pages/` is now `.njk`; what's left in `.html` is `learn/`, the root pages (`404`, `200`, `tips_page`) and the standalone flows `pages/pay/` and `pages/child/`.
+- **Legacy pages** are `.html` files passed through *untemplated* (byte-identical), using the old chrome and `src/assets/styles/index.css`. Every content page under `/pages/` is now `.njk`; what's left in `.html` is `learn/` and `200.html`.
 - **New/migrated pages** are `.njk` and extend `_includes/layouts/base.njk` (head/SEO meta, header, footer, download modal). Front matter: `title`, `description`, optional `ogImage`, `robots`, `getBar`.
 - Site data (store links, nav, footer columns) lives in `_data/site.js`, the only place to change links.
 - Components: `_includes/components/` (`header`, `footer`, `ui.njk` macros: `phone`, `stores`, `avatar`, `chip`; `app.njk`: coded Blitz app screens).

@@ -1,0 +1,94 @@
+/* /pay: the app's Lightning invoice screen (receiveBtcPage.js) with a page
+   header in place of the top bar. */
+@layer sections {
+  .pay {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100dvh;
+    padding: 1.75rem 1.25rem 0;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  .pay [hidden] {
+    display: none !important;
+  }
+  .pay__col {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    width: 100%;
+    max-width: 25rem;
+    overflow-wrap: anywhere;
+  }
+  .pay__title {
+    font-size: 1.75rem;
+    font-weight: 500;
+    line-height: 2.125rem;
+    letter-spacing: -0.035rem;
+  }
+  .pay__sub {
+    margin-top: 0.5rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.375rem;
+  }
+  .pay__amount {
+    margin-top: 1.5rem;
+    font-size: 3rem;
+    font-weight: 500;
+    line-height: 3.5rem;
+    letter-spacing: -0.035em;
+    font-variant-numeric: tabular-nums;
+  }
+  .pay__empty {
+    margin: auto 0;
+  }
+  /* The QR card stays dark on white in every theme so it always scans. */
+  .pay__card {
+    width: 100%;
+    margin-top: 1.375rem;
+    padding: 1.375rem 1.375rem 1.125rem;
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    background: #fff;
+    color: #15161a;
+    text-align: center;
+    cursor: pointer;
+  }
+  .pay__card:active {
+    opacity: 0.8;
+  }
+  .pay__card svg {
+    width: 100%;
+  }
+  .pay__hint {
+    display: block;
+    margin-top: 1rem;
+    font-size: 0.9375rem;
+    line-height: 1.25rem;
+  }
+  .pay__actions {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    gap: 0.75rem;
+    margin-top: auto;
+    padding: 1.5rem 0 calc(1.25rem + env(safe-area-inset-bottom));
+    background: linear-gradient(transparent, var(--bg) 1.5rem);
+  }
+  .pay__actions .cta {
+    flex: 1;
+    gap: 0.5rem;
+    padding: 0 0.75rem;
+  }
+  .pay__actions svg {
+    width: 1.125rem;
+    height: 1.125rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}

@@ -195,7 +195,9 @@ function generateHTML({
 
     <!-- QR Code Library -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="/src/js/styled-qr.js"></script>
 
+    <link rel="stylesheet" href="/src/styles/flow-shell.css" />
     <style>
       ${designCss}
 
@@ -430,14 +432,8 @@ function generateHTML({
         align-items: center;
         gap: 1rem;
         width: 100%;
-        animation: fadeIn 0.2s ease;
       }
       .tips-screen.active { display: flex; }
-
-      @keyframes fadeIn {
-        from { opacity: 0; transform: translateY(6px); }
-        to   { opacity: 1; transform: translateY(0); }
-      }
 
       .screen-title {
         font-size: 1.25rem;
@@ -980,14 +976,14 @@ function generateHTML({
       <div class="paylink-card">
 
         <!-- Screen 0: Loading -->
-        <div id="screen-loading" class="tips-screen active">
+        <div id="screen-loading" class="tips-screen flow-step active">
           <div class="creating-content">
             <div class="spinner" style="--spinner-size: 40px;"></div>
           </div>
         </div>
 
         <!-- Screen 1: initial payment chooser -->
-        <div id="screen-initial" class="tips-screen">
+        <div id="screen-initial" class="tips-screen flow-step">
           <div class="request-text">
             <p class="requester" id="initial-requester"></p>
             <p class="amount" id="initial-amount" style="display:none;"></p>
@@ -1027,7 +1023,7 @@ function generateHTML({
         </div>
 
         <!-- Screen 2: Network selection -->
-        <div id="screen-network" class="tips-screen">
+        <div id="screen-network" class="tips-screen flow-step">
           <button class="btn-back" onclick="showScreen('screen-initial')"><i data-lucide="arrow-left"></i> Back</button>
           <h2 class="screen-title">Pay with stablecoin</h2>
           <p class="screen-subtitle">Choose a token and the chain you'll send from.</p>
@@ -1040,7 +1036,7 @@ function generateHTML({
         </div>
 
         <!-- Screen 3: Refund address -->
-        <div id="screen-refund-address" class="tips-screen">
+        <div id="screen-refund-address" class="tips-screen flow-step">
           <button class="btn-back" onclick="showScreen('screen-network')"><i data-lucide="arrow-left"></i> Back</button>
           <h2 class="screen-title">Refund address</h2>
           <p class="screen-subtitle">If the swap fails, funds will be returned to this address.</p>
@@ -1050,7 +1046,7 @@ function generateHTML({
         </div>
 
         <!-- Screen: creating swap -->
-        <div id="screen-creating-swap" class="tips-screen">
+        <div id="screen-creating-swap" class="tips-screen flow-step">
           <div class="creating-content">
             <div class="creating-spinner" id="creating-spinner"></div>
             <p class="creating-status" id="creating-status">Creating swap…</p>
@@ -1060,7 +1056,7 @@ function generateHTML({
         </div>
 
         <!-- Screen: creating invoice -->
-        <div id="screen-creating-invoice" class="tips-screen">
+        <div id="screen-creating-invoice" class="tips-screen flow-step">
           <div class="creating-content">
             <div class="creating-spinner"></div>
             <p class="creating-status">Creating invoice…</p>
@@ -1068,7 +1064,7 @@ function generateHTML({
         </div>
 
         <!-- Screen: stablecoin deposit -->
-        <div id="screen-stable-pay" class="tips-screen">
+        <div id="screen-stable-pay" class="tips-screen flow-step">
           <p class="qr-screen-title" id="stable-screen-title"></p>
           <p class="qr-amount" id="stable-amount"></p>
           <div class="qr-wrapper clickable" id="stable-qr-wrapper">
@@ -1092,7 +1088,7 @@ function generateHTML({
         </div>
 
         <!-- Screen: stablecoin processing -->
-        <div id="screen-stable-processing" class="tips-screen">
+        <div id="screen-stable-processing" class="tips-screen flow-step">
           <div class="creating-content">
             <div class="creating-spinner" id="stable-processing-spinner"></div>
             <p class="creating-status" id="stable-processing-status">Waiting for payment…</p>
@@ -1102,7 +1098,7 @@ function generateHTML({
         </div>
 
         <!-- Screen: Bitcoin invoice -->
-        <div id="screen-invoice" class="tips-screen">
+        <div id="screen-invoice" class="tips-screen flow-step">
           <p class="qr-screen-title" id="invoice-title">Send Bitcoin via Lightning</p>
           <p class="qr-amount" id="invoice-amount" style="display:none;"></p>
           <div class="qr-wrapper clickable" id="invoice-qr-wrapper">
@@ -1116,7 +1112,7 @@ function generateHTML({
         </div>
 
         <!-- Screen: error / timeout -->
-        <div id="screen-error" class="tips-screen">
+        <div id="screen-error" class="tips-screen flow-step">
           <div class="error-box">
             <h2>Taking longer than expected</h2>
             <p>Your payment is still processing. Your transaction has been submitted successfully.</p>
@@ -1127,7 +1123,7 @@ function generateHTML({
         </div>
 
         <!-- Screen: Success -->
-        <div id="screen-success" class="tips-screen">
+        <div id="screen-success" class="tips-screen flow-step">
           <div class="success-content">
             <div class="success-icon"><i data-lucide="check"></i></div>
             <h2 class="success-title">Payment received!</h2>

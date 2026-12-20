@@ -1,0 +1,76 @@
+{%- from "components/ui.njk" import emptyState -%}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Pay Lightning invoice · Blitz Wallet</title>
+    <link rel="icon" href="/public/favicon/favicon.ico" />
+    <!--
+      Served at https://blitzwalletapp.com/pay (see netlify.toml). Landing page for the Blitz Telegram bot's "Open wallet" and "Copy
+      invoice" buttons: Telegram buttons can't open lightning: links or copy text
+      longer than 256 characters, so they link here instead.
+
+        /pay#<invoice>        shows the invoice with Open wallet / Copy buttons
+        /pay#open:<invoice>   also hands it to the wallet immediately
+
+      The invoice is in the URL fragment, which browsers never send to the
+      server, so it doesn't end up in server logs. No analytics on this page
+      for the same reason, so it does not use layouts/base.njk.
+    -->
+    <script>
+      try {
+        var t = localStorage.getItem("blitz-theme");
+        if (t === "dim" || t === "out") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="/src/styles/tokens.css" />
+    <link rel="stylesheet" href="/src/styles/base.css" />
+    <link rel="stylesheet" href="/src/styles/components.css" />
+    <link rel="stylesheet" href="/src/styles/pages/pay.css" />
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"
+      integrity="sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script src="/src/js/styled-qr.js"></script>
+  </head>
+  <body class="plate-theme">
+    <main class="pay">
+      <div class="pay__col">
+        <header id="header">
+          <h1 class="pay__title">Pay this invoice</h1>
+          <p class="pay__sub" id="description">Pay with any Lightning wallet.</p>
+        </header>
+        {% call emptyState("unlink", "Invalid invoice link", "This link doesn't contain a valid Lightning invoice.", class="pay__empty", attrs='id="invalid" role="alert" hidden') %}
+          <a class="cta cta--ghost" href="/">Go to Blitz Wallet</a>
+        {% endcall %}
+        {% call emptyState("clock", "Invoice expired", "Ask the sender for a new one.", class="pay__empty", attrs='id="expired" role="alert" hidden') %}
+          <a class="cta cta--ghost" href="/">Go to Blitz Wallet</a>
+        {% endcall %}
+        <div id="invoice-view" hidden>
+          <p class="pay__amount" id="amount">Any amount</p>
+          <div class="pay__card" id="qr-wrapper">
+            <div id="qr" role="img" aria-label="Invoice QR code"></div>
+            <span class="pay__hint" id="short"></span>
+          </div>
+        </div>
+        <div class="pay__actions" id="actions" hidden>
+          <button id="copy" class="cta cta--ghost" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="14" height="14" rx="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg>
+            <span id="copy-label">Copy</span>
+          </button>
+          <a id="open" class="cta cta--solid" href="#">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9z" /></svg>
+            Open wallet
+          </a>
+        </div>
+      </div>
+    </main>
+    <script src="/pages/pay/script.js"></script>
+  </body>
+</html>

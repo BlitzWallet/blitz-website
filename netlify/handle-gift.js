@@ -173,6 +173,7 @@ function generateHTML({ ogTitle, ogDescription, ogImage, giftId, giftData }) {
 
     <!-- QR Code Library -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="/src/js/styled-qr.js"></script>
 
     <style>
       ${designCss}

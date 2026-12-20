@@ -1,4 +1,4 @@
-{#- Shared UI macros. Import with: {% from "components/ui.njk" import phone, stores, avatar, chip, words %} -#}
+{#- Shared UI macros. Import with: {% from "components/ui.njk" import phone, stores, avatar, chip, words, emptyState %} -#}
 
 {#- App Store + Google Play buttons. -#}
 {% macro stores(class="") -%}
@@ -36,4 +36,20 @@
     in one after another. start offsets the index for a second sentence. -#}
 {% macro words(text, start=0) -%}
 {%- for w in text.split(" ") %}<span class="w" style="--i:{{ start + loop.index0 }}">{{ w }}</span>{% if not loop.last %} {% endif %}{% endfor -%}
+{%- endmacro %}
+
+{#- Empty / error state (app EmptyState.js). Styles: .empty in components.css.
+    icon: Lucide name. class: "empty--large", "empty--ink", "empty--danger".
+    Put optional buttons in the call body; attrs adds e.g. id or hidden. -#}
+{% macro emptyState(icon, title, sub="", class="", attrs="") -%}
+<div class="empty {{ class }}" {{ attrs | safe }}>
+  <span class="empty__disc">{% icon icon %}</span>
+  <h2 class="empty__title">{{ title }}</h2>
+  {%- if sub %}
+  <p class="empty__sub">{{ sub }}</p>
+  {%- endif %}
+  {%- if caller %}
+  <div class="empty__action">{{ caller() }}</div>
+  {%- endif %}
+</div>
 {%- endmacro %}

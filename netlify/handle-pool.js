@@ -178,10 +178,12 @@ function generateHTML({ poolId, ogTitle, ogDescription, ogImage, poolData }) {
 
     <!-- QR Code Library -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="/src/js/styled-qr.js"></script>
 
     <!-- Currency formatting -->
     <script src="/src/js/format-currency.js"></script>
 
+    <link rel="stylesheet" href="/src/styles/flow-shell.css" />
     <style>
       ${designCss}
 
@@ -967,12 +969,6 @@ function generateHTML({ poolId, ogTitle, ogDescription, ogImage, poolData }) {
         flex-direction: column;
         align-items: center;
         gap: 1rem;
-        animation: stepFadeIn 0.3s ease;
-      }
-
-      @keyframes stepFadeIn {
-        from { opacity: 0; transform: translateY(6px); }
-        to   { opacity: 1; transform: translateY(0); }
       }
 
       .flow-screen .btn-back { align-self: flex-start; margin-bottom: 0.25rem; }
@@ -1717,7 +1713,7 @@ function generateHTML({ poolId, ogTitle, ogDescription, ogImage, poolData }) {
           container.innerHTML = \`
             <div class="content-container">
               <!-- STEP: Pool Info -->
-              <div id="step-info" class="step active">
+              <div id="step-info" class="step active flow-step">
                 <div class="pool-info-header">
                  \${btcPrice && btcPrice > 0 ? \`
                     <button type="button" class="currency-switch-btn" aria-label="Switch currency" title="Switch currency" onclick="toggleDenomination()">
@@ -1778,7 +1774,7 @@ function generateHTML({ poolId, ogTitle, ogDescription, ogImage, poolData }) {
               </div>
 
               <!-- STEP: Payment method chooser -->
-              <div id="step-method" class="step flow-screen">
+              <div id="step-method" class="step flow-step flow-screen">
                 <h2 class="qr-screen-title" style="margin-bottom:0.5rem;">How would you like to pay?</h2>
                 <div class="payment-options">
                   <button class="payment-option-btn" onclick="startContribute('bitcoin')">
@@ -1815,7 +1811,7 @@ function generateHTML({ poolId, ogTitle, ogDescription, ogImage, poolData }) {
               </div>
 
               <!-- STEP: Amount Selection -->
-              <div id="step-amount" class="step">
+              <div id="step-amount" class="step flow-step">
                 <div id="amountStepBody"></div>
                  <button class="action-button secondary last" onclick="showStep('method')">
                 Back
@@ -1823,7 +1819,7 @@ function generateHTML({ poolId, ogTitle, ogDescription, ogImage, poolData }) {
               </div>
 
               <!-- STEP: Name Input -->
-              <div id="step-name" class="step">
+              <div id="step-name" class="step flow-step">
                 <h2 style="font-size:1.25rem;font-weight:500;margin-bottom:0.5rem;">Add your name</h2>
                 <p style="font-size:0.9rem;color:#888;margin-bottom:0.25rem;">Optional. This will be visible to the pool creator.</p>
 
@@ -1864,7 +1860,7 @@ function generateHTML({ poolId, ogTitle, ogDescription, ogImage, poolData }) {
               </div>
 
               <!-- STEP: Creating invoice loader (Bitcoin / Cash App) -->
-              <div id="step-creatingInvoice" class="step flow-screen">
+              <div id="step-creatingInvoice" class="step flow-step flow-screen">
                 <div class="creating-content">
                   <div class="creating-spinner"></div>
                   <p class="creating-status" id="creatingInvoiceStatus">Creating invoice…</p>
@@ -1876,7 +1872,7 @@ function generateHTML({ poolId, ogTitle, ogDescription, ogImage, poolData }) {
               </div>
 
               <!-- STEP: Stablecoin network/currency selection -->
-              <div id="step-stableNetwork" class="step">
+              <div id="step-stableNetwork" class="step flow-step">
                 <h2 style="font-size:1.25rem;font-weight:500;margin-bottom:0.25rem;">Pay with stablecoin</h2>
                 <p style="font-size:0.9rem;color:#888;margin-bottom:1rem;">Choose a token and the chain you'll send from.</p>
 
@@ -1900,7 +1896,7 @@ function generateHTML({ poolId, ogTitle, ogDescription, ogImage, poolData }) {
               </div>
 
               <!-- STEP: Stablecoin refund address (optional) -->
-              <div id="step-stableRefund" class="step">
+              <div id="step-stableRefund" class="step flow-step">
                 <h2 style="font-size:1.25rem;font-weight:500;margin-bottom:0.25rem;">Refund address</h2>
                 <p style="font-size:0.9rem;color:#888;margin-bottom:1rem;">
                   Optional. Where should we send your funds if the swap fails? Leave blank to skip.
@@ -1921,7 +1917,7 @@ function generateHTML({ poolId, ogTitle, ogDescription, ogImage, poolData }) {
               </div>
 
               <!-- STEP: Creating swap loader (stablecoin) -->
-              <div id="step-creatingSwap" class="step flow-screen">
+              <div id="step-creatingSwap" class="step flow-step flow-screen">
                 <div class="creating-content">
                   <div class="creating-spinner"></div>
                   <p class="creating-status" id="creatingSwapStatus">Creating swap…</p>
@@ -1933,7 +1929,7 @@ function generateHTML({ poolId, ogTitle, ogDescription, ogImage, poolData }) {
               </div>
 
               <!-- STEP: Stablecoin deposit / scan to pay -->
-              <div id="step-stablePayment" class="step flow-screen">
+              <div id="step-stablePayment" class="step flow-step flow-screen">
                 <p class="qr-screen-title" id="stableNetworkLabel"></p>
                 <p class="qr-amount" id="stableAmountLabel"></p>
 
@@ -1988,7 +1984,7 @@ function generateHTML({ poolId, ogTitle, ogDescription, ogImage, poolData }) {
               </div>
 
               <!-- STEP: QR / Payment -->
-              <div id="step-payment" class="step flow-screen">
+              <div id="step-payment" class="step flow-step flow-screen">
                 <p class="qr-screen-title">Send Bitcoin via Lightning</p>
                 <p class="qr-amount" id="paymentAmountDisplay"></p>
 
@@ -2022,7 +2018,7 @@ function generateHTML({ poolId, ogTitle, ogDescription, ogImage, poolData }) {
               </div>
 
               <!-- STEP: Success -->
-              <div id="step-success" class="step">
+              <div id="step-success" class="step flow-step">
                 <div class="success-icon">
                   <i data-lucide="check"></i>
                 </div>

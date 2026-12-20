@@ -1,0 +1,461 @@
+/* Tip flow (tips_page.njk). Panel, buttons, inputs and QR come from flow.css
+   and .cta; this is what only the tip screens need. */
+@layer sections {
+  .tips-container {
+    display: none; /* tips.js sets flex once the profile has loaded */
+  }
+  .profile-loader {
+    display: grid;
+    place-items: center;
+    align-self: center;
+    min-height: 24rem;
+  }
+  .profile-loader.hidden,
+  .input-screen.hidden {
+    display: none;
+  }
+  .profile-loader__spinner,
+  .creating-spinner {
+    display: inline-block;
+    width: 2rem;
+    height: 2rem;
+    border: 3px solid var(--surface-2);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: tips-spin 0.8s linear infinite;
+  }
+  @keyframes tips-spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+
+  /* ----------------------------------------------------------- Amount */
+  .input-screen {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: min(36rem, 70dvh);
+  }
+  .input-actions {
+    display: flex;
+    justify-content: space-between;
+  }
+  .input-action-btn,
+  .currency-dropdown-close {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--ink) 6%, transparent);
+  }
+  .input-action-btn:hover,
+  .currency-dropdown-close:hover {
+    background: color-mix(in srgb, var(--ink) 12%, transparent);
+  }
+  .input-action-btn svg,
+  .currency-dropdown-close svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .input-action-btn__symbol {
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  .profile-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .avatar-toggle {
+    position: relative;
+    width: 6rem;
+    height: 6rem;
+    margin-bottom: 0.75rem;
+    cursor: pointer;
+  }
+  .avatar-primary,
+  .avatar-badge {
+    position: absolute;
+    overflow: hidden;
+    border-radius: 50%;
+    transform-origin: bottom right;
+    transition: all 200ms var(--ease-ui);
+  }
+  .avatar-primary {
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: var(--blue);
+    color: #fff;
+    font-size: 1.4rem;
+    font-weight: 500;
+    z-index: 1;
+  }
+  .avatar-primary img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .avatar-badge {
+    right: -3px;
+    bottom: -3px;
+    width: 2rem;
+    height: 2rem;
+    z-index: 2;
+  }
+  .avatar-badge svg {
+    width: 100%;
+    height: 100%;
+  }
+  /* Flipped: the identicon takes the large spot, the picture shrinks. */
+  .avatar-toggle.flipped .avatar-primary {
+    scale: 0.32;
+    z-index: 2;
+  }
+  .avatar-toggle.flipped .avatar-badge {
+    right: 0;
+    bottom: 0;
+    width: 6rem;
+    height: 6rem;
+    z-index: 1;
+  }
+  .username-display {
+    font-size: 1.125rem;
+    font-weight: 500;
+    text-transform: capitalize;
+  }
+  .amount-section {
+    width: 100%;
+    margin-block: auto;
+  }
+  .amount-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 7.5rem;
+  }
+  /* tips.js shrinks both from 80px to fit long amounts. */
+  .dollar-sign,
+  .amount-input {
+    font-size: 80px;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .amount-input {
+    width: 3ch;
+    min-width: 1ch;
+    border: 0;
+    background: transparent;
+    outline: none;
+  }
+  .amount-input::placeholder {
+    color: var(--muted);
+  }
+  .tip-button {
+    margin-top: auto;
+  }
+  .tip-button:not(.active) {
+    background: color-mix(in srgb, var(--ink) 6%, transparent);
+    color: var(--muted);
+    cursor: not-allowed;
+  }
+
+  /* ------------------------------------------------------------ Sheets */
+  .currency-dropdown,
+  .swap-history-dropdown {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: clamp(1.25rem, 5vw, 2rem);
+    border-radius: var(--r-card);
+    background: var(--paper);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 180ms var(--ease-ui), visibility 180ms;
+    z-index: 10;
+  }
+  .currency-dropdown.active,
+  .swap-history-dropdown.active {
+    opacity: 1;
+    visibility: visible;
+  }
+  .currency-dropdown-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .currency-dropdown-title {
+    font-size: 1.125rem;
+    font-weight: 500;
+  }
+  .currency-list,
+  .swap-history-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+  .currency-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.875rem 0.25rem;
+    border-bottom: var(--hair);
+    cursor: pointer;
+  }
+  .currency-item:hover {
+    background: var(--paper-hover);
+  }
+  .currency-code {
+    font-weight: 500;
+  }
+  .currency-name,
+  .quote-time {
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  .swap-quote {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-block: 0.75rem;
+    border-bottom: var(--hair);
+  }
+  .chain-icon-wrapper {
+    position: relative;
+    flex: none;
+  }
+  .chain-icon {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+  }
+  .token-overlay {
+    position: absolute;
+    right: -4px;
+    bottom: -4px;
+    width: 1.125rem;
+    height: 1.125rem;
+    border-radius: 50%;
+  }
+  .quote-middle {
+    flex: 1;
+    min-width: 0;
+  }
+  .quote-id {
+    font-size: 0.75rem;
+    word-break: break-all;
+  }
+  .copy-btn {
+    padding: 0.35rem 0.75rem;
+    border: var(--hair);
+    border-radius: var(--r-pill);
+    font-size: 0.75rem;
+  }
+  .copy-btn.copied {
+    color: var(--accent);
+  }
+
+  /* ----------------------------------------------------------- Screens */
+  .tips-screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+  }
+  .tips-screen.active {
+    display: flex;
+  }
+  .payment-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+  }
+  .payment-option-btn {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    padding: 1rem 1.25rem;
+    border: var(--hair);
+    border-radius: var(--r-sm);
+    background: var(--recess);
+    text-align: left;
+  }
+  .payment-option-btn:hover,
+  .payment-option-btn.selected {
+    border-color: var(--accent);
+  }
+  .payment-option-icon-wrap {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+  }
+  .payment-option-icon-wrap img {
+    width: 1.375rem;
+    height: 1.375rem;
+    object-fit: contain;
+  }
+  .payment-option-icon-wrap--bitcoin {
+    background: var(--coin-btc);
+  }
+  .payment-option-icon-wrap--stable {
+    background: var(--coin-usd);
+  }
+  .payment-option-text {
+    display: flex;
+    flex-direction: column;
+  }
+  .payment-option-label {
+    font-weight: 500;
+  }
+  .payment-option-sub {
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+  .currency-toggle {
+    display: flex;
+    gap: 4px;
+    width: 100%;
+    padding: 4px;
+    border-radius: var(--r-pill);
+    background: var(--track);
+  }
+  .currency-toggle-btn {
+    flex: 1;
+    min-height: 2.5rem;
+    border: 0.5px solid transparent;
+    border-radius: var(--r-pill);
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  .currency-toggle-btn.active {
+    border: var(--hair);
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .network-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    width: 100%;
+  }
+  .network-card {
+    padding: 0.875rem;
+    border: var(--hair);
+    border-radius: var(--r-sm);
+    background: var(--recess);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-align: center;
+    cursor: pointer;
+  }
+  .network-card:hover,
+  .network-card.selected {
+    border-color: var(--accent);
+  }
+  .network-card.selected {
+    color: var(--accent);
+  }
+  .creating-content,
+  .success-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    padding-block: 2rem;
+  }
+  .success-icon {
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    background: var(--blue);
+    color: #fff;
+  }
+  .success-icon svg {
+    width: 2rem;
+    height: 2rem;
+  }
+  .qr-copy-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: var(--r-pill);
+    background: var(--track);
+  }
+  .qr-copy-text {
+    flex: 1;
+    overflow: hidden;
+    font-size: 0.875rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .qr-clipboard-btn {
+    display: flex;
+    flex: none;
+  }
+  .qr-clipboard-btn svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+  .stable-tron-submit {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+    padding-top: 1rem;
+    border-top: var(--hair);
+  }
+
+  /* ------------------------------------------------------------ Notice */
+  .overlay-backdrop {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgb(0 0 0 / 0.5);
+    z-index: 9990;
+  }
+  .overlay-backdrop.active {
+    display: flex;
+  }
+  .overlay-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 24rem;
+    padding: 2rem;
+    border-radius: var(--r-card);
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .overlay-title {
+    font-size: 1.125rem;
+    font-weight: 500;
+  }
+  .overlay-body {
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+}

@@ -1,0 +1,109 @@
+/* Focused payment flows (tips, pay): one panel on the recessed ground.
+   Buttons are the shared .cta; these are the pieces only a flow needs. */
+@layer sections {
+  .flow {
+    display: flex;
+    justify-content: center;
+    padding: calc(var(--header-h) + 2.5rem) var(--gutter) 4rem;
+    background: var(--recess);
+  }
+  .flow [hidden] {
+    display: none !important;
+  }
+  .flow__panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    max-width: 30rem;
+    padding: clamp(1.25rem, 5vw, 2rem);
+    border: var(--hair);
+    border-radius: var(--r-card);
+    background: var(--paper);
+  }
+  .flow .cta {
+    width: 100%;
+  }
+  .flow__title {
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    text-align: center;
+  }
+  .flow__note {
+    color: var(--muted);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+  .flow__error {
+    color: var(--danger);
+    font-size: 0.875rem;
+    text-align: center;
+  }
+  .flow__amount {
+    font-size: 2.25rem;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+  .flow__input {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.75rem 1rem;
+    border: var(--hair);
+    border-radius: var(--r-sm);
+    background: var(--track);
+    font-size: 1rem; /* under 16px, iOS zooms the page on focus */
+  }
+
+  /* QR: the code stays black on white in every theme. */
+  .flow__qr {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 18rem;
+    padding: 1rem;
+    border: var(--hair);
+    border-radius: var(--r-card);
+    background: var(--recess);
+  }
+  .flow__qr.clickable {
+    cursor: pointer;
+  }
+  .qr-code,
+  #invoice-qr-code,
+  #qr-stable-address {
+    display: flex;
+    justify-content: center;
+    padding: 0.875rem;
+    border-radius: var(--r-sm);
+    background: #fff;
+  }
+  .qr-tap-hint {
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+  .qr-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+  }
+}
+@layer sections {
+  .flow__stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+  }
+}

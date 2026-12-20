@@ -85,6 +85,7 @@ export async function handler(event, context) {
     <link rel="stylesheet" href="/src/assets/styles/components.css" />
     <link rel="stylesheet" href="/src/components/downloadModal/style.css" />
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+    <script src="/src/js/styled-qr.js" defer></script>
     <script src="/src/components/downloadModal/index.js" defer></script>
     <style>
     body {
