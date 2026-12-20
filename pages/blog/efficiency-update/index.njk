@@ -1,0 +1,88 @@
+---
+layout: layouts/article.njk
+title: "Blitz Wallet Efficiency Update: Faster Performance"
+description: "Discover Blitz Wallet's latest update, featuring improved fiat currency displays, optimized performance, faster node connections, and essential bug fixes for a smoother user experience."
+ogTitle: "Blitz Wallet Efficiency Update: Enhanced Performance and Usability"
+ogType: article
+headline: "The Efficiency Update"
+lead: "Saying goodbye to long load times."
+author: { name: "Blitz Team", image: "/favicon.png" }
+date: 2025-02-22
+readTime: "2 minutes"
+back: { label: Blog, href: /pages/blog/ }
+crumb: "Blitz Wallet Efficiency Update: Faster Performance"
+crumbs: [{ name: Blog, href: /pages/blog/ }]
+article: { type: BlogPosting }
+---
+<img width="300" style="display: block; margin-inline: auto"
+  src="./assets/homepage.png"
+  alt="Image of Biltz homepage"
+/>
+<p>
+  We’re excited to bring you a new Blitz Wallet update that enhances
+  performance and improves usability. Our mission is to make Blitz
+  Wallet the simplest wallet ever, and this update reflects that
+  commitment.
+</p>
+<p>Let’s dive into the details:</p>
+
+<h2>Better Fiat Display for Clearer Transactions</h2>
+<p>
+  We’ve improved how fiat currencies are displayed in the app. Before,
+  the currency name (e.g., “USD” or “EUR”) appeared as plain text after
+  the number. Now, we display the actual currency symbol (e.g., “$” for
+  USD, “€” for EUR) in the correct position, following the proper
+  decimal and comma formatting for each currency. This makes
+  transactions easier to read and more intuitive at a glance for the
+  user.
+</p>
+<h2>Optimized Global Contexts for Faster Performance</h2>
+<p>
+  Blitz Wallet now loads faster thanks to a more efficient handling of
+  global contexts. In the past, some pages were re-rendering
+  unnecessarily, leading to slowdowns and lag. We’ve optimized how data
+  is shared across the app, reducing unnecessary re-renders and
+  improving overall responsiveness.
+</p>
+<h2>Optimized Transaction Sorting</h2>
+<p>
+  Blitz Wallet supports multiple networks (Lightning, Liquid, and
+  eCash), which means every time you open the app or receive a new
+  transaction, all your payments need to be combined and sorted
+  seamlessly. To make this process faster and more efficient, we’ve
+  introduced a new max-heap sorting method that significantly reduces
+  memory usage, ensuring a smoother experience with less lag.
+</p>
+<h2>Improved Connection to Your Node</h2>
+<p>
+  Thanks to Breez new update, connecting to your liquid and lightning
+  node is now faster than ever. We’ve also streamlined the process,
+  reducing the initial connection time so you can get up and running
+  with your wallet more quickly.
+</p>
+<h2>Important Bug Fixes & Enhancements:</h2>
+<ul>
+  <li>
+    <strong>Database Freeze Fix:</strong> Some users experienced a brief
+    freeze (about one second) when writing data to the database. This
+    has been fixed, making transactions and other database-heavy actions
+    much smoother.
+  </li>
+  <li>
+    <strong>Send Max Button Fix:</strong> The logic behind the Send Max
+    option has been improved, ensuring a more correct maximum amount is
+    calculated when swapping between Liquid and Lightning.
+  </li>
+  <li>
+    <strong>Authentication Update:</strong> We’ve removed Firebase App
+    Check, which was causing compatibility issues with Huawei devices.
+  </li>
+  <li>
+    <strong>Style & UI Enhancements:</strong> We’ve made small styling
+    adjustments for a cleaner, more consistent interface, ensuring that
+    the wallet remains intuitive and easy to navigate.
+  </li>
+</ul>
+
+<p>Best,</p>
+<p>Blitz Team</p>

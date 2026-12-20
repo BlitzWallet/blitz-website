@@ -1,0 +1,73 @@
+---
+title: "Blitz Wallet Blog: Bitcoin & Lightning Guides"
+description: "Explore Bitcoin wallet guides, Lightning payments, stablecoins, gifts, group payments, and Blitz Wallet product updates."
+crumb: Blog
+hero:
+  title: "The latest from Blitz Wallet"
+  lead: "Bitcoin wallet guides and product updates"
+  plate: paper
+  actions: []
+close: false
+---
+{% extends "layouts/page.njk" %}
+
+{% block styles %}<link rel="stylesheet" href="/src/styles/pages/blog.css" />{% endblock %}
+
+{% block head %}
+{{ super() }}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Blog",
+        "@id": "https://blitzwalletapp.com/pages/blog/#blog",
+        "name": "Blitz Wallet Blog",
+        "url": "https://blitzwalletapp.com/pages/blog/",
+        "description": "Bitcoin wallet guides, Lightning payments, stablecoins, gifts, group payments, and Blitz Wallet product updates.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Blitz Wallet",
+          "url": "https://blitzwalletapp.com/"
+        },
+        "blogPost": [
+          {
+            "@type": "BlogPosting",
+            "headline": "Why We Need More Familiarity in Bitcoin's User Experience",
+            "url": "https://blitzwalletapp.com/pages/blog/bitcoin-familiarity/"
+          },
+          {
+            "@type": "BlogPosting",
+            "headline": "How to Gift Bitcoin to Anyone, Even If They Do Not Have a Wallet",
+            "url": "https://blitzwalletapp.com/pages/blog/blitz-gifts/"
+          },
+          {
+            "@type": "BlogPosting",
+            "headline": "What is Spark",
+            "url": "https://blitzwalletapp.com/pages/blog/what-is-spark/"
+          },
+          {
+            "@type": "BlogPosting",
+            "headline": "How to Create a Bitcoin Wallet",
+            "url": "https://blitzwalletapp.com/pages/blog/how-to-create-a-bitcoin-wallet/"
+          }
+        ]
+      }
+    </script>
+{% endblock %}
+
+{% block body %}
+<section class="sec" id="posts" aria-label="Posts">
+  <div class="wrap">
+    <ul class="cards" style="--cols:2">
+      {%- for post in posts %}
+      <li>
+        <article class="card blog-card">
+          <p class="blog-card__meta"><span>{{ post.type }}</span> <time datetime="{{ post.time | int | isoDate }}">{{ post.time | int | longDate }}</time></p>
+          <h2><a href="{{ post.htmlPageLink }}/">{{ post.title }}</a></h2>
+          <p>{{ post.description }}</p>
+        </article>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{% endblock %}

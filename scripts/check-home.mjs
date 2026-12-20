@@ -134,7 +134,7 @@ check("quietMotion", () => {
   const bad = [];
   if (/data-slot=|token--float/.test(html)) bad.push("travelling token markup");
   if (/gsap|ScrollTrigger/i.test(html)) bad.push("GSAP on the page");
-  const css = ["home", "hero", "split", "gift", "pools", "spend", "close"].map((f) => readFileSync(`src/styles/home/${f}.css`, "utf8")).join("");
+  const css = ["home/hero", "home/split", "home/gift", "home/pools", "home/spend", "sections"].map((f) => readFileSync(`src/styles/${f}.css`, "utf8")).join("");
   for (const r of [/\bspin\b|rotate\(/, /confetti/i, /cubic-bezier\([^)]*,\s*1\.\d/, /back\.out|elastic|bounce/i]) if (r.test(css)) bad.push(`css: ${r}`);
   return bad.join("; ");
 });

@@ -107,6 +107,13 @@
     --glass: rgb(240 240 242 / 0.72);
     --coin-usd: var(--usd);
     --coin-btc: var(--btc);
+    /* Section grounds (homepage greys). Sections alternate paper/recess;
+       a card takes the other one. Dark plates map them onto bg/surface. */
+    --paper: var(--white);
+    --recess: #f6f6f8;
+    --paper-hover: #fafafb;
+    --rule: #e4e4e7; /* 1px gaps in a tiled grid */
+    --track: #f3f3f5; /* inset control track, link pill */
     color-scheme: light;
   }
 
@@ -129,6 +136,11 @@
     --on-accent: var(--white);
     --link: var(--white);
     --glass: rgb(0 37 78 / 0.72);
+    --paper: var(--bg);
+    --recess: var(--surface);
+    --paper-hover: color-mix(in srgb, var(--ink) 5%, var(--bg));
+    --rule: var(--line);
+    --track: var(--surface-2);
     color-scheme: dark;
   }
 
@@ -147,6 +159,11 @@
     --glass: rgb(0 0 0 / 0.66);
     --coin-usd: #5a5a5a;
     --coin-btc: #8c8c8c;
+    --paper: var(--bg);
+    --recess: var(--surface);
+    --paper-hover: color-mix(in srgb, var(--ink) 5%, var(--bg));
+    --rule: var(--line);
+    --track: var(--surface-2);
     color-scheme: dark;
   }
 
@@ -161,6 +178,11 @@
     --on-accent: var(--blue);
     --link: var(--white);
     --glass: rgb(3 117 246 / 0.72);
+    --paper: var(--bg);
+    --recess: var(--surface);
+    --paper-hover: color-mix(in srgb, var(--ink) 5%, var(--bg));
+    --rule: var(--line);
+    --track: var(--surface-2);
     color-scheme: dark;
   }
 }

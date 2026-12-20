@@ -1,7 +1,7 @@
 {#- Base layout for every Eleventy page.
     Front matter: title, description, ogImage?, bodyPlate? (default plate-theme),
     getBar? (mobile download bar). Pages extend this and fill blocks. -#}
-{%- set canonical = site.origin + (page.url | replace("index.html", "")) -%}
+{%- set canonical = canonical or (site.origin + (page.url | replace("index.html", ""))) -%}
 {%- set ogImage = ogImage or (site.origin + "/public/twitterCard.png") -%}
 <!doctype html>
 <html lang="en">
@@ -39,7 +39,7 @@
     <link rel="manifest" href="/public/favicon/site.webmanifest" />
     <link rel="alternate" type="text/markdown" href="{{ site.origin }}/llms.txt" title="Blitz Wallet LLM guide" />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="{{ ogType or 'website' }}" />
     <meta property="og:url" content="{{ canonical }}" />
     <meta property="og:title" content="{{ ogTitle or title }}" />
     <meta property="og:description" content="{{ ogDescription or description }}" />
@@ -55,6 +55,7 @@
     <link rel="stylesheet" href="/src/styles/tokens.css" />
     <link rel="stylesheet" href="/src/styles/base.css" />
     <link rel="stylesheet" href="/src/styles/components.css" />
+    <link rel="stylesheet" href="/src/styles/sections.css" />
     <link rel="stylesheet" href="/src/components/downloadModal/style.css" />
     {%- block styles %}{% endblock %}
 
@@ -63,6 +64,7 @@
     <script src="/src/components/downloadModal/index.js" defer></script>
     <script src="/src/js/icons.js" defer></script>
     <script src="/src/js/webmcp-tools.js" defer></script>
+    <script src="/src/js/moments.js" defer></script>
     {%- block scripts %}{% endblock %}
     {%- block head %}{% endblock %}
   </head>

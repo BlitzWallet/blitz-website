@@ -1,0 +1,68 @@
+---
+title: "Blitz Wallet Accounts: Personal and Family Sub-Wallets | One Backup"
+description: "Create separate Blitz accounts under one wallet seed. Customize names, Lightning addresses, receiving preferences, and payment history."
+ogTitle: "Bitcoin Sub-Accounts and Managed Wallets | Blitz"
+ogDescription: "Personal sub-accounts and managed accounts for people you help, with separate names, addresses, and histories."
+getBar: true
+crumb: Accounts
+headline: "Bitcoin Sub-Accounts and Managed Wallets"
+article: {}
+hero:
+  title: "Separate wallets."
+  tone: "Under one backup."
+  lead: "Create separate wallets for different needs. Keep your spending organized or manage an account for someone you help."
+  actions:
+    - { label: "Create an account", href: /pages/download/, download: true }
+    - { label: "How recovery works", href: /pages/self-custody/, ghost: true }
+close:
+  title: "Make your first sub-wallet."
+  line: "Create a personal account for “Spending” or a managed account for someone you help."
+  actions:
+    - { label: "Open Blitz", href: /pages/download/, download: true }
+    - { label: "See all features", href: /features/, ghost: true }
+faqTitle: "Questions about Blitz Accounts"
+faq:
+  - q: "Do sub-wallets need separate backups?"
+    a: "They are created under your main wallet, which you restore with its 12-word seed phrase. Keep that backup safe, and see the <a href='/pages/security/'>security page</a> for recovery details."
+  - q: "Does each account have its own Lightning address?"
+    a: "Sort of. Every personal sub-account can have its own Lightning address and choose to receive in USD or BTC. Managed accounts also get their own Lightning address, based on the username the account holder chooses."
+  - q: "Can a managed account holder recover the account alone?"
+    a: "No. Pairing lets the other person use the managed account on their phone while recovery remains linked to your main wallet."
+  - q: "What happens if I lose my phone?"
+    a: "Install Blitz on a new device and restore the main wallet's 12-word seed phrase. Your accounts come back with it; see the <a href='/pages/security/'>security page</a> for recovery details."
+---
+{% extends "layouts/page.njk" %}
+{% from "components/sections.njk" import section, cards %}
+
+{% block body %}
+{% call section("two-types", "Two types.", "Personal and managed.", line="Accounts are created under your main wallet, so one 12-word seed restores them all. <a class='text-link' href='/pages/security/'>Read the recovery details.</a>") %}
+  {{ cards([
+    { icon: "user", title: "Personal accounts for you", text: "Create “Spending,” “Savings,” or “Business” accounts to keep your money organized. Give each one its own name, emoji, Lightning address, and USD or BTC receiving preference, then manage its balance and history separately." },
+    { icon: "user-round-cog", title: "Managed accounts for others", text: "Create an account for someone you help. Pair the account to their phone so they can use it, while you add or withdraw funds and see activity." }
+  ], 2) }}
+{% endcall %}
+
+{% call section("recovery", "One wallet.", "Clear responsibility.", line="Accounts help you stay organized, but you still need to keep your main backup safe.", recess=true) %}
+  {{ cards([
+    { title: "Restore the main wallet", text: "Restore the main wallet's 12-word seed phrase; your accounts come back with it. See the <a href='/pages/security/'>security page</a>." },
+    { title: "Know who is responsible", text: "Personal accounts hold your own money. Managed accounts are for someone you help. You stay responsible for recovery and funding." },
+    { title: "Use separate addresses", text: "Give each account its own Lightning address. Payments and history stay separate, and you can set each one to receive in USD or BTC." }
+  ], 3) }}
+{% endcall %}
+
+{% call section("manage", "Manage each account.", "On its own.") %}
+  {{ cards([
+    { title: "Your own Lightning address", text: "Every account gets its own address. Set it to receive in USD or BTC." },
+    { title: "Move money between accounts", text: "Move funds between personal accounts without an on-chain transaction. Send to another account or pull funds in." },
+    { title: "History, names, and backup", text: "Check history for each account, set a name and emoji, and restore the wallet keys with your 12-word seed phrase." }
+  ], 3) }}
+{% endcall %}
+
+{% call section("why", "Stay organized.", "And help others get started.", recess=true) %}
+  {{ cards([
+    { title: "Stay organized", text: "Keep rent, groceries, and savings separate without needing a new backup." },
+    { title: "Help someone get started", text: "A managed account has a separate name, address, and history. You remain responsible for its recovery through your main wallet." },
+    { title: "One backup", text: "Accounts are created under your main wallet, so its seed phrase restores them. See <a href='/pages/self-custody/'>what self-custody means</a>." }
+  ], 3) }}
+{% endcall %}
+{% endblock %}

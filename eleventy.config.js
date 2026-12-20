@@ -3,17 +3,31 @@
 // layouts + components in _includes/. Every URL keeps its current path.
 import { rmSync } from "node:fs";
 import { icons } from "lucide";
+import site from "./_data/site.js";
 
 export default function (eleventyConfig) {
-  // {% icon "gift-card" %} → inline Lucide SVG at build time, no client JS.
-  eleventyConfig.addShortcode("icon", (name) => {
+  // {% icon "gift-card" %} or {{ name | icon | safe }} → inline Lucide SVG at
+  // build time, no client JS. The filter works inside imported macros.
+  const icon = (name) => {
     const node = icons[name.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase())];
     if (!node) throw new Error(`Unknown Lucide icon "${name}"`);
     const shapes = node.map(([tag, attrs]) =>
       `<${tag} ${Object.entries(attrs).map(([k, v]) => `${k}="${v}"`).join(" ")}/>`,
     ).join("");
     return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shapes}</svg>`;
-  });
+  };
+  eleventyConfig.addShortcode("icon", icon);
+  eleventyConfig.addFilter("icon", icon);
+
+  // Dates from front matter (YAML Date or "2026-12-19"), shown in UTC.
+  const toDate = (d) => (d instanceof Date ? d : new Date(d));
+  eleventyConfig.addFilter("isoDate", (d) => toDate(d).toISOString().slice(0, 10));
+  eleventyConfig.addFilter("longDate", (d) =>
+    toDate(d).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" }),
+  );
+
+  // Macros in imported files don't see page data; make `site` global for them.
+  eleventyConfig.addNunjucksGlobal("site", site);
 
   eleventyConfig.addGlobalData("permalink", () => (data) =>
     `${data.page.filePathStem}.${data.page.outputFileExtension}`,

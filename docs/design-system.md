@@ -16,11 +16,15 @@ The look is set by the homepage ([`index.njk`](../index.njk)): **quiet, flat, an
 | --- | --- | --- |
 | [`src/styles/tokens.css`](../src/styles/tokens.css) | Colour plates, type scale, space, radius, motion | `base.njk` |
 | [`src/styles/base.css`](../src/styles/base.css) | Reset, element defaults, `.wrap`, `.section`, `.lead`, `.muted`, `.visually-hidden` | `base.njk` |
-| [`src/styles/components.css`](../src/styles/components.css) | Header and mobile menu, footer, `.cta`, `--hair` / `--r-card` / `--tone` / easings, store buttons, phone frame, avatar, chip, download bar, app screens, `.btn` | `base.njk` |
-| [`src/styles/home/home.css`](../src/styles/home/home.css) | The homepage look: `.sec-title`, `.sec-line`, `.text-link`, `.tag`, entrances | `index.njk` only |
-| `src/styles/home/<section>.css` | One file per section | `index.njk` |
+| [`src/styles/components.css`](../src/styles/components.css) | Header and mobile menu, footer, `.cta`, `.cta-phone` / `.cta-desk`, `--hair` / `--r-card` / `--tone` / easings, `.sec-title`, `.sec-line`, `.text-link`, `.tag`, the word/rise entrances, store buttons, phone frame, avatar, chip, download bar, app screens, `.btn` | `base.njk` |
+| [`src/styles/sections.css`](../src/styles/sections.css) | Shared page sections: `.page-hero`, `.sec`, `.split`, `.well`, `.cards`, `.tiles`, `.steps`, `.compare`, `.faq-sec`, `.close`, `.article-head`, `.prose` | `base.njk` |
+| `src/styles/home/<section>.css` | One file per homepage section | `index.njk` |
+| [`_includes/components/sections.njk`](../_includes/components/sections.njk) | Macros that emit the shared sections | pages and layouts |
+| [`_includes/layouts/page.njk`](../_includes/layouts/page.njk) | Feature page: hero → sections → close → FAQ, JSON-LD from front matter | feature pages |
+| [`_includes/layouts/article.njk`](../_includes/layouts/article.njk) | Blog post, guide or policy: article head + `.prose` | long-form pages |
+| [`src/js/moments.js`](../src/js/moments.js) | `data-play` / `data-count` / `<video data-play>` | `base.njk` |
 
-**Carrying the look to another page:** extend `layouts/base.njk` and link `/src/styles/home/home.css` in `{% block styles %}`. When a second page depends on it, move those primitives into `components.css`.
+**Building a page:** extend `layouts/page.njk` (or `layouts/article.njk`) and compose sections with the macros below. Live reference: [`/pages/design-kit/sections/`](../pages/design-kit/sections/index.njk) and [`/pages/design-kit/article/`](../pages/design-kit/article/index.njk) (both `noindex`), with a theme switcher.
 
 Cascade layers, in order: `tokens, base, components, sections, utilities`. Page and section CSS goes in `@layer sections`, with class names prefixed by the section (`.pool__ring`).
 
@@ -40,7 +44,19 @@ A section picks one plate; everything inside reads only the semantic variables.
 | `--line` | `#E8E8EB` | `#E8E8EB` | `#1F4A79` | `#363636` | white 24% |
 | `--accent` / `--on-accent` | blue / white | blue / white | blue / white | white / black | white / blue |
 
-Also: `--link`, `--glass`, `--coin-usd`, `--coin-btc`. `plate-theme` follows the visitor's app theme (`html[data-theme]`, set by `setTheme()` in `site.js`).
+Also: `--link`, `--glass`, `--coin-usd`, `--coin-btc`.
+
+**Section grounds** (the homepage greys, now tokens that follow the theme):
+
+| Variable | Light | Dim / Lights out / Blue | Use |
+| --- | --- | --- | --- |
+| `--paper` | `#FFFFFF` | `--bg` | Default section ground |
+| `--recess` | `#F6F6F8` | `--surface` | Alternate section ground, media well |
+| `--paper-hover` | `#FAFAFB` | ink 5% over `--bg` | Hover on a paper tile |
+| `--rule` | `#E4E4E7` | `--line` | 1px dividers in a tiled grid |
+| `--track` | `#F3F3F5` | `--surface-2` | Inset control track, link pill |
+
+Inside a `.sec`, `--card` is the *other* ground (recess on paper, paper on recess) and `--ground` is the section's own; cards, tiles, steps and tables read those. `plate-theme` follows the visitor's app theme (`html[data-theme]`, set by `setTheme()` in `site.js`).
 
 On a blue plate, set `--on-accent: var(--blue-deep)` so button text stays readable (the hero and closing section do this).
 
@@ -57,18 +73,6 @@ The homepage is fixed light (`bodyPlate` and `footerPlate: plate-light`). Its rh
 | FAQ | White | Plain reference |
 
 Use blue as a full ground at most twice per page: opening and close. Elsewhere it marks actions, progress, "paid" and "claimed".
-
-### Homepage greys without a token
-
-These are literals in the section CSS today. Reuse these values exactly; turn them into tokens when a second page needs them (they don't follow themes).
-
-| Value | Use |
-| --- | --- |
-| `#F6F6F8` | Recessed section ground, or a media well inside a white section |
-| `#F3F3F5` | Inset control track, link pill |
-| `#E4E4E7` | 1px dividers in a tiled grid |
-| `#DCDCDF` | Hairline colour (via `--hair`) |
-| `#FAFAFB` | Hover on a white tile |
 
 Raw palette variables (`--btc`, `--usd`, `--pastel-*`) carry meaning only: coins, people, categories.
 
@@ -104,7 +108,54 @@ The `--fs-*` scale in `tokens.css` still serves older `.njk` pages; on new work 
 
 ## 6. Components
 
-### Section head
+### Feature page layout
+
+```njk
+---
+title: "Payment Pools | Blitz Wallet"
+description: "…"
+getBar: true
+hero:
+  title: "Collect money together."     # ink sentence
+  tone: "No chasing anyone."           # grey sentence
+  lead: "One plain sentence."
+  video: /src/assets/app_videos/….mp4  # optional phone beside the words (poster, label)
+  # actions: [{ label, href, ghost?, download?, device?: phone|desk }]  default = homepage set
+  # plate: paper                       # quiet hero instead of blue
+howTo: { name: "How to create a pool", steps: [{ title, text }] }   # HowTo JSON-LD
+faq: [{ q, a }]                        # FAQ section + FAQPage JSON-LD
+close: { title: "Start your first pool.", line: "…" }               # or false
+---
+{% extends "layouts/page.njk" %}
+{% from "components/sections.njk" import section, cards, steps, compare, tiles %}
+{% block body %}
+  {% call section("how", "Three steps.", "Then it fills itself.", line="…") %}{{ steps(howTo.steps) }}{% endcall %}
+  {% call section("why", "One link.", "Progress they can see.", recess=true, center=true) %}{{ cards([...]) }}{% endcall %}
+{% endblock %}
+```
+
+A BreadcrumbList is always emitted (`crumb` / `crumbs` override the name and trail). Extra head tags: `{% block head %}{{ super() }}…{% endblock %}`. Custom hero art: override `{% block hero %}` with `{% call pageHero(hero) %}…{% endcall %}`.
+
+### Section macros
+
+| Macro | Makes |
+| --- | --- |
+| `section(id, title, tone, line, recess, center, split, flip, plate, class)` | `<section class="sec">` with a two-sentence head; content in the call body. `split` puts the head beside the body; `plate="dim"` for the one dark break |
+| `cards(items, cols=3)` | Icon cards `{ icon, title, text, href?, link? }` |
+| `artCard(title, text, href, link, rise)` | Art-over-words card; art in the call body |
+| `tiles(items, cols=3)` | Tiled link grid `{ label, note, href, icon }` |
+| `steps(items)` | Numbered sequence `{ title, text }` |
+| `compare(head, rows, us=0, caption)` | Comparison table; row `us` is highlighted |
+| `faq(items, title)` / `close(c)` | Rendered by the layout from front matter |
+| `pageHero(hero)` / `headline(title, tone, …)` / `actions(list)` | Hero, headline with `words()`, button set |
+
+`icon` is a Lucide name (built inline at build time by the `icon` filter); pass `svg` instead for raw 20-viewBox paths. Text fields (`line`, `text`, `lead`, `a`) accept inline HTML.
+
+### Article layout
+
+`layout: layouts/article.njk` with `headline`, `lead`, `author: { name, image }`, `date`, `updated`, `readTime`, `back: { label, href }`, `article: true` (Article JSON-LD), `close: true` to add the blue close. The body is plain HTML styled by `.prose`.
+
+### Section head (hand-built)
 
 ```njk
 {% from "components/ui.njk" import words %}
@@ -130,7 +181,7 @@ The second argument of `words()` is the number of words before it, so the fade c
 
 `.cta` is flat: 48px pill, no lift, no shadow. `.btn` (spring press, three variants) predates the homepage and is still used by the header, merchants, gift cards and design kit; don't add new uses in page content.
 
-Add `download-btn` to anything that should open the download modal (desktop) or store (mobile). For device-specific actions use `.cta-phone` / `.cta-desk` (from `hero.css`; move to `home.css` if another page needs them). No arrows in button text.
+Add `download-btn` to anything that should open the download modal (desktop) or store (mobile). For device-specific actions use `.cta-phone` / `.cta-desk` (in `components.css`). No arrows in button text.
 
 ### Panels and cards
 
@@ -187,7 +238,9 @@ Inline SVG, outline, `stroke="currentColor"`, width 1.4–1.6 (1.8 for small che
 
 ## 10. Legacy pages and Netlify functions
 
-Legacy `.html` pages and the `/u/`, `/gift/`, `/pools/` functions **do not have the homepage look yet**. They use:
+Content pages under `/pages/` are migrated. Page-specific CSS lives in `src/styles/pages/`.
+
+The remaining legacy `.html` pages (`learn/`, root pages, `pages/pay/`, `pages/child/`) and the `/u/`, `/gift/`, `/pools/` functions **do not have the homepage look yet**. They use:
 
 | File | Purpose |
 | --- | --- |
@@ -201,7 +254,7 @@ When migrating one, rebuild it as `.njk` with the sections above. Don't mix the 
 
 ## Known gaps
 
-- `.sec-title`, `.sec-line`, `.text-link` and `.tag` still live in `home/home.css`, not the shared stylesheet.
-- The greys in section 3 aren't tokens, so `#F6F6F8` sections don't follow Dim or Lights out.
-- Merchants, gift cards and the design kit still use the earlier 600-weight, `.btn` style.
+- The homepage sections (`split`, `gift`, `pools`, `spend`, `hero`) still use literal greys; they're fixed light, so it doesn't show.
+- `learn/` hasn't moved to `layouts/page.njk` / `layouts/article.njk` yet.
+- The design kit still uses the earlier 600-weight, `.btn` style.
 - `index.njk` uses `hero`, `dinner`, `gift`, `pools`, `spend` and `close`. The other files in `_includes/home/` (and their CSS and JS) are from an earlier version; don't copy their styling.

@@ -1,0 +1,32 @@
+@layer sections {
+  .contact-form {
+    display: grid;
+    gap: 1.5rem;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border: var(--hair);
+    border-radius: var(--r-card);
+    background: var(--card);
+  }
+  .contact-form label {
+    display: grid;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  .contact-form :is(input, textarea) {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--ground);
+    font-size: 1rem;
+    font-weight: 400;
+  }
+  .contact-form textarea {
+    min-height: 10rem;
+    resize: vertical;
+  }
+  .contact-form button {
+    justify-self: start;
+  }
+}

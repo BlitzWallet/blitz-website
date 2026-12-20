@@ -1,0 +1,37 @@
+/* /pages/brand/: logo wells (fixed light/dark, they preview the files) and colour swatches. */
+@layer sections {
+  .brand-art {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    background: var(--white);
+  }
+  .brand-art--dark {
+    background: var(--ink-raw);
+  }
+  .card__art .brand-art img {
+    width: 80%;
+    height: 80%;
+    object-fit: contain;
+  }
+  .card__art .brand-art .brand-art__icon {
+    width: 50%;
+    height: 50%;
+  }
+  .brand-swatch {
+    height: 8rem;
+    margin-bottom: 0.75rem;
+    border: var(--hair);
+    border-radius: calc(var(--r-card) - 0.75rem);
+  }
+  .brand-type {
+    max-width: 44rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+  .brand-type__sample {
+    font-size: 2rem;
+    font-weight: 500;
+  }
+}

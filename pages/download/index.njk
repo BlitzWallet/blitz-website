@@ -1,0 +1,73 @@
+---
+title: "Download Blitz Wallet for iOS, Android and Web"
+description: "Get the Bitcoin and Lightning wallet for iOS or Android, or use Blitz in your browser."
+ogTitle: "Download Blitz Wallet for iOS, Android and Web"
+ogDescription: "Get the Bitcoin and Lightning wallet for iOS or Android, or use Blitz in your browser."
+getBar: true
+crumb: Download
+hero:
+  title: "Download"
+  tone: "Blitz Wallet"
+  lead: "Get Blitz on iPhone, Android, or in your browser. Create a wallet, write down your 12-word backup, and start sending and receiving."
+  actions:
+    - { label: "Download", href: /pages/download/, download: true }
+    - { label: "Open Web Wallet", href: "https://wallet.blitzwalletapp.com", ghost: true }
+close:
+  title: "Choose your Blitz wallet"
+  line: 'Get Blitz for your platform and create a gift link. The recipient needs a Blitz wallet to claim it, and can create one from the link. Or open <a href="https://wallet.blitzwalletapp.com">wallet.blitzwalletapp.com</a> in your browser.'
+  actions:
+    - { label: "iOS App Store", href: "https://apps.apple.com/us/app/blitz-wallet/id6476810582" }
+    - { label: "Android Play Store", href: "https://play.google.com/store/apps/details?id=com.blitzwallet", ghost: true }
+  rails: false
+---
+{% extends "layouts/page.njk" %}
+{% from "components/sections.njk" import section, cards, steps %}
+
+{% block head %}{{ super() }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Blitz Wallet",
+  "operatingSystem": "iOS, Android, Web",
+  "applicationCategory": "FinanceApplication",
+  "url": "https://blitzwalletapp.com/pages/download/",
+  "downloadUrl": [
+    "https://apps.apple.com/us/app/blitz-wallet/id6476810582",
+    "https://play.google.com/store/apps/details?id=com.blitzwallet",
+    "https://wallet.blitzwalletapp.com/"
+  ],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+{% endblock %}
+
+{# Old anchor id on the h1. #}
+{% block hero %}<span id="free-bitcoin-wallet-download"></span>{{ super() }}{% endblock %}
+
+{% block body %}
+{% call section("platforms", "Use Blitz on iOS, Android, and web") %}
+  {{ cards([
+    { icon: "apple", title: "iPhone", text: "Use Blitz on iPhone with iOS 16 or later.", href: "https://apps.apple.com/us/app/blitz-wallet/id6476810582", link: "App Store" },
+    { icon: "smartphone", title: "Android", text: "Download Blitz from Google Play or Zapstore for Android.", href: "https://play.google.com/store/apps/details?id=com.blitzwallet", link: "Play Store" },
+    { icon: "globe", title: "Web Wallet", text: "Open Blitz in any browser with no installation required.", href: "https://wallet.blitzwalletapp.com", link: "Open Web Wallet" }
+  ]) }}
+{% endcall %}
+
+{% call section("first-minutes", "Install → save 12 words → receive", recess=true) %}
+  {{ steps([
+    { title: "Install Blitz", text: "Tap a store link above or open the web wallet." },
+    { title: "Save your backup", text: "Write your 12 words in order and keep them offline. You’ll need them only if you lose your device." },
+    { title: "Get your address", text: "Share an address with anyone who wants to pay you." }
+  ]) }}
+{% endcall %}
+
+{% call section("what-you-get", "Everything from day one") %}
+  {{ cards([
+    { title: "All payment types", text: "Contacts, gifts, pools, paylinks, QR, Lightning address, on-chain." },
+    { title: "Bitcoin + dollars", text: 'Hold BTC and <a href="/pages/stablecoins/">USDB</a> from <a href="https://brale.xyz" target="_blank" rel="noopener">Brale</a> in one place.' },
+    { title: "Some receive flows work offline", text: "Some supported Spark flows can receive while your phone is offline." },
+    { title: "You control your seed phrase", text: 'Blitz says it does not store your 12-word phrase. Spark operators participate in ordinary transfers. Read the <a href="/pages/security/">security and recovery details</a>.' }
+  ], 2) }}
+{% endcall %}
+{% endblock %}

@@ -1,0 +1,187 @@
+---
+title: "Brand Resources - Blitz Wallet"
+description: "Download Blitz Wallet logos, find brand colors, typography guidelines, and resources for supporting Bitcoin adoption efforts."
+crumb: Brand Resources
+hero:
+  title: "Build with Blitz"
+  lead: "Everything you need to represent Blitz Wallet accurately. Download logos, reference our brand colors, and find resources to support Bitcoin adoption."
+  actions: []
+close:
+  title: "Need Something Else?"
+  line: "If you need a specific asset, have questions about brand usage, or want to collaborate, get in touch."
+  actions:
+    - { label: "Contact Us", href: /pages/contact/ }
+---
+{% extends "layouts/page.njk" %}
+{% from "components/sections.njk" import section %}
+
+{% block styles %}
+  <link rel="stylesheet" href="/src/styles/pages/brand.css" />
+{% endblock %}
+
+{% block body %}
+{% call section("logos", "Our Logos", line="Use these logos when referencing Blitz Wallet. Always maintain clear space around the logo and never alter its proportions or colors.") %}
+  <ul class="cards">
+    <li data-rise style="--d:1">
+      <article class="card card--art">
+        <div class="card__art"><div class="brand-art"><img src="/public/wordmark.png" alt="Blitz Wallet wordmark on light background" /></div></div>
+        <div class="card__body">
+          <h3>Wordmark - Light Background</h3>
+          <p>Full wordmark for use on light backgrounds.</p>
+          <a class="text-link" href="/public/wordmark.png" download="blitz-wallet-wordmark.png">Download PNG</a>
+        </div>
+      </article>
+    </li>
+    <li data-rise style="--d:2">
+      <article class="card card--art">
+        <div class="card__art"><div class="brand-art brand-art--dark"><img src="/public/wordmarkWhite.png" alt="Blitz Wallet wordmark on light background" /></div></div>
+        <div class="card__body">
+          <h3>Wordmark - Dark Background</h3>
+          <p>White wordmark for use on dark backgrounds.</p>
+          <a class="text-link" href="/public/wordmarkWhite.png" download="blitz-wallet-wordmark.png">Download PNG</a>
+        </div>
+      </article>
+    </li>
+    <li data-rise style="--d:3">
+      <article class="card card--art">
+        <div class="card__art"><div class="brand-art"><img class="brand-art__icon" src="/public/icon.png" alt="Blitz Wallet icon on light background" /></div></div>
+        <div class="card__body">
+          <h3>Icon - Light Background</h3>
+          <p>Logo for use on light backgrounds.</p>
+          <a class="text-link" href="/public/icon.png" download="blitz-wallet-icon.svg">Download SVG</a>
+        </div>
+      </article>
+    </li>
+    <li data-rise style="--d:4">
+      <article class="card card--art">
+        <div class="card__art"><div class="brand-art brand-art--dark"><img class="brand-art__icon" src="/public/iconWhite.png" alt="Blitz Wallet icon 96x96" /></div></div>
+        <div class="card__body">
+          <h3>Icon - Dark Background</h3>
+          <p>Logo for use on dark backgrounds.</p>
+          <a class="text-link" href="/public/iconWhite.png" download="blitz-wallet-icon-96x96.png">Download PNG</a>
+        </div>
+      </article>
+    </li>
+    <li data-rise style="--d:5">
+      <article class="card card--art">
+        <div class="card__art"><div class="brand-art"><img class="brand-art__icon" src="/public/BlitzFull.png" alt="Blitz Wallet app icon full color" /></div></div>
+        <div class="card__body">
+          <h3>Blitz Full - Light Background</h3>
+          <p>Full Blitz for use on light backgrounds.</p>
+          <a class="text-link" href="/public/BlitzFull.png" download="blitz-wallet-app-icon-512.png">Download PNG</a>
+        </div>
+      </article>
+    </li>
+    <li data-rise style="--d:6">
+      <article class="card card--art">
+        <div class="card__art"><div class="brand-art brand-art--dark"><img class="brand-art__icon" src="/public/BlitzFullWhite.png" alt="Blitz Wallet app icon full color" /></div></div>
+        <div class="card__body">
+          <h3>Blitz Full - Dark Background</h3>
+          <p>Full Blitz for use on dark backgrounds.</p>
+          <a class="text-link" href="/public/BlitzFullWhite.png" download="blitz-wallet-app-icon-512.png">Download PNG</a>
+        </div>
+      </article>
+    </li>
+  </ul>
+{% endcall %}
+
+{% call section("colors", "Brand Colors", recess=true) %}
+  <ul class="cards" style="--cols:4">
+    <li data-rise style="--d:1">
+      <article class="card card--art">
+        <div class="brand-swatch" style="background: #0375f6"></div>
+        <div class="card__body">
+          <h3>Blitz Blue</h3>
+          <p>Primary</p>
+          <code>#0375F6</code>
+        </div>
+      </article>
+    </li>
+    <li data-rise style="--d:2">
+      <article class="card card--art">
+        <div class="brand-swatch" style="background: #21374f"></div>
+        <div class="card__body">
+          <h3>Deep Navy</h3>
+          <p>Secondary</p>
+          <code>#21374F</code>
+        </div>
+      </article>
+    </li>
+    <li data-rise style="--d:3">
+      <article class="card card--art">
+        <div class="brand-swatch" style="background: #009bf0"></div>
+        <div class="card__body">
+          <h3>Bright Cyan</h3>
+          <p>Tertiary</p>
+          <code>#009BF0</code>
+        </div>
+      </article>
+    </li>
+    <li data-rise style="--d:4">
+      <article class="card card--art">
+        <div class="brand-swatch" style="background: linear-gradient(135deg, #0375f6 0%, #009bf0 100%)"></div>
+        <div class="card__body">
+          <h3>Blitz Gradient</h3>
+          <p>Accent</p>
+          <code>#0375F6 &rarr; #009BF0</code>
+        </div>
+      </article>
+    </li>
+  </ul>
+{% endcall %}
+
+{% call section("type", "Fonts & Type", center=true) %}
+  <div class="card brand-type">
+    <h3>Poppins</h3>
+    <p>Primary Font, All Uses</p>
+    <p class="brand-type__sample">Aa Bb Cc Dd Ee Ff Gg</p>
+    <p>Used across all headings, body copy, and UI elements. Weights used: Regular (400) and Medium (500).</p>
+    <a class="text-link" href="https://fonts.google.com/specimen/Poppins" target="_blank" rel="noopener noreferrer"></div> <h3>Poppins</h3> <span class="type-usage">Primary Font, All Uses</span> <p class="type-sample">Aa Bb Cc Dd Ee Ff Gg</p> <p class="type-description"> Used across all headings, body copy, and UI elements. Weights used: Regular (400) and Medium (500). </p> <a href="https://fonts.google.com/specimen/Poppins" class="brand-download-link" target="_blank" rel="noopener noreferrer" > <i data-lucide="external-link"></i> View on Google Fonts</a>
+  </div>
+{% endcall %}
+
+{% call section("resources", "Additional Resources", recess=true) %}
+  <ul class="cards" style="--cols:2">
+    <li data-rise style="--d:1">
+      <article class="card card--art">
+        <div class="card__art"><div class="brand-art"><img src="/public/educationalGuide.png" alt="Blitz Wallet educational guide" /></div></div>
+        <div class="card__body">
+          <h3>Educational Guide</h3>
+          <p>Printable educational guide for community onboarding and workshops.</p>
+          <a class="text-link" href="/public/educationalGuide.pdf" download="blitz-wallet-educational-guide.pdf">Download PDF</a>
+        </div>
+      </article>
+    </li>
+    <li data-rise style="--d:2">
+      <article class="card card--art">
+        <div class="card__art"><div class="brand-art brand-art--dark"><img src="/public/windowStickerLight.png" alt="Blitz Wallet window sticker light" /></div></div>
+        <div class="card__body">
+          <h3>Window Sticker - Light</h3>
+          <p>Light window sticker for merchant storefronts.</p>
+          <a class="text-link" href="/public/windowStickerLight.pdf" download="blitz-wallet-window-sticker-light.pdf">Download PDF</a>
+        </div>
+      </article>
+    </li>
+    <li data-rise style="--d:3">
+      <article class="card card--art">
+        <div class="card__art"><div class="brand-art"><img src="/public/windowStickerDark.png" alt="Blitz Wallet window sticker dark" /></div></div>
+        <div class="card__body">
+          <h3>Window Sticker - Dark</h3>
+          <p>Dark window sticker for merchant storefronts.</p>
+          <a class="text-link" href="/public/windowStickerDark.pdf" download="blitz-wallet-window-sticker-dark.pdf">Download PDF</a>
+        </div>
+      </article>
+    </li>
+    <li data-rise style="--d:4">
+      <article class="card card--art">
+        <div class="card__art"><div class="brand-art"><img src="/public/couterTop.png" alt="Blitz Wallet counter top display" /></div></div>
+        <div class="card__body">
+          <h3>Counter Top Display</h3>
+          <p>Counter top display for point-of-sale locations.</p>
+          <a class="text-link" href="/public/couterTop.pdf" download="blitz-wallet-counter-top-display.pdf">Download PDF</a>
+        </div>
+      </article>
+    </li>
+  </ul>
+{% endcall %}
+{% endblock %}

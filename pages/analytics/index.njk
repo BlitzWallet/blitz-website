@@ -1,0 +1,55 @@
+---
+title: "Wallet Analytics: Bitcoin Income & Spending | Blitz"
+description: "See monthly income and spending in Blitz, compare BTC with USDB, review payment sources, and set budget goals."
+ogTitle: "Wallet Analytics: Bitcoin Income & Spending"
+ogDescription: "Monthly income, spending, BTC vs USD breakdown, and budgets."
+getBar: true
+crumb: Analytics
+headline: "Wallet Analytics: Bitcoin Income and Spending"
+article: {}
+hero:
+  title: "Bitcoin wallet analytics."
+  tone: "With clear numbers."
+  lead: "Your payment history shows where money came from and where it went."
+  actions:
+    - { label: "Open Analytics", href: /pages/download/, download: true }
+close:
+  title: "See your numbers."
+  line: "Open Blitz and tap Analytics. Set a budget for next month."
+  actions:
+    - { label: "Open Blitz", href: /pages/download/, download: true }
+    - { label: "All features", href: /features/, ghost: true }
+faqTitle: "Analytics questions"
+faq:
+  - q: "What does Blitz Analytics track?"
+    a: "Blitz Analytics shows monthly income, spending, BTC versus USDB, payment sources, and budget goals from activity in your wallet."
+  - q: "Does Analytics track external investments?"
+    a: "No. Analytics shows activity and balances in your Blitz wallet. It does not track external exchange accounts or investment portfolios."
+  - q: "Can I set a monthly budget?"
+    a: "Yes. Set a monthly budget goal and compare it with spending as the month progresses."
+---
+{% extends "layouts/page.njk" %}
+{% from "components/sections.njk" import section, cards %}
+
+{% block body %}
+{% call section("what-you-see", "Simple, useful charts.", "Without spreadsheets.") %}
+  {{ cards([
+    { icon: "trending-up", title: "Monthly income", text: "Check total income and break it down by source, like contact payments, gifts, swaps, and Pools." },
+    { icon: "trending-down", title: "Monthly spending", text: "Check total spending and break it down by source, like contact payments, gifts, swaps, and Pools." },
+    { icon: "pie-chart", title: "Portfolio breakdown", text: "See your balance split between BTC and USD (USDB)." },
+    { icon: "target", title: "Monthly budget goals", text: "Set a monthly budget goal and track it as the month goes. No extra app or spreadsheet needed." }
+  ], 2) }}
+{% endcall %}
+
+{% call section("why", "Keep BTC and dollars balanced.", recess=true) %}
+  {{ cards([
+    { title: "Manage the split", text: "Holding too much in BTC or USD? Decide when to swap with <a href='/pages/dollar-goals/'>Dollar Goals</a>." }
+  ], 1) }}
+  <div style="height: 1rem"></div>
+  {{ cards([
+    { title: "Example: a freelancer", text: "Review USDB from clients and compare it to BTC paid to contractors." },
+    { title: "Example: a family", text: "Keep a monthly household budget while separate accounts handle spending for each person." },
+    { title: "Example: a merchant", text: "Review sales and tips from POS payments before moving funds to savings or operating expenses." }
+  ], 3) }}
+{% endcall %}
+{% endblock %}

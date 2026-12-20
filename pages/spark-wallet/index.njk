@@ -1,0 +1,61 @@
+---
+title: "Spark Bitcoin Wallet for Everyday Payments | Blitz"
+description: "Use Spark in Blitz Wallet for Bitcoin payments without channel management. Learn how operators participate and what current recovery sources establish."
+ogTitle: "Spark Bitcoin Wallet for Everyday Payments | Blitz"
+ogDescription: "A payments-focused Bitcoin wallet built on Spark, with Lightning and on-chain support."
+ogType: article
+getBar: true
+crumb: Spark Wallet
+headline: "A Spark wallet built for payments"
+article:
+  datePublished: "2026-09-23"
+  dateModified: "2026-09-23"
+hero:
+  title: "A Spark wallet"
+  tone: "built for payments."
+  lead: "Blitz uses Spark for Bitcoin payments so there’s no complexity."
+  actions:
+    - { label: "Get Blitz Wallet", href: /pages/download/ }
+    - { label: "Understand the trust model", href: /pages/security/, ghost: true }
+faqTitle: "Spark wallet questions"
+faq:
+  - q: "What is Spark in Blitz Wallet?"
+    a: "Spark is the Bitcoin Layer 2 network Blitz uses for wallet payments. Blitz also supports Lightning and on-chain Bitcoin."
+  - q: "Do Spark operators take part in payments?"
+    a: "Yes. Spark operators participate in ordinary Spark state changes. If they are unavailable or do not cooperate, normal Spark transfers may be delayed or stop."
+  - q: "Can I move Spark funds if operators are unavailable?"
+    a: 'Spark’s unilateral exit lets you withdraw to the Bitcoin blockchain without operators, but today it’s a technical command-line process with on-chain fees and waiting periods, and small balances aren’t worth exiting. Read the <a href="/pages/security/">security page</a>.'
+close:
+  title: "Try Blitz Wallet."
+  line: "See which platform works for you, and understand the recovery requirements before keeping funds in the wallet."
+  actions:
+    - { label: "See download options", href: /pages/download/ }
+    - { label: "Visit the FAQ", href: /pages/faq/, ghost: true }
+---
+{% extends "layouts/page.njk" %}
+{% from "components/sections.njk" import section, cards, tiles %}
+
+{% block body %}
+{% call section("using", "Everyday Bitcoin payments.", "Using Spark in Blitz.", line="Spark is a Bitcoin Layer 2 network. Blitz uses it to connect familiar wallet features with payments, contacts, and Lightning.") %}
+  {{ cards([
+    { icon: "zap", title: "Pay without channel setup", text: "You do not need to open Lightning channels, manage inbound liquidity, or run a payment node to use Blitz." },
+    { icon: "arrow-left-right", title: "Use more than Spark", text: "Blitz also supports Lightning payments and on-chain Bitcoin. The app presents payment details and any applicable fee before you confirm." },
+    { icon: "users", title: "Payments with people and businesses", text: "Use contacts, gifts, pools, Nostr Wallet Connect, and point of sale alongside the wallet’s Bitcoin payment features." }
+  ]) }}
+{% endcall %}
+
+{% call section("tradeoffs", "Fast payments", "still have a trust model.", recess=true, line="Blitz does not store your 12-word seed phrase. Spark operators participate in ordinary Spark state changes, so seed ownership and the ability to move funds during an operator outage are separate questions.") %}
+  {{ cards([
+    { title: "Operators and normal transfers", text: 'Operators participate in normal Spark transfers. If they are unavailable or refuse to cooperate, those transfers can be delayed or stop. Read the <a href="https://docs.spark.money" target="_blank" rel="noopener">Spark documentation</a> and Blitz’s own <a href="/pages/security/">security explanation</a>.' },
+    { title: "Recovery and operator outages", text: 'If operators stop signing, Spark’s unilateral exit lets you withdraw to the Bitcoin blockchain without them. Today it’s a command-line process with on-chain fees and timelock waits. <a href="/pages/security/">Compare the current recovery evidence.</a>' }
+  ], 2) }}
+  <div style="margin-top:1rem">
+  {{ tiles([
+    { icon: "zap", label: "Lightning wallet", note: "Learn about Lightning payments, addresses, and fees in Blitz.", href: "/pages/lightning-wallet/" },
+    { icon: "shield-check", label: "Security and recovery", note: "Understand the trust assumptions and what recovery requires.", href: "/pages/security/" },
+    { icon: "circle-dollar-sign", label: "Dollar balances", note: "See how Blitz supports USDB and stablecoin payment routes.", href: "/pages/stablecoins/" },
+    { icon: "download", label: "Download Blitz", note: "Choose the iPhone, Android, or web version.", href: "/pages/download/" }
+  ], 4) }}
+  </div>
+{% endcall %}
+{% endblock %}

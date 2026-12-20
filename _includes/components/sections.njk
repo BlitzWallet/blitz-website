@@ -1,0 +1,187 @@
+{#- Page section macros. Styles: src/styles/sections.css (loaded by base.njk).
+    Import what you need:
+      {% from "components/sections.njk" import section, cards, tiles, steps, compare, faq, close, actions %}
+    Text fields may hold inline HTML (links, <strong>); titles are plain text. -#}
+{% from "components/ui.njk" import stores, words %}
+
+{#- Lucide name ("gift") or raw SVG children on a 20 viewBox ({ svg: '<path…/>' }). -#}
+{% macro glyph(item) -%}
+{%- if item.svg %}<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ item.svg | safe }}</svg>
+{%- elif item.icon %}{{ item.icon | icon | safe }}{% endif -%}
+{%- endmacro %}
+
+{#- Two-sentence headline: title in ink, tone in grey. Words fade in. -#}
+{% macro headline(title, tone="", id="", tag="h2", class="sec-title") -%}
+<{{ tag }} class="{{ class }}"{% if id %} id="{{ id }}"{% endif %}>{{ words(title) }}{% if tone %} <span class="tone">{{ words(tone, title.split(" ") | length) }}</span>{% endif %}</{{ tag }}>
+{%- endmacro %}
+
+{#- Action buttons. Each: { label, href, ghost?, download?, device?: "phone"|"desk" }.
+    No list → the homepage set (Get Blitz on phones; web wallet + app on desktop). -#}
+{% macro actions(list=null) -%}
+{%- set list = list or [
+  { label: "Get Blitz", href: site.links.download, download: true, device: "phone" },
+  { label: "Try the web wallet", href: site.links.web, device: "desk" },
+  { label: "Get the app", href: site.links.download, ghost: true, download: true, device: "desk" }
+] -%}
+{%- for a in list %}
+<a class="cta {{ 'cta--ghost' if a.ghost else 'cta--solid' }}{{ ' download-btn' if a.download }}{{ ' cta-' + a.device if a.device }}" href="{{ a.href }}">{{ a.label }}</a>
+{%- endfor %}
+{%- endmacro %}
+
+{#- Page hero. hero: { title, tone?, lead?, actions?, plate? ("blue" | "paper") }.
+    Call with a body to add media (phone, video) beside the words. -#}
+{% macro pageHero(hero) -%}
+{%- set media = (caller() if caller else "") | trim -%}
+{%- set blue = (hero.plate or "blue") == "blue" -%}
+<section class="page-hero{{ ' plate-blue' if blue }}{{ ' page-hero--media' if media }}" data-getbar-after aria-labelledby="page-title">
+  {%- if blue %}
+  <svg class="page-hero__lines" viewBox="0 0 1000 1000" preserveAspectRatio="xMaxYMid slice" fill="none" aria-hidden="true"><circle cx="820" cy="380" r="120"/><circle cx="820" cy="380" r="240"/><circle cx="820" cy="380" r="380"/><circle cx="820" cy="380" r="540"/><path d="M0 380H1000M820 0V1000"/></svg>
+  {%- endif %}
+  <div class="wrap page-hero__grid">
+    <div>
+      {{ headline(hero.title, hero.tone, "page-title", "h1", "page-hero__title") }}
+      <div class="page-hero__foot">
+        {%- if hero.lead %}<p class="page-hero__lead">{{ hero.lead | safe }}</p>{% endif %}
+        <div class="page-hero__actions">{{ actions(hero.actions) }}</div>
+      </div>
+    </div>
+    {%- if media %}
+    <div class="page-hero__media">{{ media | safe }}</div>
+    {%- endif %}
+  </div>
+</section>
+{%- endmacro %}
+
+{#- A section with its headline. Put content in the call body.
+    recess: alternate ground. center: centred head. split: head beside body
+    (flip puts the body first on wide screens). plate: e.g. "dim" for the one dark break. -#}
+{% macro section(id, title, tone="", line="", recess=false, center=false, split=false, flip=false, plate="", class="") -%}
+<section class="sec{{ ' sec--recess' if recess }}{{ ' plate-' + plate if plate }}{{ ' ' + class if class }}" id="{{ id }}" aria-labelledby="{{ id }}-title" data-inview>
+  <div class="wrap{{ ' split' if split }}{{ ' split--flip' if flip }}">
+    <header class="sec-head{{ ' sec-head--center' if center }}">
+      {{ headline(title, tone, id + "-title") }}
+      {%- if line %}
+      <p class="sec-line" data-rise>{{ line | safe }}</p>
+      {%- endif %}
+    </header>
+    {%- if caller %}
+    {{ caller() }}
+    {%- endif %}
+  </div>
+</section>
+{%- endmacro %}
+
+{#- Cards: { icon?|svg?, title, text, href?, link? }. cols: 2 | 3 | 4 on wide screens. -#}
+{% macro cards(items, cols=3) -%}
+<ul class="cards" style="--cols:{{ cols }}">
+  {%- for c in items %}
+  <li data-rise style="--d:{{ loop.index }}">
+    <article class="card">
+      {%- if c.icon or c.svg %}<span class="card__icon">{{ glyph(c) }}</span>{% endif %}
+      <h3>{{ c.title }}</h3>
+      {%- if c.text %}<p>{{ c.text | safe }}</p>{% endif %}
+      {%- if c.href %}<a class="text-link" href="{{ c.href }}">{{ c.link or "Learn more" }}</a>{% endif %}
+    </article>
+  </li>
+  {%- endfor %}
+</ul>
+{%- endmacro %}
+
+{#- Art-over-words card. Art goes in the call body (aria-hidden it if decorative).
+    Wrap several in <div class="cards" style="--cols:2">. -#}
+{% macro artCard(title, text="", href="", link="", rise=1) -%}
+<article class="card card--art" data-rise style="--d:{{ rise }}">
+  <div class="card__art">{{ caller() if caller }}</div>
+  <div class="card__body">
+    <h3>{{ title }}</h3>
+    {%- if text %}<p>{{ text | safe }}</p>{% endif %}
+    {%- if href %}<a class="text-link" href="{{ href }}">{{ link or "Learn more" }}</a>{% endif %}
+  </div>
+</article>
+{%- endmacro %}
+
+{#- Link tiles in one frame: { label, note, href, icon?|svg? }. -#}
+{% macro tiles(items, cols=3) -%}
+<ul class="tiles"{% if cols != 3 %} style="--cols:{{ cols }}"{% endif %}>
+  {%- for t in items %}
+  <li data-rise style="--d:{{ loop.index }}">
+    <a href="{{ t.href }}">
+      {%- if t.icon or t.svg %}<span class="tiles__icon">{{ glyph(t) }}</span>{% endif %}
+      <strong>{{ t.label }}</strong>
+      {%- if t.note %}<span class="tiles__note">{{ t.note }}</span>{% endif %}
+      <svg class="tiles__chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 3.5l4.5 4.5L6 12.5"/></svg>
+    </a>
+  </li>
+  {%- endfor %}
+</ul>
+{%- endmacro %}
+
+{#- Numbered steps: { title, text }. Same list feeds HowTo JSON-LD via `howTo`. -#}
+{% macro steps(items) -%}
+<ol class="steps" style="--cols:{{ items | length if items | length < 4 else 4 }}">
+  {%- for s in items %}
+  <li data-rise style="--d:{{ loop.index }}">
+    <h3>{{ s.title or s.name }}</h3>
+    <p>{{ s.text | safe }}</p>
+  </li>
+  {%- endfor %}
+</ol>
+{%- endmacro %}
+
+{#- Comparison table. head: ["Method", "Setup", …]; rows: [["Blitz Pool", "One link", …], …].
+    us: index of the row to highlight (default 0, false for none). -#}
+{% macro compare(head, rows, us=0, caption="") -%}
+<div class="compare" data-rise tabindex="0" role="region" aria-label="{{ caption or head[0] + ' comparison' }}">
+  <table>
+    {%- if caption %}<caption class="visually-hidden">{{ caption }}</caption>{% endif %}
+    <thead><tr>{% for h in head %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead>
+    <tbody>
+      {%- for r in rows %}
+      <tr{% if us !== false and loop.index0 == us %} class="is-us"{% endif %}>{% for c in r %}{% if loop.first %}<th scope="row">{{ c }}</th>{% else %}<td data-label="{{ head[loop.index0] }}">{{ c | safe }}</td>{% endif %}{% endfor %}</tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+</div>
+{%- endmacro %}
+
+{#- FAQ: items [{ q, a }]. Same list feeds FAQPage JSON-LD in page.njk. -#}
+{% macro faq(items, title="Questions", more=true) -%}
+<section class="faq-sec" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq-sec__grid">
+    <div>
+      <h2 class="sec-title" id="faq-title">{{ title }}</h2>
+      {%- if more %}
+      <p class="faq-sec__more"><a class="text-link" href="/pages/faq/">All questions</a></p>
+      {%- endif %}
+    </div>
+    <div class="faq-sec__list">
+      {%- for q in items %}
+      <details class="faq-sec__item">
+        <summary>{{ q.q }}<span class="faq-sec__sign" aria-hidden="true"></span></summary>
+        <p>{{ q.a | safe }}</p>
+      </details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endmacro %}
+
+{#- Closing statement on blue. c: { title?, line?, rails?, actions? }; defaults to the homepage close. -#}
+{% macro close(c={}) -%}
+<section class="close plate-blue" id="get" aria-labelledby="get-title" data-inview>
+  <div class="wrap">
+    <h2 class="close__title" id="get-title">{{ words(c.title or "You control your money.") }}</h2>
+    <p class="close__line" data-rise>{{ (c.line or "Blitz is a simple Bitcoin wallet that never holds your money. Free on iOS, Android and the web.") | safe }}</p>
+    <div class="close__actions" data-rise style="--d:2">
+      {%- if c.actions %}{{ actions(c.actions) }}{% else %}
+      {{ stores("cta-phone") }}
+      <a class="cta cta--solid cta-desk" href="{{ site.links.web }}">Try the web wallet</a>
+      <a class="cta cta--ghost download-btn cta-desk" href="{{ site.links.download }}">Get the app</a>
+      {%- endif %}
+    </div>
+    {%- if c.rails !== false %}
+    <p class="close__rails" data-rise style="--d:3">{{ (c.rails or 'Built on <a href="/pages/spark-wallet/">Spark</a> and <a href="/pages/lightning-wallet/">Lightning</a>, with <a href="/pages/self-custody/">self-custody</a> you can check.') | safe }}</p>
+    {%- endif %}
+  </div>
+</section>
+{%- endmacro %}

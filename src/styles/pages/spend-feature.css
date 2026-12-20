@@ -1,252 +1,33 @@
-/* Shared layout + interactive directory styles for Eleventy feature pages
-   (/pages/merchants/ and /pages/gift-cards/). Uses tokens.css variables only. */
-
+/* /pages/merchants/ and /pages/gift-cards/: category filter and the dim "more" column. */
 @layer sections {
-  .feat-hero {
-    padding-block: calc(var(--header-h) + clamp(3.5rem, 8vw, 6.5rem)) clamp(4rem, 8vw, 6.5rem);
-  }
-
-  .feat-hero__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: clamp(2.5rem, 5vw, 4.5rem);
-    align-items: center;
-  }
-
-  .feat-hero__copy {
-    display: grid;
-    gap: 1.5rem;
-    justify-items: start;
-  }
-
-  .feat-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.4rem 0.9rem;
-    border-radius: var(--r-pill);
-    background: var(--surface);
-    border: 1px solid var(--line);
-    font-size: var(--fs-small);
-    font-weight: 500;
-    color: var(--ink);
-  }
-
-  .feat-hero__copy h1 {
-    font-size: var(--fs-1);
-    line-height: var(--lh-tight);
-    letter-spacing: var(--track-1);
-    max-width: 14ch;
-  }
-
-  .feat-hero__copy .lead {
-    max-width: 44ch;
-    color: var(--muted);
-  }
-
-  .feat-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    align-items: center;
-  }
-
-  .feat-hero__media {
-    display: flex;
-    justify-content: center;
-  }
-
-  .feat-head {
-    display: grid;
-    gap: 0.875rem;
-    max-width: 44rem;
-    margin-bottom: clamp(2rem, 4vw, 3rem);
-  }
-
-  .feat-head h2 {
-    font-size: var(--fs-2);
-    line-height: var(--lh-head);
-    letter-spacing: var(--track-2);
-  }
-
-  .feat-head p {
-    color: var(--muted);
-    font-size: var(--fs-lead);
-  }
-
-  .feat-filters {
+  .spend-filters,
+  .spend-more__actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
-    margin-bottom: 1.75rem;
   }
-
-  .feat-pill {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.5rem;
-    padding: 0 1.125rem;
-    border-radius: var(--r-pill);
-    background: var(--surface);
-    border: 1px solid var(--line);
+  .spend-filters {
+    margin-bottom: 1.5rem;
+  }
+  .spend-pill {
+    min-height: 2.75rem;
+    border: var(--hair);
+    background: var(--card);
     color: var(--ink);
-    font-size: var(--fs-small);
-    font-weight: 500;
     cursor: pointer;
-    transition:
-      background-color var(--dur-2) var(--ease-out),
-      color var(--dur-2) var(--ease-out),
-      border-color var(--dur-2) var(--ease-out),
-      transform var(--dur-3) var(--ease-spring);
   }
-
-  .feat-pill:hover {
-    border-color: var(--ink);
-  }
-
-  .feat-pill[aria-pressed="true"] {
-    background: var(--accent);
-    color: var(--on-accent);
+  .spend-pill[aria-pressed="true"] {
     border-color: transparent;
-  }
-
-  .feat-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(16.5rem, 1fr));
-    gap: 1.25rem;
-  }
-
-  .feat-card {
-    display: grid;
-    gap: 0.75rem;
-    align-content: start;
-    padding: 1.5rem;
-    border-radius: var(--r-md);
-    background: var(--surface);
-    border: 1px solid var(--line);
-    transition: transform var(--dur-3) var(--ease-spring);
-  }
-
-  .feat-card:hover {
-    transform: translateY(-3px);
-  }
-
-  .feat-card[hidden] {
-    display: none;
-  }
-
-  .feat-card__top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-  }
-
-  .feat-card__badge {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.25rem 0.7rem;
-    border-radius: var(--r-pill);
-    background: var(--surface-2);
-    color: var(--muted);
-    font-size: var(--fs-tiny);
-    font-weight: 500;
-  }
-
-  .feat-card__icon {
-    display: grid;
-    place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: var(--r-sm);
-    background: var(--surface-2);
-    font-size: 1.25rem;
-  }
-
-  .feat-card h3 {
-    font-size: 1.125rem;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-  }
-
-  .feat-card p {
-    color: var(--muted);
-    font-size: var(--fs-small);
-    line-height: var(--lh-body);
-  }
-
-  .feat-steps {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem;
-  }
-
-  .feat-step {
-    display: grid;
-    gap: 0.75rem;
-    align-content: start;
-    padding: 1.75rem;
-    border-radius: var(--r-md);
-    background: var(--surface);
-    border: 1px solid var(--line);
-  }
-
-  .feat-step__num {
-    display: grid;
-    place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    border-radius: var(--r-pill);
     background: var(--accent);
     color: var(--on-accent);
-    font-size: var(--fs-small);
-    font-weight: 600;
   }
-
-  .feat-step h3 {
-    font-size: 1.2rem;
-    font-weight: 600;
-  }
-
-  .feat-step p {
+  .spend-tag {
+    margin-bottom: 0.5rem;
     color: var(--muted);
-    font-size: var(--fs-small);
-    line-height: var(--lh-body);
+    font-size: 0.8125rem;
   }
-
-  .feat-split {
+  .spend-more {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(2rem, 5vw, 4rem);
-    align-items: center;
-  }
-
-  .feat-cta-band {
-    text-align: center;
-  }
-
-  .feat-cta-band .wrap {
-    display: grid;
-    gap: 1.5rem;
-    justify-items: center;
-  }
-
-  .feat-cta-band h2 {
-    font-size: var(--fs-2);
-    letter-spacing: var(--track-2);
-    max-width: 16ch;
-  }
-
-  .feat-cta-band p {
-    color: var(--muted);
-    max-width: 42ch;
-  }
-
-  @media (max-width: 900px) {
-    .feat-hero__grid,
-    .feat-steps,
-    .feat-split {
-      grid-template-columns: 1fr;
-    }
+    gap: 1rem;
   }
 }

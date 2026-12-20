@@ -1,0 +1,66 @@
+{#- JSON-LD from front matter: BreadcrumbList (always), FAQPage (faq),
+    HowTo (howTo: { name, description?, steps: [{ title, text }] }),
+    Article (article: { datePublished, dateModified?, author?, image? }). -#}
+{%- set crumbName = crumb or (title.split(" | ")[0].split(" — ")[0]) -%}
+{%- set trail = crumbs or ([{ name: "Learn", href: "/learn/" }] if page.url.startsWith("/learn/") and page.url != "/learn/" else []) -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.origin }}/" },
+    {%- for c in trail %}
+    { "@type": "ListItem", "position": {{ loop.index + 1 }}, "name": {{ c.name | dump | safe }}, "item": "{{ site.origin }}{{ c.href }}" },
+    {%- endfor %}
+    { "@type": "ListItem", "position": {{ trail | length + 2 }}, "name": {{ crumbName | dump | safe }}, "item": "{{ canonical }}" }
+  ]
+}
+</script>
+{%- if faq %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {%- for q in faq %}
+    { "@type": "Question", "name": {{ q.q | dump | safe }}, "acceptedAnswer": { "@type": "Answer", "text": {{ q.a | striptags | dump | safe }} } }{{ "," if not loop.last }}
+    {%- endfor %}
+  ]
+}
+</script>
+{%- endif %}
+{%- if howTo %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": {{ howTo.name | dump | safe }},
+  {%- if howTo.description %}
+  "description": {{ howTo.description | dump | safe }},
+  {%- endif %}
+  "step": [
+    {%- for s in howTo.steps %}
+    { "@type": "HowToStep", "position": {{ loop.index }}, "name": {{ (s.title or s.name) | dump | safe }}, "text": {{ s.text | striptags | dump | safe }} }{{ "," if not loop.last }}
+    {%- endfor %}
+  ]
+}
+</script>
+{%- endif %}
+{%- if article %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "{{ article.type or 'Article' }}",
+  "headline": {{ (headline or crumbName) | dump | safe }},
+  "description": {{ description | dump | safe }},
+  "url": "{{ canonical }}",
+  "image": "{{ ogImage }}",
+  {%- if article.datePublished %}
+  "datePublished": "{{ article.datePublished }}",
+  "dateModified": "{{ article.dateModified or article.datePublished }}",
+  {%- endif %}
+  "author": { "@type": "{{ 'Person' if article.author and article.author != 'Blitz Team' else 'Organization' }}", "name": {{ (article.author or site.name) | dump | safe }} },
+  "publisher": { "@type": "Organization", "name": "{{ site.name }}", "logo": { "@type": "ImageObject", "url": "{{ site.origin }}/favicon.png" } }
+}
+</script>
+{%- endif %}

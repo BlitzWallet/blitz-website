@@ -1,0 +1,71 @@
+---
+title: "Stablecoin Wallet: USDB on Bitcoin, USDT and USDC | Blitz"
+description: "Hold USDB on Bitcoin with Blitz through Spark, swap between BTC and USDB, and receive USDT or USDC from 9 other networks."
+ogTitle: "Stablecoin Wallet: USDB on Bitcoin, USDT and USDC"
+ogDescription: "Learn about USDB on Spark, supported USDT and USDC deposits, and converting between Bitcoin and dollars in Blitz."
+getBar: true
+crumb: Stablecoins
+headline: "Stablecoin Wallet: USDB on Bitcoin, USDT and USDC"
+article: {}
+hero:
+  title: "Dollars and"
+  tone: "Bitcoin in one wallet."
+  lead: "Keep your spending balance steady, and let Blitz receive USDT or USDC from 9 networks and convert it to BTC or USDB for you."
+  actions:
+    - { label: "Hold USDB in Blitz", href: /pages/download/, download: true }
+    - { label: "Spark docs", href: "https://docs.spark.money", ghost: true }
+faqTitle: "Common questions"
+faq:
+  - q: "Is USDB safe to hold?"
+    a: 'USDB is designed to be backed by Treasuries and cash held by Brale. Check the latest reserve reports, audits, and redemption terms before you decide if it fits your needs. <a href="https://usdb.flashnet.xyz" target="_blank" rel="noopener">Read the USDB details</a>.'
+  - q: "How long will rewards be available?"
+    a: "Keep at least 10 USDB to get up to 6 percent back, paid each day in BTC. Terms can change, so check the app for the current offer. Like all stablecoins, USDB carries issuer and platform risk."
+  - q: "What are the fees?"
+    a: "A fee may apply when you swap; review the displayed rate and fee before confirming. The app does not charge a holding fee for USDB."
+close:
+  title: "Hold dollars and Bitcoin in one place."
+  line: "Keep dollars for daily spending and BTC for saving. Swap between them in one wallet; route timing and availability may vary."
+  actions:
+    - { label: "Download and get USDB", href: /pages/download/, download: true }
+    - { label: "See Dollar Goals", href: /pages/dollar-goals/, ghost: true }
+---
+{% extends "layouts/page.njk" %}
+{% from "components/sections.njk" import section, cards, compare, steps %}
+
+{% block body %}
+{% call section("hold", "Hold Bitcoin and dollars together.") %}
+  {{ cards([
+    { icon: "banknote", title: "USDB on Spark", text: 'Built directly on Bitcoin with <a href="https://docs.spark.money" target="_blank" rel="noopener">Spark</a>. Review Brale’s current reserve and redemption disclosures before using USDB. It runs on Spark, so there is no bridge to manage in Blitz.' },
+    { icon: "gift", title: "Earn while you hold", text: "Hold 10+ USDB and get up to 6 percent back, paid each day in BTC. USDB involves issuer risk." },
+    { icon: "repeat-2", title: "Swap between BTC and USDB in the app", text: "Review the current quote, route, and fee in Blitz before confirming a swap. Bitcoin and stablecoins have different risks." }
+  ]) }}
+  <div style="margin-top:1rem">
+  {{ cards([
+    { title: "Receive from any supported network", text: "Your accumulation addresses work with Arbitrum, Base, BNB Chain, Ethereum, Optimism, Plasma, Polygon, Solana, and Tron. If someone sends USDC or USDT there, Blitz converts it to BTC or USDB for you." },
+    { title: "Spend either balance", text: "Pay contacts, send gifts, fund pools, use paylinks, or pay at POS with your BTC or USDB. You do not need to switch wallets to use a different balance." }
+  ], 2) }}
+  </div>
+{% endcall %}
+
+{% call section("why", "Why keep dollars on Bitcoin.", "Keep the stability without the limits.", recess=true) %}
+  {{ compare(["Feature", "Blitz with USDB", "Typical stablecoin wallet"], [
+    ["Rail", "Native on Bitcoin with Spark", "Runs on Ethereum, Tron, or Solana"],
+    ["Rewards for holding", "Up to 6 percent back, paid daily in BTC when you hold 10+ USDB", "Most do not offer rewards"],
+    ["Auto-convert from 9 networks", "Available", "Not available"],
+    ["Spend easily", "One balance for both", "Separate balance for each network"]
+  ], us=false, caption="Blitz USDB compared with a typical stablecoin wallet") }}
+  <div style="margin-top:1rem">
+    {{ cards([
+      { icon: "shield-check", title: "Do your own check before you hold USDB", text: 'Read the current details on issuer, reserves, redemption, and rewards in the app and on <a href="https://brale.xyz" target="_blank" rel="noopener">Brale’s site</a>. Every stablecoin carries issuer and platform risk.' }
+    ], 1) }}
+  </div>
+{% endcall %}
+
+{% call section("start", "Three ways.", "To get USDB.") %}
+  {{ steps([
+    { title: "Swap BTC to USDB", text: "Open Swap in Blitz, enter how much you want to change, review the rate, and confirm. Your new balance shows in dollars." },
+    { title: "Get paid on Lightning", text: "Share your Lightning address. In settings you can have incoming payments convert to USDB automatically if you want to keep the value steady." },
+    { title: "Receive USDT or USDC from other networks", text: "Copy an accumulation address for the network you want to use. When someone sends USDC or USDT there, Blitz converts it to USDB or BTC." }
+  ]) }}
+{% endcall %}
+{% endblock %}

@@ -1,0 +1,148 @@
+---
+layout: layouts/article.njk
+title: "Blitz Wallet Power Up: eCash & POS Upgrades"
+description: "Explore Blitz Wallet's latest 'Power Up' update, featuring improved eCash functionality, customizable point-of-sale options, and various UI enhancements."
+ogTitle: "Blitz Wallet 'Power Up' Update: Enhanced eCash, POS Features, and More"
+ogType: article
+headline: "The Power Up"
+lead: "Ecash overhall, POS Tip Tracking & More!"
+author: { name: "Blitz Team", image: "/favicon.png" }
+date: 2025-03-15
+readTime: "4 minutes"
+back: { label: Blog, href: /pages/blog/ }
+crumb: "Blitz Wallet Power Up: eCash & POS Upgrades"
+crumbs: [{ name: Blog, href: /pages/blog/ }]
+article: { type: BlogPosting }
+---
+<h2>Hello everyone!</h2>
+<p>
+  In our last release, we focused on significant improvements to the
+  contacts feature and loading times to enhance your overall experience.
+  In this update, we’re continuing that momentum with a major upgrade to
+  eCash, expanded functionality for our point-of-sale system, and a
+  range of bug fixes and UI improvements—all in line with our mission to
+  be the simplest Bitcoin wallet ever.
+</p>
+
+<h2>eCash Revamp, More Flexibility, Better Security</h2>
+<img width="300" style="display: block; margin-inline: auto"
+  src="./assets/restoreProofs.webp"
+  alt="Image of restore eCash proofs page"
+/>
+<p>
+  Micropayments are a key advantage of the Bitcoin Lightning Network.
+  However, because micropayments require an open Lightning channel to
+  send and receive payments, users without a channel must rely on Boltz
+  Liquid Atomic swaps, which have a minimum send/receive amount of 1,000
+  sats (currently ~$0.89 USD). To address this, we previously introduced
+  a simple eCash feature that enables Lightning micropayments without
+  requiring an open channel.
+</p>
+
+<p>
+  With this release, we’ve made a fundamental shift in how eCash is
+  stored and restored:
+</p>
+<ul>
+  <li>
+    <strong>Deterministic Proofs:</strong> eCash proofs are now linked
+    to your Blitz Wallet seed phrase, allowing you to restore new proofs
+    effortlessly if you ever need to reinstall the app.
+  </li>
+  <li>
+    <strong>New SQL Storage System:</strong> Instead of encrypting
+    proofs in a database, Blitz Wallet now uses a local SQL database
+    directly on your device for better reliability and flexibility.
+  </li>
+  <li>
+    <strong>Cross-Wallet Portability:</strong> This update allows you to
+    upload and migrate your eCash proofs between different
+    eCash-compatible wallets.
+  </li>
+  <li>
+    <strong>Laying the Groundwork for Higher Limits:</strong> With this
+    new system in place, we’re preparing to increase the eCash storage
+    limit, currently capped at 5,000 sats.
+  </li>
+</ul>
+
+<h3>Important Note: Manual Migration Required</h3>
+<p>
+  To transition to the new system, you’ll need to manually migrate your
+  existing eCash proofs. This can be done via
+  <strong>Settings > Experimental Features</strong>. We highly recommend
+  sending out your eCash before migrating to prevent any loss of funds.
+  Also, only newly generated proofs after migration will be restorable
+  using your seed phrase.
+</p>
+
+<h2>
+  Point-of-Sale Enhancements: More Customization and Tipping Support
+</h2>
+
+<p>
+  Onboarding businesses to Bitcoin Lightning point-of-sale systems can
+  be complex, so we created a companion Point-of-Sale (PoS) system that
+  works directly with your Blitz Wallet to make accepting payments
+  seamless. In this update, we’ve made two major upgrades:
+</p>
+<img src="./assets/posFormatCurrency.webp"
+  alt="Image of blitz wallet point-of-sale web app Customizable display currency screen"
+/>
+<ul>
+  <li>
+    <strong>Customizable Currency Display:</strong> You can now toggle
+    between displaying amounts in sats or fiat currency (e.g., USD, EUR,
+    etc.). We’ve also refined fiat currency formatting to allow either
+    symbols (e.g., $) or text (e.g., USD) with proper regional
+    formatting (comma or period-based decimal separators).
+  </li>
+  <li>
+    <strong>Integrated Tipping System:</strong> When using the PoS
+    system, employees will now be prompted to enter their name. After a
+    transaction is completed, the business owner can view a detailed
+    transaction history, including tip amounts, via
+    <strong
+      >Settings > Point-of-Sale > List Icon (top right corner)</strong
+    >. From there, tips can be distributed to employees accordingly.
+  </li>
+</ul>
+<img width="300" style="display: block; margin-inline: auto"
+  src="./assets/posTransactions.webp"
+  alt="Image of blitz wallet app point-of-sale transactions page"
+/>
+
+<h2>UI and Bug Fixes: A More Polished Blitz Wallet</h2>
+<p>
+  Beyond these major updates, we’ve rolled out several style
+  improvements and bug fixes to enhance the overall app experience:
+</p>
+
+<h3>Standardized UI Adjustments:</h3>
+<ul>
+  <li>
+    Improved keyboard handling to prevent content from being hidden.
+  </li>
+  <li>Unified settings page widths for a consistent layout.</li>
+  <li>Enhanced dark mode color schemes for better readability.</li>
+  <li>Updated send payment confirmation slider.</li>
+</ul>
+
+<h3>Performance and Bug Fixes:</h3>
+<ul>
+  <li>
+    Removed manual mempool fee fetching and switched to SDK-based
+    fetching for more accuracy.
+  </li>
+  <li>
+    Modularized payment decoding for easier maintenance and future
+    upgrades.
+  </li>
+  <li>Fixed deep linking to handle events more reliably.</li>
+  <li>Fixed chatGPT pay bug that would not allow for new purchases.</li>
+  <li>Fixed my profile page contacts transactions list filtering</li>
+  <li>Updated navigation to reduce re-renders</li>
+</ul>
+
+<p>Best,</p>
+<p>Blitz Team</p>

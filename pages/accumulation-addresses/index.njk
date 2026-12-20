@@ -1,0 +1,72 @@
+---
+title: "Receive USDT and USDC as Bitcoin or Dollars | Blitz Wallet"
+description: "Create static addresses that auto-convert USDC and USDT into Bitcoin or USD. Supports Arbitrum, Base, BNB Chain, Ethereum, Optimism, Plasma, Polygon, Solana, Tron."
+ogTitle: "Receive USDT and USDC as Bitcoin or Dollars"
+ogDescription: "Static EVM & other addresses that turn USDT/USDC into BTC or USD automatically."
+getBar: true
+crumb: Accumulation Addresses
+headline: "Accumulation Addresses: Auto-Convert Stablecoins"
+article: {}
+hero:
+  title: "Receive USDT and USDC."
+  tone: "As Bitcoin or dollars."
+  lead: "Create one address you can reuse. If someone sends USDC or USDT on a supported network, Blitz converts it to Bitcoin or <a href='/pages/stablecoins/'>USDB</a> automatically. You pick which one."
+  actions:
+    - { label: "Create accumulation address", href: /pages/download/, download: true }
+    - { label: "About USDB", href: /pages/stablecoins/, ghost: true }
+howTo:
+  name: "How to receive stablecoins in Blitz"
+  steps:
+    - title: "Choose a token and network"
+      text: "Pick USDT or USDC and the network the sender will use. Reuse the address whenever you need it, but make sure the network matches every time."
+    - title: "Share the payment details"
+      text: "Send the address along with the token and network. Ask the sender to confirm they selected the right network before paying."
+    - title: "Receive as BTC or USDB"
+      text: "Blitz processes the payment and adds your chosen balance to the wallet. Timing depends on the network, so check the status in the app."
+close:
+  title: "Make one address you can reuse."
+  line: "Create it once and share it anywhere. Every supported USDT or USDC payment goes to your BTC or USDB balance."
+  actions:
+    - { label: "Open Blitz", href: /pages/download/, download: true }
+    - { label: "Save it as a Dollar Goal", href: /pages/dollar-goals/, ghost: true }
+faqTitle: "Accumulation address questions"
+faq:
+  - q: "What is an accumulation address?"
+    a: "It is a reusable address for receiving USDT or USDC on a supported network. Blitz routes the payment and converts it to BTC or USDB based on what you picked."
+  - q: "Which networks are supported?"
+    a: "Blitz supports Arbitrum, Base, BNB Chain, Ethereum, Optimism, Plasma, Polygon, Solana, and Tron. The sender must use the same network and token shown for your address."
+  - q: "What happens if a sender uses the wrong network?"
+    a: "Do not guess. A token sent on the wrong network may not arrive or may not be recoverable. Confirm the token, network, and address with the sender before they pay."
+---
+{% extends "layouts/page.njk" %}
+{% from "components/sections.njk" import section, cards, steps %}
+
+{% block body %}
+{% call section("how-it-works", "Give them one address.", "Get BTC or USD.") %}
+  {{ cards([
+    { icon: "map-pin", title: "Create the address", text: "Choose to auto-convert to <strong>Bitcoin or USD</strong>. Blitz gives you a static address you can reuse." },
+    { icon: "send", title: "They send USDT or USDC", text: "Share it with a client, exchange, or friend. They send on any supported network." },
+    { icon: "repeat-2", title: "Blitz converts automatically", text: "Funds arrive as BTC or USD in your Blitz wallet. No manual swap, no extra step." }
+  ], 3) }}
+{% endcall %}
+
+{% call section("how-to-receive", "Turn a stablecoin payment.", "Into Bitcoin or dollars.", line="Use this when someone already holds USDT or USDC and needs a simple way to pay you. That could be a client, an exchange, or family. Share one address, pick Bitcoin or dollars, and Blitz handles the conversion.", recess=true) %}
+  {{ steps(howTo.steps) }}
+{% endcall %}
+
+{% call section("networks", "All your stablecoin networks.", "In one place.", line="We support the networks where people keep stablecoins. You can receive USDT or USDC on any of them.") %}
+  {{ cards([
+    { title: "EVM chains", text: "Arbitrum, Base, BNB Chain, Ethereum, Optimism, Polygon, Plasma" },
+    { title: "Other chains", text: "Solana and Tron (TRC20)" },
+    { title: "Two stablecoins", text: "USDC and USDT. Pick conversion to BTC or USD when you create the address." }
+  ], 3) }}
+{% endcall %}
+
+{% call section("use-cases", "When to use it.", recess=true) %}
+  {{ cards([
+    { title: "Freelancers", text: "If a client pays in USDT on Tron, share your Tron address and receive USD in Blitz." },
+    { title: "Exchanges", text: "Withdraw USDT or USDC from an exchange on Base or Arbitrum. It arrives as BTC in your wallet." },
+    { title: "Family abroad", text: "Family sends USDC on Polygon and you receive dollars you can spend with Lightning." }
+  ], 3) }}
+{% endcall %}
+{% endblock %}

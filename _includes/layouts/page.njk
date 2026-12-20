@@ -1,0 +1,31 @@
+{#- Feature page: blue hero → your sections → close → FAQ.
+    Front matter (besides base.njk's title, description, ogImage…):
+      hero:    { title, tone?, lead?, actions?, plate?: "blue"|"paper", video?, poster?, label? }
+      faq:     [{ q, a }]          → FAQ section + FAQPage JSON-LD
+      faqTitle: "Questions"
+      close:   { title?, line?, rails?, actions? } | false
+      howTo:   { name, description?, steps } → HowTo JSON-LD (render with steps(howTo.steps))
+      article: { datePublished?, … } → Article JSON-LD
+      crumb:   breadcrumb name (defaults to the title before " | ")
+    Fill {% block body %} with sections. Custom hero art: override {% block hero %}
+    with {% call pageHero(hero) %}…art…{% endcall %} (import pageHero first).
+    Extra head tags: {% block head %}{{ super() }}…{% endblock %}. -#}
+{% extends "layouts/base.njk" %}
+{% from "components/sections.njk" import pageHero, faq as faqSection, close as closeSection %}
+{% block head %}{% include "seo/page-jsonld.njk" %}{% endblock %}
+{% block content %}
+  {% block hero %}
+  {%- if hero.video %}
+  {% call pageHero(hero) %}<div class="phone phone--bare"><div class="phone__screen"><video src="{{ hero.video }}" poster="{{ hero.poster }}" muted playsinline preload="metadata" data-play aria-label="{{ hero.label }}"></video></div></div>{% endcall %}
+  {%- else %}
+  {{ pageHero(hero) }}
+  {%- endif %}
+  {% endblock %}
+  {% block body %}{% endblock %}
+  {%- if close !== false %}
+  {{ closeSection(close or {}) }}
+  {%- endif %}
+  {%- if faq %}
+  {{ faqSection(faq, faqTitle or "Questions") }}
+  {%- endif %}
+{% endblock %}

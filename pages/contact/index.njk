@@ -1,0 +1,59 @@
+---
+title: "Contact Blitz Wallet: Help With Your Payments"
+description: "Contact Blitz Wallet for help with payments, the mobile app, web wallet, payment links, gifts, merchant tools, recovery, partnerships, or media requests."
+hero:
+  title: Contact Us
+  plate: paper
+  actions: []
+close: false
+---
+{% extends "layouts/page.njk" %}
+{% from "components/sections.njk" import section %}
+
+{% block styles %}<link rel="stylesheet" href="/src/styles/pages/contact.css" />{% endblock %}
+
+{% block body %}
+{% call section("message", "Hi,", "Have a question in mind?", recess=true, split=true) %}
+<form
+  class="contact-form"
+  action="/pages/success"
+  name="contact"
+  netlify
+  toolname="contact_blitz_support"
+  tooldescription="Send a support or inquiry message to the Blitz Wallet team about payments, the mobile app, web wallet, gifts, pools, merchant tools, recovery, partnerships, or media requests."
+>
+  <label>
+    Name (optional)
+    <input
+      type="text"
+      name="sendersName"
+      placeholder="Enter name here"
+      autocomplete="name"
+      toolparamdescription="The sender's name (optional)."
+    />
+  </label>
+  <label>
+    Email (required)
+    <input
+      required
+      type="email"
+      name="email"
+      placeholder="Enter email here"
+      autocomplete="email"
+      toolparamdescription="The sender's email address so support can reply (required)."
+    />
+  </label>
+  <label for="message"
+    >Message (required)
+    <textarea
+      required
+      placeholder="Add message here"
+      id="message"
+      name="message"
+      toolparamdescription="The support question or inquiry message (required)."
+    ></textarea>
+  </label>
+  <button type="submit" class="cta cta--solid">Submit</button>
+</form>
+{% endcall %}
+{% endblock %}

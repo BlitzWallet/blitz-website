@@ -31,10 +31,11 @@ No test suite is configured.
 ### Eleventy and the component system
 
 - Every URL keeps its file path (global permalink in `eleventy.config.js`), e.g. `pages/about/index.html` → `/pages/about/`.
-- **Legacy pages** are `.html` files passed through *untemplated* (byte-identical). They still use the old chrome and `src/assets/styles/index.css`.
+- **Legacy pages** are `.html` files passed through *untemplated* (byte-identical), using the old chrome and `src/assets/styles/index.css`. Every content page under `/pages/` is now `.njk`; what's left in `.html` is `learn/`, the root pages (`404`, `200`, `tips_page`) and the standalone flows `pages/pay/` and `pages/child/`.
 - **New/migrated pages** are `.njk` and extend `_includes/layouts/base.njk` (head/SEO meta, header, footer, download modal). Front matter: `title`, `description`, optional `ogImage`, `robots`, `getBar`.
 - Site data (store links, nav, footer columns) lives in `_data/site.js`, the only place to change links.
 - Components: `_includes/components/` (`header`, `footer`, `ui.njk` macros: `phone`, `stores`, `avatar`, `chip`; `app.njk`: coded Blitz app screens).
+- Page layouts: `layouts/page.njk` (feature pages: hero → sections → close → FAQ, JSON-LD from front matter) and `layouts/article.njk` (blog/legal prose). Section macros in `_includes/components/sections.njk`, styles in `src/styles/sections.css`. See `docs/design-system.md` §6 and the live reference at `/pages/design-kit/sections/`.
 - Design system for layout pages: `src/styles/tokens.css` (tokens + theme "plates" built from the app's Light/Dim/Lights out palettes), `base.css`, `components.css`, all in cascade layers. `src/js/site.js`: header, menus, theme (`setTheme`), and the `data-progress` / `data-inview` scroll engine.
 - Homepage is `index.njk`, composed of `_includes/home/<section>.njk` with matching `src/styles/home/<section>.css` and `src/js/home/<section>.js`. The build contract for sections is `docs/plans/2026-12-10-homepage-build-contract.md`.
 - `npm run icons` regenerates `src/js/icons.js` from `data-lucide` usage in `.html`/`.njk`/`.js`.
@@ -60,7 +61,7 @@ The three functions in `/netlify/` use Firebase Admin SDK to query Firestore and
 
 ### Blog System
 
-Blog posts are static HTML pages in `/pages/blog/`. The blog index is driven by `/pages/blog/blogContentList.js`, which exports an array of post metadata. Adding a new post requires both creating the HTML file and adding an entry to that list.
+Blog posts are `.njk` pages in `/pages/blog/<slug>/` on `layouts/article.njk`. The blog index (built at build time via `_data/posts.js`) and the sitemap are driven by `/pages/blog/blogContentList.js`. See `pages/blog/README.md` to add a post.
 
 ### Nostr Integration
 

@@ -1,0 +1,53 @@
+---
+title: "Spend and Replace: Auto-Buy Back Bitcoin When You Spend | Blitz"
+description: "Spend Bitcoin and automatically buy it back from your USDB balance. Blitz skips swaps under $1, uses your full available dollar balance when needed, and lets you turn it off anytime."
+ogTitle: "Spend and Replace: Auto-Buy Back Bitcoin When You Spend"
+ogDescription: "When you spend Bitcoin, Blitz uses dollars from your USDB balance to buy it back."
+getBar: true
+crumb: Spend and Replace
+headline: "Spend and Replace: Auto-Buy Back Bitcoin When You Spend"
+article: {}
+hero:
+  title: "Spend in BTC,"
+  tone: "replace from dollars."
+  lead: 'When you spend Bitcoin, Blitz takes the same amount from your <a href="/pages/stablecoins/">USDB</a> balance, and buys back Bitcoin for you.'
+  actions:
+    - { label: "Turn on Spend and Replace", href: /pages/download/, download: true }
+    - { label: "Dollar Goals", href: /pages/dollar-goals/, ghost: true }
+close:
+  title: "Try it with your next payment."
+  line: "Turn on Spend and Replace and send $5 in Bitcoin. Blitz will use dollars to buy back the same amount."
+  actions:
+    - { label: "Open Blitz", href: /pages/download/, download: true }
+---
+{% extends "layouts/page.njk" %}
+{% from "components/sections.njk" import section, cards, compare %}
+
+{% block body %}
+{% call section("how", "What happens after you pay.") %}
+  {{ cards([
+    { icon: "arrow-up-right", title: "You spend Bitcoin", text: "Send to a contact, a gift, on-chain, Stablecoins or a QR code." },
+    { icon: "refresh-cw", title: "Blitz buys back Bitcoin", text: "Blitz takes the same dollar amount from your USDB balance and swaps it for Bitcoin." },
+    { icon: "info", title: "If your dollar balance is low", text: "If you have less in dollars than you spent, Blitz uses your full dollar balance instead. If the amount is under $1, Blitz skips the swap." }
+  ]) }}
+  <div style="margin-top:1rem">
+  {{ compare(["Spent", "Dollar balance", "What happens"], [
+    ["$5 in BTC", "$20", "Swaps $5 for BTC"],
+    ["$20 in BTC", "$10", "Swaps your full $10 for BTC"],
+    ["$0.50 in BTC", "$20", "No swap. Under $1"]
+  ], us=false, caption="Spend and Replace examples") }}
+  </div>
+  <div style="margin-top:1rem">
+    {{ cards([
+      { icon: "receipt", title: "Tax note", text: "Selling or swapping BTC may be a taxable event in some countries, including the United States. Keep your transaction records and ask a qualified local tax professional how the rule applies to you." }
+    ], 1) }}
+  </div>
+{% endcall %}
+
+{% call section("why", "Spend without lowering your Bitcoin balance.", recess=true) %}
+  {{ cards([
+    { title: "Keep your Bitcoin amount", text: "Spend when you need to. Blitz refills the same amount from dollars so your Bitcoin balance stays steady." },
+    { title: "Turn it on once", text: "You do not need to do anything for each payment. Turn it off whenever you want." }
+  ], 2) }}
+{% endcall %}
+{% endblock %}

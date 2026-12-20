@@ -128,19 +128,6 @@
     }
   }
 
-  /* Device-aware actions, decided in CSS before first paint. */
-  .cta-desk {
-    display: none !important;
-  }
-  @media (min-width: 768px) {
-    .cta-phone {
-      display: none !important;
-    }
-    .cta-desk {
-      display: inline-flex !important;
-    }
-  }
-
   /* Choreography. --p (0..1) comes from site.js; --t/--r/--b/--l/--rad from
      hero.js: Sam Rivera's avatar rect inside the stage. Nothing else moves,
      so the blue lands exactly on the avatar, fades into it, and the demo plays.

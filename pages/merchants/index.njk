@@ -3,9 +3,30 @@ title: "Bitcoin Merchants Directory — Spend Bitcoin Locally & Online | Blitz W
 description: "Discover real businesses accepting Bitcoin. Find local merchants on the Blitz Bitcoin map, pay instantly over Lightning or Spark, and spend without friction."
 ogDescription: "Find local and online businesses that accept Bitcoin. Pay in seconds with Blitz Wallet."
 getBar: true
+crumb: Merchants
+hero:
+  title: 'Spend Bitcoin'
+  tone: 'down the street.'
+  lead: 'Browse real businesses accepting Bitcoin right inside Blitz. Find a spot on the map, scan or tap Pay, and settle in seconds—even if you hold dollars.'
+  actions:
+    - { label: "Get Blitz", href: /pages/download/, download: true }
+    - { label: "Try Web Wallet", href: "https://wallet.blitzwalletapp.com", ghost: true }
+howTo:
+  name: 'How spending at merchants works.'
+  steps:
+    - title: 'Find a business'
+      text: 'Open the Explore map in Blitz to see nearby merchants, or browse online stores and gift cards.'
+    - title: 'Pay in BTC or dollars'
+      text: 'Scan the merchant''s Lightning QR. Hold USDB? Blitz can pay any Bitcoin invoice from your dollar balance.'
+    - title: 'Keep your stack intact'
+      text: 'Use <a href="/pages/spend-and-replace/">Spend &amp; Replace</a> to spend Bitcoin freely without losing long-term exposure.'
+close:
+  title: 'Ready to spend Bitcoin like money?'
+  line: 'Download Blitz Wallet on iOS or Android, or try the Web Wallet on desktop.'
 ---
-{% extends "layouts/base.njk" %}
-{% from "components/ui.njk" import phone, stores, chip %}
+{% extends "layouts/page.njk" %}
+{% from "components/sections.njk" import pageHero, section, steps %}
+{% from "components/ui.njk" import phone, chip %}
 {% import "components/app.njk" as app %}
 
 {% block styles %}
@@ -13,6 +34,7 @@ getBar: true
 {% endblock %}
 
 {% block head %}
+{{ super() }}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -24,145 +46,77 @@ getBar: true
 </script>
 {% endblock %}
 
-{% block content %}
-<section class="feat-hero plate-blue" data-getbar-after>
-  <div class="wrap feat-hero__grid">
-    <div class="feat-hero__copy">
-      <span class="feat-eyebrow">Spend Bitcoin</span>
-      <h1>Spend Bitcoin down the street.</h1>
-      <p class="lead">Browse real businesses accepting Bitcoin right inside Blitz. Find a spot on the map, scan or tap Pay, and settle in seconds—even if you hold dollars.</p>
-      <div class="feat-actions">
-        <a class="btn btn-solid btn-lg download-btn" href="{{ site.links.download }}">Get Blitz</a>
-        <a class="btn btn-line btn-lg" href="{{ site.links.web }}" rel="noopener">Try Web Wallet</a>
-      </div>
+{% block body %}
+{% call section("directory", "Explore places that take Bitcoin.", line="From neighborhood coffee shops to online services, filter by category to see how people use Blitz as everyday money.", recess=true) %}
+  <div>
+    <div class="spend-filters" role="group" aria-label="Filter merchants by category">
+      <button class="cta spend-pill" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="cta spend-pill" type="button" data-filter="food" aria-pressed="false">Coffee &amp; Food</button>
+      <button class="cta spend-pill" type="button" data-filter="retail" aria-pressed="false">Retail &amp; Local</button>
+      <button class="cta spend-pill" type="button" data-filter="online" aria-pressed="false">Online &amp; Services</button>
+      <button class="cta spend-pill" type="button" data-filter="travel" aria-pressed="false">Travel &amp; eSIMs</button>
     </div>
-    <div class="feat-hero__media">
-      {% call phone("light", label="Blitz Wallet Bitcoin merchant payment preview") %}
-        {{ app.home() }}
-      {% endcall %}
-    </div>
+    <ul class="cards" data-filter-grid>
+      <li data-category="food" data-rise style="--d:1">
+        <article class="card">
+          <span class="spend-tag">Coffee &amp; Food</span>
+          <h3>Neighborhood Cafés</h3>
+          <p>Tap to pay for espresso and pastries over Lightning with instant confirmation at the counter.</p>
+        </article>
+      </li>
+      <li data-category="food" data-rise style="--d:2">
+        <article class="card">
+          <span class="spend-tag">Coffee &amp; Food</span>
+          <h3>Restaurants &amp; Bakeries</h3>
+          <p>Settle the table check in sats or split the bill with friends before paying the merchant.</p>
+        </article>
+      </li>
+      <li data-category="retail" data-rise style="--d:3">
+        <article class="card">
+          <span class="spend-tag">Retail &amp; Local</span>
+          <h3>Independent Shops</h3>
+          <p>Discover local bookstores, markets, and boutiques pinned on the in-app Bitcoin map.</p>
+        </article>
+      </li>
+      <li data-category="online" data-rise style="--d:4">
+        <article class="card">
+          <span class="spend-tag">Online &amp; Services</span>
+          <h3>Everyday Brand Gift Cards</h3>
+          <p>Need a brand that doesn't take Lightning directly? <a href="/pages/gift-cards/">Shop gift cards</a> in seconds inside Blitz.</p>
+        </article>
+      </li>
+      <li data-category="travel" data-rise style="--d:5">
+        <article class="card">
+          <span class="spend-tag">Travel &amp; eSIMs</span>
+          <h3>Global eSIMs &amp; Top-ups</h3>
+          <p>Grab mobile data when traveling abroad and pay straight from your self-custodial balance.</p>
+        </article>
+      </li>
+      <li data-category="online" data-rise style="--d:6">
+        <article class="card">
+          <span class="spend-tag">Online &amp; Services</span>
+          <h3>Lightning Checkouts</h3>
+          <p>Pay any Lightning invoice or LNURL checkout online with low fees and instant settlement.</p>
+        </article>
+      </li>
+    </ul>
   </div>
-</section>
+{% endcall %}
 
-<section class="section plate-light">
-  <div class="wrap">
-    <div class="feat-head">
-      <h2>Explore places that take Bitcoin.</h2>
-      <p>From neighborhood coffee shops to online services, filter by category to see how people use Blitz as everyday money.</p>
-    </div>
+{% call section("how", "How spending at merchants works.", line="Keep Bitcoin front and center—or hold dollars for stability and still pay any Bitcoin checkout.") %}
+  {{ steps(howTo.steps) }}
+{% endcall %}
 
-    <div class="feat-filters" role="group" aria-label="Filter merchants by category">
-      <button class="feat-pill" type="button" data-filter="all" aria-pressed="true">All</button>
-      <button class="feat-pill" type="button" data-filter="food" aria-pressed="false">Coffee &amp; Food</button>
-      <button class="feat-pill" type="button" data-filter="retail" aria-pressed="false">Retail &amp; Local</button>
-      <button class="feat-pill" type="button" data-filter="online" aria-pressed="false">Online &amp; Services</button>
-      <button class="feat-pill" type="button" data-filter="travel" aria-pressed="false">Travel &amp; eSIMs</button>
+{% call section("more", "Accept Bitcoin & stablecoins in person.", line="Run a clean checkout on any phone or tablet with Blitz Point of Sale. No extra hardware, instant settlement, and easy staff access.", plate="dim", split=true) %}
+  <div class="spend-more">
+    <div class="spend-more__actions">
+      <a class="cta cta--solid" href="/pages/point-of-sale/">Explore Point of Sale</a>
+      <a class="cta cta--ghost" href="/pages/gift-cards/">Shop Gift Cards</a>
     </div>
-
-    <div class="feat-grid" data-filter-grid>
-      <article class="feat-card" data-category="food">
-        <div class="feat-card__top">
-          <span class="feat-card__icon" aria-hidden="true">☕</span>
-          <span class="feat-card__badge">Coffee &amp; Food</span>
-        </div>
-        <h3>Neighborhood Cafés</h3>
-        <p>Tap to pay for espresso and pastries over Lightning with instant confirmation at the counter.</p>
-      </article>
-      <article class="feat-card" data-category="food">
-        <div class="feat-card__top">
-          <span class="feat-card__icon" aria-hidden="true">🍕</span>
-          <span class="feat-card__badge">Coffee &amp; Food</span>
-        </div>
-        <h3>Restaurants &amp; Bakeries</h3>
-        <p>Settle the table check in sats or split the bill with friends before paying the merchant.</p>
-      </article>
-      <article class="feat-card" data-category="retail">
-        <div class="feat-card__top">
-          <span class="feat-card__icon" aria-hidden="true">🛍️</span>
-          <span class="feat-card__badge">Retail &amp; Local</span>
-        </div>
-        <h3>Independent Shops</h3>
-        <p>Discover local bookstores, markets, and boutiques pinned on the in-app Bitcoin map.</p>
-      </article>
-      <article class="feat-card" data-category="online">
-        <div class="feat-card__top">
-          <span class="feat-card__icon" aria-hidden="true">🎁</span>
-          <span class="feat-card__badge">Online &amp; Services</span>
-        </div>
-        <h3>Everyday Brand Gift Cards</h3>
-        <p>Need a brand that doesn't take Lightning directly? <a href="/pages/gift-cards/">Shop gift cards</a> in seconds inside Blitz.</p>
-      </article>
-      <article class="feat-card" data-category="travel">
-        <div class="feat-card__top">
-          <span class="feat-card__icon" aria-hidden="true">📱</span>
-          <span class="feat-card__badge">Travel &amp; eSIMs</span>
-        </div>
-        <h3>Global eSIMs &amp; Top-ups</h3>
-        <p>Grab mobile data when traveling abroad and pay straight from your self-custodial balance.</p>
-      </article>
-      <article class="feat-card" data-category="online">
-        <div class="feat-card__top">
-          <span class="feat-card__icon" aria-hidden="true">⚡</span>
-          <span class="feat-card__badge">Online &amp; Services</span>
-        </div>
-        <h3>Lightning Checkouts</h3>
-        <p>Pay any Lightning invoice or LNURL checkout online with low fees and instant settlement.</p>
-      </article>
-    </div>
+    {{ chip("BL", "Corner Café received ₿5,000", "Instant Lightning settlement", "mint") }}
+    {{ chip("POS", "Staff checkout ready", "Accept Bitcoin, Lightning & USDB", "blue") }}
   </div>
-</section>
-
-<section class="section plate-white">
-  <div class="wrap">
-    <div class="feat-head">
-      <h2>How spending at merchants works.</h2>
-      <p>Keep Bitcoin front and center—or hold dollars for stability and still pay any Bitcoin checkout.</p>
-    </div>
-    <div class="feat-steps">
-      <article class="feat-step">
-        <span class="feat-step__num">1</span>
-        <h3>Find a business</h3>
-        <p>Open the Explore map in Blitz to see nearby merchants, or browse online stores and gift cards.</p>
-      </article>
-      <article class="feat-step">
-        <span class="feat-step__num">2</span>
-        <h3>Pay in BTC or dollars</h3>
-        <p>Scan the merchant's Lightning QR. Hold USDB? Blitz can pay any Bitcoin invoice from your dollar balance.</p>
-      </article>
-      <article class="feat-step">
-        <span class="feat-step__num">3</span>
-        <h3>Keep your stack intact</h3>
-        <p>Use <a href="/pages/spend-and-replace/">Spend &amp; Replace</a> to spend Bitcoin freely without losing long-term exposure.</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section plate-dim">
-  <div class="wrap feat-split">
-    <div class="feat-hero__copy">
-      <span class="feat-eyebrow">For Merchants</span>
-      <h2>Accept Bitcoin &amp; stablecoins in person.</h2>
-      <p class="lead">Run a clean checkout on any phone or tablet with Blitz Point of Sale. No extra hardware, instant settlement, and easy staff access.</p>
-      <div class="feat-actions">
-        <a class="btn btn-solid btn-lg" href="/pages/point-of-sale/">Explore Point of Sale</a>
-        <a class="btn btn-line btn-lg" href="/pages/gift-cards/">Shop Gift Cards</a>
-      </div>
-    </div>
-    <div style="display:grid;gap:1rem">
-      {{ chip("BL", "Corner Café received ₿5,000", "Instant Lightning settlement", "mint") }}
-      {{ chip("POS", "Staff checkout ready", "Accept Bitcoin, Lightning & USDB", "blue") }}
-    </div>
-  </div>
-</section>
-
-<section class="section plate-blue feat-cta-band">
-  <div class="wrap">
-    <h2>Ready to spend Bitcoin like money?</h2>
-    <p>Download Blitz Wallet on iOS or Android, or try the Web Wallet on desktop.</p>
-    {{ stores() }}
-  </div>
-</section>
+{% endcall %}
 
 <script type="module">
   const buttons = document.querySelectorAll("[data-filter]");

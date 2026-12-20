@@ -29,49 +29,49 @@ function gitLastmod(relPath, fallback) {
 // Static, indexable pages. Keep this list aligned with canonical URLs.
 const staticPages = [
   { loc: "/", file: "index.html", priority: "1.00" },
-  { loc: "/pages/about/", file: "pages/about/index.html", priority: "0.80" },
-  { loc: "/pages/blog/", file: "pages/blog/index.html", priority: "0.80" },
+  { loc: "/pages/about/", file: "pages/about/index.njk", priority: "0.80" },
+  { loc: "/pages/blog/", file: "pages/blog/index.njk", priority: "0.80" },
   {
     loc: "/pages/contact/",
-    file: "pages/contact/index.html",
+    file: "pages/contact/index.njk",
     priority: "0.70",
   },
-  { loc: "/pages/brand/", file: "pages/brand/index.html", priority: "0.60" },
+  { loc: "/pages/brand/", file: "pages/brand/index.njk", priority: "0.60" },
   {
     loc: "/pages/bitcoin-wallet/",
-    file: "pages/bitcoin-wallet/index.html",
+    file: "pages/bitcoin-wallet/index.njk",
     priority: "0.80",
   },
   {
     loc: "/pages/self-custody/",
-    file: "pages/self-custody/index.html",
+    file: "pages/self-custody/index.njk",
     priority: "0.80",
   },
   {
     loc: "/pages/security/",
-    file: "pages/security/index.html",
+    file: "pages/security/index.njk",
     priority: "0.80",
   },
   {
     loc: "/pages/lightning-wallet/",
-    file: "pages/lightning-wallet/index.html",
+    file: "pages/lightning-wallet/index.njk",
     priority: "0.80",
   },
   {
     loc: "/pages/spark-wallet/",
-    file: "pages/spark-wallet/index.html",
+    file: "pages/spark-wallet/index.njk",
     priority: "0.80",
   },
   {
     loc: "/pages/stablecoins/",
-    file: "pages/stablecoins/index.html",
+    file: "pages/stablecoins/index.njk",
     priority: "0.80",
   },
-  { loc: "/pages/gifts/", file: "pages/gifts/index.html", priority: "0.70" },
-  { loc: "/pages/pools/", file: "pages/pools/index.html", priority: "0.70" },
+  { loc: "/pages/gifts/", file: "pages/gifts/index.njk", priority: "0.70" },
+  { loc: "/pages/pools/", file: "pages/pools/index.njk", priority: "0.70" },
   {
     loc: "/pages/point-of-sale/",
-    file: "pages/point-of-sale/index.html",
+    file: "pages/point-of-sale/index.njk",
     priority: "0.80",
   },
   {
@@ -86,45 +86,45 @@ const staticPages = [
   },
   {
     loc: "/pages/accounts/",
-    file: "pages/accounts/index.html",
+    file: "pages/accounts/index.njk",
     priority: "0.60",
   },
   {
     loc: "/pages/dollar-goals/",
-    file: "pages/dollar-goals/index.html",
+    file: "pages/dollar-goals/index.njk",
     priority: "0.60",
   },
   {
     loc: "/pages/accumulation-addresses/",
-    file: "pages/accumulation-addresses/index.html",
+    file: "pages/accumulation-addresses/index.njk",
     priority: "0.70",
   },
   {
     loc: "/pages/analytics/",
-    file: "pages/analytics/index.html",
+    file: "pages/analytics/index.njk",
     priority: "0.60",
   },
-  { loc: "/pages/nostr/", file: "pages/nostr/index.html", priority: "0.60" },
+  { loc: "/pages/nostr/", file: "pages/nostr/index.njk", priority: "0.60" },
   {
     loc: "/pages/spend-and-replace/",
-    file: "pages/spend-and-replace/index.html",
+    file: "pages/spend-and-replace/index.njk",
     priority: "0.40",
   },
   {
     loc: "/pages/download/",
-    file: "pages/download/index.html",
+    file: "pages/download/index.njk",
     priority: "0.90",
   },
-  { loc: "/pages/faq/", file: "pages/faq/index.html", priority: "0.70" },
-  { loc: "/features/", file: "pages/features/index.html", priority: "0.70" },
+  { loc: "/pages/faq/", file: "pages/faq/index.njk", priority: "0.70" },
+  { loc: "/features/", file: "pages/features/index.njk", priority: "0.70" },
   {
     loc: "/pages/lightning-address/",
-    file: "pages/lightning-address/index.html",
+    file: "pages/lightning-address/index.njk",
     priority: "0.80",
   },
   {
     loc: "/nwc/",
-    file: "pages/nwc/index.html",
+    file: "pages/nwc/index.njk",
     priority: "0.80",
   },
   { loc: "/learn/", file: "learn/index.html", priority: "0.80" },
@@ -157,7 +157,7 @@ const blogPages = postList
   .filter((p) => p.searchName !== "what-is-spark")
   .map((p) => {
   const link = p.htmlPageLink.replace(/\/$/, "");
-  const file = `${link.replace(/^\//, "")}/index.html`;
+  const file = `${link.replace(/^\//, "")}/index.njk`;
   const fallback = p.time
     ? new Date(parseInt(p.time)).toISOString().slice(0, 10)
     : today;
