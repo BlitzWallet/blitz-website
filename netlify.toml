@@ -17,6 +17,9 @@
 [functions."dynamic-profile"]
   included_files = ["dist/profile-template.html"]
 
+[functions."handle-gift"]
+  included_files = ["dist/gift-template.html"]
+
 # Keep all public aliases out of the duplicate-content set. The domains in
 # these rules are configured as aliases in Netlify; the primary domain remains
 # https://blitzwalletapp.com and is the only URL used in canonical tags.

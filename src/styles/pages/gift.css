@@ -1,0 +1,222 @@
+/* /gift/:id: one two-panel card on a standalone blue screen. */
+/* Google's Poppins has no ₿, so that one glyph comes from the app's cut. */
+@font-face {
+  font-family: "Blitz Sats";
+  src: url("/public/fonts/Poppins-Medium.ttf") format("truetype");
+  font-weight: 500;
+  unicode-range: U+20BF;
+}
+
+@layer sections {
+  .gift [hidden] {
+    display: none !important;
+  }
+  .gift {
+    --on-accent: var(--blue-deep);
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 100dvh;
+    overflow: hidden;
+    padding: 1.75rem 1.25rem calc(2rem + env(safe-area-inset-bottom));
+    background: var(--bg);
+    color: var(--ink);
+  }
+  .gift__lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    stroke: currentColor;
+    opacity: 0.16;
+    pointer-events: none;
+  }
+  .gift__lines * {
+    vector-effect: non-scaling-stroke;
+  }
+  /* Rings breathe slowly outward behind the card. */
+  @media (prefers-reduced-motion: no-preference) {
+    .gift__lines circle {
+      transform-origin: 500px 500px;
+      animation: gift-ring 7s ease-in-out infinite alternate;
+    }
+    .gift__lines circle:nth-child(2) { animation-delay: -5.6s; }
+    .gift__lines circle:nth-child(3) { animation-delay: -4.2s; }
+    .gift__lines circle:nth-child(4) { animation-delay: -2.8s; }
+    .gift__lines circle:nth-child(5) { animation-delay: -1.4s; }
+  }
+  @keyframes gift-ring {
+    from {
+      scale: 0.94;
+      opacity: 0.35;
+    }
+    to {
+      scale: 1.08;
+      opacity: 1;
+    }
+  }
+  .gift__card {
+    position: relative;
+    display: grid;
+    width: 100%;
+    max-width: 25rem;
+    overflow: hidden;
+    border-radius: 28px;
+  }
+  .gift__info,
+  .gift__claim {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  .gift__info {
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 2rem 1.75rem;
+  }
+  .gift__claim {
+    --on-accent: var(--white);
+    align-items: center;
+    justify-content: center;
+    padding: 1.75rem;
+    text-align: center;
+  }
+  .gift__logo {
+    display: block;
+    width: 8rem;
+    margin-bottom: 1rem;
+  }
+  .gift__title {
+    font-size: clamp(2rem, 1.4rem + 2.4vw, 2.75rem);
+    font-weight: 500;
+    line-height: 1.06;
+    letter-spacing: -0.04em;
+  }
+  .gift__title span {
+    display: block;
+  }
+  .gift__title .tone {
+    color: var(--tone);
+  }
+  .gift__lead {
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .gift__loading {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    padding: 3rem 0;
+    color: var(--muted);
+  }
+  .gift__spinner {
+    width: 2rem;
+    height: 2rem;
+    border: 2px solid var(--surface-2);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: gift-spin 800ms linear infinite;
+  }
+  @keyframes gift-spin {
+    to {
+      rotate: 1turn;
+    }
+  }
+  .gift__icon {
+    display: grid;
+    place-items: center;
+    align-self: center;
+    width: 4rem;
+    height: 4rem;
+    margin-bottom: 1rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .gift__icon svg {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  .gift__amount {
+    font-family: "Blitz Sats", Poppins, sans-serif;
+    margin-top: 0.5rem;
+    font-size: clamp(2.75rem, 2rem + 3vw, 4rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .gift__note {
+    max-width: 100%;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+  .gift__steps {
+    align-self: stretch;
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+    padding-top: 1.25rem;
+    border-top: var(--hair);
+    list-style: none;
+    counter-reset: step;
+    font-size: 0.875rem;
+  }
+  .gift__steps li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    counter-increment: step;
+  }
+  .gift__steps li::before {
+    content: counter(step);
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: var(--surface);
+  }
+  .gift__actions {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    gap: 0.5rem;
+  }
+  .gift__qr {
+    width: 12.5rem;
+    margin-inline: auto;
+  }
+  .gift__scan p {
+    margin: 0.75rem 0 0.75rem;
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+  /* A phone can't scan its own screen: no code there, and different steps. */
+  .gift .gift__desk {
+    display: none;
+  }
+  @media (min-width: 768px) {
+    .gift__card {
+      grid-template-columns: 1.15fr 1fr;
+      max-width: 52rem;
+      min-height: 33rem;
+    }
+    .gift__info,
+    .gift__claim {
+      padding: 2.75rem;
+    }
+    .gift .gift__phone {
+      display: none;
+    }
+    .gift .gift__desk {
+      display: block;
+    }
+    .gift .gift__steps .gift__desk {
+      display: flex;
+    }
+  }
+}
