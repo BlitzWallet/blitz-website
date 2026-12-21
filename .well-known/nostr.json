@@ -223,7 +223,9 @@
     "cashumintgitvid": "7af43235c5c00e1380cee28a2512d27327da7d6097eb7fd471c9f6ca25cff54a",
     "wayne": "e898c7664383e9137584ad90808cd7da09b7c543cfd405e79ee6713b3b414093",
     "shoshin21": "3cc114901dc576d74188bc4c4ad33d4dea2b1e466b5ea123b1c2faafb4ef0d17",
-    "yukimikudayo": "7b73abe05caa0533e54770cd22203c032ee7c128502d2d54560f8e91a4985287"
+    "yukimikudayo": "7b73abe05caa0533e54770cd22203c032ee7c128502d2d54560f8e91a4985287",
+    "yuhikage": "ddc57809953917c089a2c1964be8c63bd99339f9279a423087d1c3f9021a1821",
+    "triangle358": "7dc1677112f05eaf49547806543b1c006ce3257278e52b1c9abff63270ed704f"
   },
   "relays": {
     "c6e230a25ead3c497013637bf377bced81c7cdb60d881a63edb138b08aa68083": [
@@ -2059,6 +2061,22 @@
       "wss://relay.primal.net"
     ],
     "7b73abe05caa0533e54770cd22203c032ee7c128502d2d54560f8e91a4985287": [
+      "wss://relay.damus.io",
+      "wss://nostr.wine.",
+      "wss://nos.lol",
+      "wss://relay.snort.social",
+      "wss://eden.nostr.land",
+      "wss://relay.primal.net"
+    ],
+    "ddc57809953917c089a2c1964be8c63bd99339f9279a423087d1c3f9021a1821": [
+      "wss://relay.damus.io",
+      "wss://nostr.wine.",
+      "wss://nos.lol",
+      "wss://relay.snort.social",
+      "wss://eden.nostr.land",
+      "wss://relay.primal.net"
+    ],
+    "7dc1677112f05eaf49547806543b1c006ce3257278e52b1c9abff63270ed704f": [
       "wss://relay.damus.io",
       "wss://nostr.wine.",
       "wss://nos.lol",
