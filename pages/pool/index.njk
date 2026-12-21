@@ -1,0 +1,204 @@
+---
+# Template for /pools/:id. netlify/handle-pool.js replaces the __TITLE__,
+# __DESC__, __IMAGE__, __URL__ and __ID__ placeholders (already escaped).
+# A standalone page: no site header or footer, so it does not use base.njk.
+# Same shell as /paylink (paylink.css); the flow screens reuse flow.css.
+permalink: /pool-template.html
+---
+{%- from "components/ui.njk" import emptyState -%}
+{%- from "components/flow-screens.njk" import stableScreens, invoiceScreen, resultScreens, addressSheet, historyPanel -%}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      document.documentElement.classList.add("js");
+      try {
+        var t = localStorage.getItem("blitz-theme");
+        if (t === "dim" || t === "out") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-WNRJ7Y4RVE");
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WNRJ7Y4RVE"></script>
+    <title>__TITLE__</title>
+    <meta name="description" content="__DESC__" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href="__URL__" />
+    <meta name="theme-color" content="#0375f6" />
+    <meta name="apple-mobile-web-app-title" content="Blitz Wallet" />
+    <meta name="apple-itunes-app" content="app-id=6476810582, app-argument=__URL__" />
+
+    <link rel="icon" type="image/png" href="/public/favicon/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/public/favicon/favicon.svg" />
+    <link rel="shortcut icon" href="/public/favicon/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/public/favicon/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="__URL__" />
+    <meta property="og:title" content="__TITLE__" />
+    <meta property="og:description" content="__DESC__" />
+    <meta property="og:image" content="__IMAGE__" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="628" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="__TITLE__" />
+    <meta name="twitter:description" content="__DESC__" />
+    <meta name="twitter:image" content="__IMAGE__" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="/src/styles/tokens.css" />
+    <link rel="stylesheet" href="/src/styles/base.css" />
+    <link rel="stylesheet" href="/src/styles/components.css" />
+    <link rel="stylesheet" href="/src/styles/flow-shell.css" />
+    <link rel="stylesheet" href="/src/styles/pages/flow.css" />
+    <link rel="stylesheet" href="/src/styles/pages/paylink.css" />
+    <link rel="stylesheet" href="/src/styles/pages/pool.css" />
+    <link rel="stylesheet" href="/src/components/toast/toast.css" />
+
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"
+      integrity="sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+      defer
+    ></script>
+    <script src="/src/js/styled-qr.js" defer></script>
+    <script src="/src/components/downloadModal/sheet.js" defer></script>
+    <script src="/src/components/toast/toast.js" defer></script>
+    <script src="/src/js/format-currency.js" defer></script>
+    <script src="/src/js/flow-shared.js" defer></script>
+    <script src="/src/js/pool-logic.js" defer></script>
+    <script src="/src/js/pool.js" defer></script>
+  </head>
+  <body class="plate-theme">
+    <main class="paylink plate-blue" id="pool" data-pool-id="__ID__">
+      <svg class="paylink__lines" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true"><circle cx="500" cy="500" r="240"/><circle cx="500" cy="500" r="340"/><circle cx="500" cy="500" r="450"/><circle cx="500" cy="500" r="570"/><circle cx="500" cy="500" r="700"/></svg>
+
+      <div class="paylink__card" id="pool-card">
+        <section class="paylink__info plate-dim">
+          <a class="paylink__logo" href="/" aria-label="Blitz Wallet home"><span class="wordmark"></span></a>
+          <h1 class="paylink__title" id="pool-title">Pool</h1>
+          <p class="paylink__note" id="pool-by" hidden></p>
+          <span class="tag" id="pool-closed" hidden>Closed</span>
+          <div class="pool__progress" id="pool-progress" hidden>
+            <svg class="pool__ring" id="pool-ring" viewBox="0 0 170 170" fill="none" aria-hidden="true"><circle class="pool__ring-track" cx="85" cy="85" r="75"/><circle class="pool__ring-fill" cx="85" cy="85" r="75" transform="rotate(-90 85 85)"/></svg>
+            <div class="pool__figures">
+              <p class="paylink__amount pool__raised" id="pool-raised"></p>
+              <p class="paylink__note" id="pool-goal"></p>
+            </div>
+          </div>
+          <p class="paylink__note pool__alt" id="pool-alt" hidden></p>
+        </section>
+
+        <section class="paylink__pay flow plate-white" aria-live="polite">
+          <button type="button" class="input-action-btn paylink__address-btn" id="pl-address-btn" aria-label="View address" title="View address" hidden>{% icon "scan-search" %}</button>
+          <button type="button" class="input-action-btn paylink__history" id="pl-history" aria-label="Past swaps" title="Past swaps">{% icon "history" %}</button>
+
+          <!-- Loading -->
+          <div id="screen-loading" class="tips-screen flow-step active">
+            <div class="creating-content"><span class="creating-spinner" aria-hidden="true"></span></div>
+          </div>
+
+          <!-- Choose how to contribute -->
+          <div id="screen-method" class="tips-screen flow-step">
+            <h2 class="flow__title">How would you like to contribute?</h2>
+            <div class="payment-options">
+              <button type="button" class="payment-option-btn" id="btn-btc" data-action="btc">
+                <span class="payment-option-icon-wrap payment-option-icon-wrap--bitcoin"><img src="/src/assets/images/bitcoinIcon.png" alt="" /></span>
+                <span class="payment-option-text">
+                  <span class="payment-option-label">Bitcoin</span>
+                  <span class="payment-option-sub">Via Lightning</span>
+                </span>
+              </button>
+              <button type="button" class="payment-option-btn" id="btn-stable" data-action="stable">
+                <span class="payment-option-icon-wrap payment-option-icon-wrap--stable"><img src="/src/assets/images/dollarIcon.png" alt="" /></span>
+                <span class="payment-option-text">
+                  <span class="payment-option-label">Stablecoins</span>
+                  <span class="payment-option-sub">USDC or USDT</span>
+                </span>
+              </button>
+              <button type="button" class="payment-option-btn" id="btn-cashapp" data-action="cashapp">
+                <span class="payment-option-icon-wrap paylink__cashapp"><img src="/src/assets/images/cashapp-logo.svg" alt="" /></span>
+                <span class="payment-option-text">
+                  <span class="payment-option-label">Cash App</span>
+                  <span class="payment-option-sub">Continue in Cash App</span>
+                </span>
+              </button>
+            </div>
+            <a class="text-link download-btn" href="{{ site.links.download }}">New to Blitz? Get the app</a>
+          </div>
+
+          <!-- Amount -->
+          <div id="screen-amount" class="tips-screen flow-step">
+            <h2 class="flow__title">Choose an amount</h2>
+            <div class="pool__amounts" id="amount-grid"></div>
+            <input type="text" id="amount-custom" class="flow__input" inputmode="decimal" aria-label="Custom amount" autocomplete="off" placeholder="Custom amount" />
+            <p class="flow__error" id="amount-error" hidden></p>
+            <div class="qr-actions">
+              <button type="button" class="cta cta--solid" id="amount-continue">Continue</button>
+              <button type="button" class="cta cta--ghost" data-action="home">Back</button>
+            </div>
+          </div>
+
+          <!-- Name -->
+          <div id="screen-name" class="tips-screen flow-step">
+            <h2 class="flow__title">Add your name</h2>
+            <p class="flow__note">Optional. The pool creator can see it.</p>
+            <input type="text" id="contributor-name" class="flow__input" maxlength="50" aria-label="Your name" autocomplete="name" placeholder="Your name (optional)" />
+            <div class="qr-actions">
+              <button type="button" class="cta cta--solid" id="name-continue">Continue</button>
+              <button type="button" class="cta cta--ghost" data-action="to-amount">Back</button>
+            </div>
+          </div>
+
+{{ stableScreens() }}
+{{ invoiceScreen() }}
+{{ resultScreens() }}
+
+          <!-- Contribution received -->
+          <div id="screen-success" class="tips-screen flow-step">
+            <div class="success-content">
+              <div class="success-icon" aria-hidden="true">{% icon "check" %}</div>
+              <h2 class="flow__title">Contribution received.</h2>
+              <p class="flow__note">Thank you. It has been added to the pool.</p>
+              <button type="button" class="cta cta--solid" id="success-back">Back to pool</button>
+            </div>
+          </div>
+
+{{ addressSheet() }}
+
+{{ historyPanel() }}
+        </section>
+      </div>
+
+      <!-- Not found, failed or closed: replaces the card -->
+      <div class="paylink__done plate-white" id="pool-done" role="status" hidden>
+        {% call emptyState("unlink", "Pool not found", "This pool doesn't exist or was removed. Ask the creator for a new link.", class="empty--danger", attrs='id="pool-missing" hidden') %}
+          <a class="cta cta--ghost" href="/">Go to Blitz Wallet</a>
+        {% endcall %}
+        {% call emptyState("wifi-off", "We couldn't load this pool", "Check your connection, then try again. The link still works.", class="empty--danger", attrs='id="pool-failed" hidden') %}
+          <button type="button" class="cta cta--solid" id="pool-retry">Try again</button>
+        {% endcall %}
+        {% call emptyState("lock", "This pool is closed", "It isn't taking contributions anymore.", attrs='id="pool-closed-screen" hidden') %}
+          <a class="cta cta--ghost" href="/">Go to Blitz Wallet</a>
+        {% endcall %}
+      </div>
+
+      <div id="alert-overlay" class="overlay-backdrop" role="alertdialog" aria-modal="true" aria-labelledby="alert-title" aria-describedby="alert-message">
+        <div class="overlay-card">
+          <p class="overlay-title" id="alert-title">Notice</p>
+          <p id="alert-message" class="overlay-body"></p>
+          <button type="button" class="cta cta--solid" id="alert-ok">OK</button>
+        </div>
+      </div>
+    </main>
+    {% include "components/download-modal.njk" %}
+  </body>
+</html>

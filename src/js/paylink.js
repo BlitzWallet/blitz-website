@@ -19,75 +19,21 @@
   const STABLE_POLL_MS = 6000;
   const MAX_STABLE_POLLS = 150; // ~15 min
   const LN_POLL_MS = 10000;
-  const FLASHNET_FAILED = new Set([
-    "failed",
-    "expired",
-    "refunded",
-    "unfulfilled",
-  ]);
 
-  const NETWORK_MAP = {
-    ethereum: {
-      chainId: 1,
-      usdc: "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
-      usdt: "0xdac17f958d2ee523a2206206994597c13d831ec7",
-      decimals: 6,
-    },
-    polygon: {
-      chainId: 137,
-      usdc: "0x3c499c542cef5e3811e1192ce70d8cc03d5c3359",
-      usdt: null,
-      decimals: 6,
-    },
-    arbitrum: {
-      chainId: 42161,
-      usdc: "0xaf88d065e77c8cc2239327c5edb3a432268e5831",
-      usdt: "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
-      decimals: 6,
-    },
-    optimism: {
-      chainId: 10,
-      usdc: "0x0b2c639c533813f4aa9d7837caf62653d097ff85",
-      usdt: "0x94b008aa00579c1307b0ef2c499ad98a8ce58e58",
-      decimals: 6,
-    },
-    base: {
-      chainId: 8453,
-      usdc: "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
-      usdt: null,
-      decimals: 6,
-    },
-    bsc: {
-      chainId: 56,
-      usdc: "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
-      usdt: "0x55d398326f99059fF775485246999027B3197955",
-      decimals: 18,
-    },
-    solana: { chainId: null, usdc: null, usdt: null },
-    tron: { chainId: null, usdc: null, usdt: null },
-  };
-  const NETWORK_LABELS = {
-    ethereum: "Ethereum",
-    polygon: "Polygon",
-    arbitrum: "Arbitrum",
-    optimism: "Optimism",
-    base: "Base",
-    bsc: "BNB",
-    solana: "Solana",
-    tron: "Tron",
-  };
-  const CURRENCY_NETWORKS = {
-    USDC: [
-      "ethereum",
-      "arbitrum",
-      "optimism",
-      "polygon",
-      "base",
-      "bsc",
-      "solana",
-    ],
-    USDT: ["ethereum", "arbitrum", "optimism", "bsc", "tron"],
-  };
+  const {
+    NETWORK_MAP,
+    NETWORK_LABELS,
+    CURRENCY_NETWORKS,
+    FLASHNET_FAILED,
+    networkLabel,
+    formatTokenAmount,
+    statusLabel,
+    eip681Uri,
+    erc20TransferData,
+    readJson,
+    pushHistory,
+    renderSwapHistory,
+  } = window.BlitzFlow;
 
   // ── State ────────────────────────────────────────────────────────────
   let paylink = null;
@@ -126,14 +72,6 @@
       return usd.format(Number(data.displayAmount));
     }
     return "₿" + Number(data.amount ?? 0).toLocaleString("en-US");
-  }
-
-  function networkLabel(n) {
-    return NETWORK_LABELS[n] || (n ? n[0].toUpperCase() + n.slice(1) : "");
-  }
-
-  function formatTokenAmount(raw, decimals) {
-    return raw ? (Number(raw) / 10 ** decimals).toFixed(2) : "";
   }
 
   async function post(path, body, ms = 8000) {
@@ -199,13 +137,6 @@
   }
 
   // ── Swap context (resume) and history ────────────────────────────────
-  const readJson = (key, fallback) => {
-    try {
-      return JSON.parse(localStorage.getItem(key)) ?? fallback;
-    } catch {
-      return fallback;
-    }
-  };
   const clearSwapContext = () => localStorage.removeItem(SWAP_STORAGE_KEY);
 
   function persistSwapContext() {
@@ -225,75 +156,6 @@
         time: Date.now(),
       }),
     );
-  }
-
-  function saveToSwapHistory(entry) {
-    const history = readJson(SWAP_HISTORY_KEY, []);
-    history.unshift(entry);
-    localStorage.setItem(
-      SWAP_HISTORY_KEY,
-      JSON.stringify(history.slice(0, 50)),
-    );
-  }
-
-  function renderSwapHistory() {
-    const list = $("pl-swap-history-list");
-    const history = readJson(SWAP_HISTORY_KEY, []);
-    list.replaceChildren();
-    if (!history.length) {
-      const p = document.createElement("p");
-      p.className = "flow__note";
-      p.textContent = "No swaps yet.";
-      list.append(p);
-      return;
-    }
-    for (const entry of history) {
-      const chain = String(
-        entry.selectedNetwork || entry.network || "",
-      ).toLowerCase();
-      const currency = String(
-        entry.selectedCurrency || entry.currency || "",
-      ).toLowerCase();
-      const quoteId = String(entry.quoteId || entry.currentQuoteId || "");
-      const icon = chain === "bsc" ? "bnb" : chain;
-      const row = document.createElement("div");
-      row.className = "swap-quote";
-      // Only fixed paths and the (escaped) text nodes below reach the DOM.
-      row.innerHTML =
-        '<div class="chain-icon-wrapper"><img class="chain-icon" alt="" /><img class="token-overlay" alt="" /></div>' +
-        '<div class="quote-middle"><div class="quote-id"></div><div class="quote-time"></div></div>' +
-        '<button type="button" class="copy-btn">Copy</button>';
-      const [chainImg, tokenImg] = row.querySelectorAll("img");
-      chainImg.src =
-        "/src/assets/images/chain-" +
-        encodeURIComponent(icon) +
-        (chain === "polygon" ? ".png" : ".svg");
-      tokenImg.src =
-        "/src/assets/images/" +
-        (currency === "usdc" ? "usdc" : "usdt") +
-        ".svg";
-      row.querySelector(".quote-id").textContent = quoteId;
-      row.querySelector(".quote-time").textContent = new Date(
-        entry.time || entry.timestamp,
-      ).toLocaleString();
-      const btn = row.querySelector(".copy-btn");
-      btn.addEventListener("click", async () => {
-        let ok = true;
-        try {
-          await navigator.clipboard.writeText(quoteId);
-        } catch {
-          ok = false;
-        }
-        clearTimeout(btn._t);
-        btn.classList.toggle("copied", ok);
-        btn.textContent = ok ? "Copied!" : "Failed";
-        btn._t = setTimeout(() => {
-          btn.classList.remove("copied");
-          btn.textContent = "Copy";
-        }, 1500);
-      });
-      list.append(row);
-    }
   }
 
   // ── Reset ────────────────────────────────────────────────────────────
@@ -600,7 +462,7 @@
       depositDetected = false;
       currentOrderId = currentReadToken = null;
 
-      saveToSwapHistory({
+      pushHistory(SWAP_HISTORY_KEY, {
         quoteId: currentQuoteId,
         selectedNetwork,
         selectedCurrency,
@@ -631,8 +493,12 @@
       !amountInRaw
     )
       return;
-    // ERC-20 transfer per EIP-681; the uint256 value is decimal, not hex.
-    window.location.href = `ethereum:${currentTokenAddress}@${currentChainId}/transfer?address=${depositAddress}&uint256=${amountInRaw}`;
+    window.location.href = eip681Uri({
+      tokenAddress: currentTokenAddress,
+      chainId: currentChainId,
+      depositAddress,
+      amountInRaw,
+    });
   }
 
   async function connectAndPay() {
@@ -653,10 +519,7 @@
         method: "wallet_switchEthereumChain",
         params: [{ chainId: "0x" + currentChainId.toString(16) }],
       });
-      const data =
-        "0xa9059cbb" +
-        depositAddress.replace("0x", "").toLowerCase().padStart(64, "0") +
-        amountInRaw.toString(16).padStart(64, "0");
+      const data = erc20TransferData(depositAddress, amountInRaw);
       // Flashnet detects the deposit on its own; the poll already running
       // picks it up, so there is nothing to submit here.
       await window.ethereum.request({
@@ -706,24 +569,6 @@
   }
 
   // ── Flashnet status polling ──────────────────────────────────────────
-  function statusLabel(status) {
-    switch (status) {
-      case "processing":
-      case "confirming":
-        return "Confirming your payment…";
-      case "bridging":
-      case "swapping":
-      case "awaiting_approval":
-        return "Swapping to Bitcoin…";
-      case "delivering":
-        return "Delivering your Bitcoin…";
-      case "refunding":
-        return "Refunding your payment…";
-      default:
-        return "Processing swap…";
-    }
-  }
-
   function startStablePolling() {
     stopStablePolling();
     stableActive = true;
@@ -925,7 +770,10 @@
     copy(depositAddress, e.currentTarget),
   );
   $("pl-history").addEventListener("click", () => {
-    renderSwapHistory();
+    renderSwapHistory(
+      $("pl-swap-history-list"),
+      readJson(SWAP_HISTORY_KEY, []),
+    );
     $("pl-swap-history").classList.add("active");
   });
   $("pl-history-close").addEventListener("click", () =>

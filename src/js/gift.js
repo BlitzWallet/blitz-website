@@ -32,12 +32,9 @@
     if (!gift) return claimed();
 
     const isBtc = (gift.denomination || "BTC") === "BTC";
-    const useSymbol = gift.satDisplay === "symbol" || !gift.satDisplay;
     const value =
       (isBtc ? gift.amount : gift.dollarAmount)?.toLocaleString() ?? "";
-    const amount = useSymbol
-      ? (isBtc ? "₿" : "$") + value
-      : value + (isBtc ? " SAT" : " USD");
+    const amount = (isBtc ? "₿" : "$") + value;
 
     const isClaimed = gift.state === "Claimed";
     if (isClaimed || Date.now() > gift.expireTime) {

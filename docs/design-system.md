@@ -240,15 +240,14 @@ Inline SVG, outline, `stroke="currentColor"`, width 1.4–1.6 (1.8 for small che
 
 Content pages under `/pages/`, the 404, tips, pay and child pages are migrated. `/u/` is `pages/profile/index.njk`: Eleventy builds it with placeholders and `netlify/dynamic-profile.js` fills in the username. Page-specific CSS lives in `src/styles/pages/`. `flow.css` holds the payment-flow panel (`.flow`, `.flow__panel`, `.flow__input`, `.flow__qr`, plus the option list, network grid, sheets, status screens and notice overlay) used by tips and paylink; pay uses the panel only. Gift, pool and paylink pages are **standalone**: they use the tokens and components but not the site header or footer (not `base.njk`). `pages/gift/index.njk` is the example, filled in by `netlify/handle-gift.js`; `pages/paylink/index.njk` (with `src/js/paylink.js`, filled in by `netlify/handle-paylink.js`) is the same shell around the payment flow. `pages/pay/` is standalone (not `base.njk`) so no analytics ever sees the invoice in the URL.
 
-The remaining legacy `.html` pages (`learn/` and `200.html`) and the `/pools/` function **do not have the homepage look yet**. They use:
+The remaining legacy `.html` pages (`learn/` and `200.html`) **do not have the homepage look yet**. They use:
 
 | File | Purpose |
 | --- | --- |
 | [`src/assets/styles/index.css`](../src/assets/styles/index.css) | Tokens (`--color-*`, light palette mirrored from `tokens.css`) |
 | [`src/assets/styles/components.css`](../src/assets/styles/components.css) | `.btn-primary`, `.btn-secondary`, `.spinner`, `.loading-screen`, `.error-box`, `.overlay-backdrop` |
-| [`netlify/lib/design-css.js`](../netlify/lib/design-css.js) | The same tokens and primitives as a string for the functions |
 
-Keep those three in sync. On these pages use their tokens, not literals. Every failed fetch shows `.error-box`; notifications use the overlay, never `alert()`.
+Keep those two in sync. On these pages use their tokens, not literals. Every failed fetch shows `.error-box`; notifications use the overlay, never `alert()`.
 
 When migrating one, rebuild it as `.njk` with the sections above. Don't mix the two class systems on one page.
 

@@ -1,3 +1,29 @@
+/* Google's Poppins has no ₿, so that one glyph comes from the app's cut. */
+@font-face {
+  font-family: "Blitz Sats";
+  src: url("/public/fonts/Poppins-Regular.ttf") format("truetype");
+  font-weight: 400;
+  unicode-range: U+20BF;
+}
+@font-face {
+  font-family: "Blitz Sats";
+  src: url("/public/fonts/Poppins-Medium.ttf") format("truetype");
+  font-weight: 500;
+  unicode-range: U+20BF;
+}
+@font-face {
+  font-family: "Blitz Sats";
+  src: url("/public/fonts/Poppins-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  unicode-range: U+20BF;
+}
+@font-face {
+  font-family: "Blitz Sats";
+  src: url("/public/fonts/Poppins-Bold.ttf") format("truetype");
+  font-weight: 700;
+  unicode-range: U+20BF;
+}
+
 /* ============================================================================
    Blitz design tokens (Eleventy layout pages). Legacy pages still use
    src/assets/styles/index.css until they are migrated.
@@ -37,7 +63,7 @@
     --danger: #b42318;
 
     /* Type: Poppins only, one fluid scale ------------------------------ */
-    --font: "Poppins", ui-sans-serif, system-ui, sans-serif;
+    --font: "Blitz Sats", "Poppins", ui-sans-serif, system-ui, sans-serif;
     --fs-mega: clamp(3.25rem, 0.9rem + 9.4vw, 10.5rem);
     --fs-1: clamp(2.5rem, 1.25rem + 5vw, 6.25rem);
     --fs-2: clamp(2rem, 1.3rem + 2.8vw, 4rem);

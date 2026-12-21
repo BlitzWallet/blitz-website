@@ -23,6 +23,9 @@
 [functions."handle-paylink"]
   included_files = ["dist/paylink-template.html"]
 
+[functions."handle-pool"]
+  included_files = ["dist/pool-template.html"]
+
 # Keep all public aliases out of the duplicate-content set. The domains in
 # these rules are configured as aliases in Netlify; the primary domain remains
 # https://blitzwalletapp.com and is the only URL used in canonical tags.
@@ -371,7 +374,7 @@ X-Content-Type-Options = "nosniff"
   signed = "API_SIGNATURE_TOKEN"
 
   [redirects.rate_limit]
-    window_limit = 10
+    window_limit = 30
     window_size = 60
     aggregate_by = ["ip", "domain"]
 

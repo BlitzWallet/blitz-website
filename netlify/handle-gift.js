@@ -64,7 +64,6 @@ function formatGiftAmountLabel(data) {
   if (!data) return null;
 
   const denomination = data.denomination ?? "BTC";
-  const useSatSymbol = data.satDisplay === "symbol" || !data.satDisplay;
 
   if (denomination === "USD") {
     const amount = Number(data.dollarAmount ?? 0);
@@ -75,9 +74,7 @@ function formatGiftAmountLabel(data) {
   }
 
   const amount = Number(data.amount ?? 0);
-  return useSatSymbol
-    ? `₿${amount.toLocaleString("en-US")}`
-    : `${amount.toLocaleString("en-US")} SAT`;
+  return `₿${amount.toLocaleString("en-US")}`;
 }
 
 export async function handler(event, context) {

@@ -211,7 +211,7 @@
     Hooks: [data-split-amt="<ini>"], [data-split-total]. -#}
 {% macro split(total, people, balance="₿175 000") -%}
 <div class="app-screen app-split">
-  {{ bar("Split", "SAT") }}
+  {{ bar("Split", "₿") }}
   <div class="app-card app-split__row app-split__total"><span>Total</span><span class="app-bubble" data-split-total>{{ total }}</span></div>
   <hr class="app-split__rule" />
   {%- for p in people %}

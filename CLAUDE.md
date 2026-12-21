@@ -8,21 +8,7 @@ This is the **Blitz Wallet** marketing/PR website — a static site built with E
 
 ## Development Commands
 
-```bash
-# Install dependencies
-npm install
-
-# Dev server with functions + redirects (netlify dev → Eleventy --serve on 8787)
-npm run dev
-
-# Eleventy only (no functions), http://localhost:8787
-npm run serve
-
-# Production build → dist/ (sitemap, icons, then eleventy)
-npm run build
-```
-
-No test suite is configured.
+`npm run dev` (netlify dev) serves functions + redirects on 8787; `npm run serve` is Eleventy only, no functions. No test suite is configured.
 
 ## Architecture
 
@@ -55,10 +41,6 @@ Static pages live in `/pages/` and `/index.html`. Dynamic routes are handled by 
 
 API routes (LNURL, gift details, pool data) are Netlify proxy redirects to Google Cloud Functions at `*-6krimtymjq-uc.a.run.app`. These proxies add a signed `X-From: Netlify` header using `API_SIGNATURE_TOKEN`.
 
-### Netlify Functions
-
-The three functions in `/netlify/` use Firebase Admin SDK to query Firestore and return fully-rendered HTML pages with dynamic OG meta tags. They require Firebase service account credentials in environment variables.
-
 ### Blog System
 
 Blog posts are `.njk` pages in `/pages/blog/<slug>/` on `layouts/article.njk`. The blog index (built at build time via `_data/posts.js`) and the sitemap are driven by `/pages/blog/blogContentList.js`. See `pages/blog/README.md` to add a post.
@@ -71,8 +53,4 @@ Blog posts are `.njk` pages in `/pages/blog/<slug>/` on `layouts/article.njk`. T
 
 `/src/js/profile.js` detects the user's device (iOS/Android/other) and redirects to the appropriate app store or uses the `blitz-wallet://u/:username` deep link scheme. `.well-known/apple-app-site-association` and `.well-known/assetlinks.json` configure universal/app links.
 
-### Shared Components
-
-- `/src/js/navbar.js` — mobile menu toggle, scroll-based styling
-- `/src/components/downloadModal/` — reusable "download the app" modal included across pages
-- Google Analytics (`G-WNRJ7Y4RVE`) is included on all pages via gtag.js
+Google Analytics (`G-WNRJ7Y4RVE`) is included on all pages via gtag.js.

@@ -8,6 +8,7 @@
     "icons": "node scripts/build-icons.mjs",
     "build": "node scripts/generate-sitemap.mjs && node scripts/build-icons.mjs && rm -rf dist && eleventy",
     "test": "node scripts/check-home.mjs",
+    "test:units": "node --test",
     "serve": "eleventy --serve --port 8787"
   },
   "author": "Blake Kaufman",

@@ -9,10 +9,9 @@ export default async (request: Request, _context: Context) => {
   const n = Number(p.get("amount"));
   const hasAmount = Number.isFinite(n) && n > 0;
   const isUSD = (p.get("denom") ?? "BTC").toUpperCase() === "USD";
-  const satDisplay = p.get("satDisplay") ?? "symbol";
-  const isBtc = !isUSD && (satDisplay === "symbol" || !satDisplay);
+  const isBtc = !isUSD;
 
-  return ogResponse(request, "amount|denom|satDisplay", {
+  return ogResponse(request, "amount|denom", {
     amountLabel: !hasAmount
       ? null
       : isUSD
@@ -22,7 +21,7 @@ export default async (request: Request, _context: Context) => {
           }).format(n)
         : n.toLocaleString("en-US"),
     icon: isBtc,
-    unit: !isUSD && !isBtc ? "SAT" : "",
+    unit: "",
     caption: "You received a gift",
   });
 };

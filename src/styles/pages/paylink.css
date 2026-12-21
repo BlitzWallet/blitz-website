@@ -1,14 +1,6 @@
 /* /paylink/:id: the /gift shell (one two-panel card on a standalone blue
    screen) around the shared payment flow (flow.css). Phones stack the request
    above the flow; from 768px the request sits beside it. */
-/* Google's Poppins has no ₿, so that one glyph comes from the app's cut. */
-@font-face {
-  font-family: "Blitz Sats";
-  src: url("/public/fonts/Poppins-Medium.ttf") format("truetype");
-  font-weight: 500;
-  unicode-range: U+20BF;
-}
-
 @layer sections {
   .paylink [hidden] {
     display: none !important;

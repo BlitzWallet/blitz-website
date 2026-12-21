@@ -56,14 +56,14 @@
     return;
   }
 
-  // Amount from the human-readable part, e.g. lnbc21u -> 2,100 SAT.
+  // Amount from the human-readable part, e.g. lnbc21u -> ₿2,100.
   var m = /^ln(?:bc|tb|bcrt|tbs)(\d+)([munp]?)1/.exec(invoice);
   if (m) {
     var msat =
       Number(m[1]) * { m: 1e8, u: 1e5, n: 100, p: 0.1, "": 1e11 }[m[2]];
     if (msat >= 1000) {
       document.getElementById("amount").textContent =
-        Math.floor(msat / 1000).toLocaleString("en-US") + " SAT";
+        "₿" + Math.floor(msat / 1000).toLocaleString("en-US");
     }
   }
 
