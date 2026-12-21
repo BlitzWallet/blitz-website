@@ -104,8 +104,9 @@ $$("[data-inview]").forEach((el) => inview.observe(el));
 
 /* Scroll progress: [data-progress] gets --p from 0 to 1.
    "stage" (default): 0 when its top reaches the viewport top, 1 when its
-   bottom reaches the viewport bottom; for tall sections with sticky inner
-   content. "through": 0 entering at the bottom, 1 leaving at the top.
+   sticky first child runs out of room. Measured against that child, not
+   innerHeight, which jumps mid-scroll as mobile browser bars collapse.
+   "through": 0 entering at the bottom, 1 leaving at the top.
    Reduced motion pins --p at 1 so every scene shows its finished state. */
 const tracked = new Set();
 const progressEls = $$("[data-progress]");
@@ -123,7 +124,7 @@ function measureEl(el) {
   const p =
     el.dataset.progress === "through"
       ? (vh - r.top) / (vh + r.height)
-      : -r.top / Math.max(1, r.height - vh);
+      : -r.top / Math.max(1, r.height - el.firstElementChild.offsetHeight);
   el.style.setProperty("--p", Math.min(1, Math.max(0, p)).toFixed(4));
 }
 function measure() {

@@ -19,6 +19,8 @@
     if (still.matches) return;
     const landed = p() >= 0.5;
     hero.classList.toggle("is-landed", landed);
+    hero.classList.toggle("is-full", p() < 0.05);
+    hero.classList.toggle("is-pinned", p() < 1);
     if (landed) hero.classList.add("is-m1");
     if (!video) return;
     if (landed) {
@@ -49,7 +51,7 @@
 
   // Keyboard: focusing something the blue hides scrolls to where it shows.
   const heroTop = () => hero.getBoundingClientRect().top + scrollY;
-  const to = (f) => heroTop() + f * (hero.offsetHeight - innerHeight);
+  const to = (f) => heroTop() + f * (hero.offsetHeight - stage.offsetHeight);
   $(".hero__m1")?.addEventListener("focusin", () => {
     if (!still.matches && p() < 0.5) scrollTo({ top: to(0.66), behavior: "instant" });
   });
@@ -59,7 +61,9 @@
 
   const syncControls = () => video && (video.controls = reduce.matches);
   new MutationObserver(update).observe(hero, { attributes: true, attributeFilter: ["style"] });
-  if (stage) new ResizeObserver(measure).observe(stage);
+  // The video too: it resizes when late fonts rewrap the heading above it.
+  const sizes = new ResizeObserver(measure);
+  for (const el of [stage, video]) if (el) sizes.observe(el);
   still.addEventListener("change", () => {
     measure();
     syncControls();
