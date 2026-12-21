@@ -37,7 +37,7 @@ export default {
           items: [
             { label: "Merchants", href: "/pages/merchants/", note: "Places that accept Bitcoin", icon: "store" },
             { label: "Gift Cards", href: "/pages/gift-cards/", note: "Shop everyday brands with BTC", icon: "credit-card" },
-            { label: "Wallet Connect", href: "/pages/nwc/", note: "Connect apps with budgets", icon: "plug" },
+            { label: "Wallet Connect", href: "/nwc/", note: "Connect apps with budgets", icon: "plug" },
           ],
         },
         {

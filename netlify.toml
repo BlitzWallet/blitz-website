@@ -92,6 +92,11 @@
   force = true
 
 [[headers]]
+  for = "/public/*.pdf"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+[[headers]]
   for = "/health"
   [headers.values]
     Cache-Control = "no-store, no-cache, must-revalidate"
@@ -100,6 +105,9 @@
 [[headers]]
   for = "/llms.txt"
   [headers.values]
+    # Readable by LLM crawlers, but keep raw markdown out of search results
+    # so queries land on the HTML pages with download CTAs.
+    X-Robots-Tag = "noindex"
     Cache-Control = "public, max-age=3600"
     Content-Type = "text/markdown; charset=utf-8"
     Access-Control-Allow-Origin = "*"
@@ -107,6 +115,9 @@
 [[headers]]
   for = "/llms-full.txt"
   [headers.values]
+    # Readable by LLM crawlers, but keep raw markdown out of search results
+    # so queries land on the HTML pages with download CTAs.
+    X-Robots-Tag = "noindex"
     Cache-Control = "public, max-age=3600"
     Content-Type = "text/markdown; charset=utf-8"
     Access-Control-Allow-Origin = "*"

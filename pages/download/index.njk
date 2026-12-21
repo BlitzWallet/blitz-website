@@ -1,8 +1,8 @@
 ---
-title: "Download Blitz Wallet for iOS, Android and Web"
-description: "Get the Bitcoin and Lightning wallet for iOS or Android, or use Blitz in your browser."
-ogTitle: "Download Blitz Wallet for iOS, Android and Web"
-ogDescription: "Get the Bitcoin and Lightning wallet for iOS or Android, or use Blitz in your browser."
+title: "Download Blitz Wallet: Bitcoin App for iOS, Android & Web"
+description: "Download Blitz Wallet, the free Bitcoin and Lightning payments app, from the App Store or Google Play, or open the web wallet in your browser."
+ogTitle: "Download Blitz Wallet: Bitcoin App for iOS, Android & Web"
+ogDescription: "The free Bitcoin and Lightning payments app for iPhone, Android, and the web."
 getBar: true
 crumb: Download
 hero:
@@ -14,11 +14,21 @@ hero:
     - { label: "Open Web Wallet", href: "https://wallet.blitzwalletapp.com", ghost: true }
 close:
   title: "Choose your Blitz wallet"
-  line: 'Get Blitz for your platform and create a gift link. The recipient needs a Blitz wallet to claim it, and can create one from the link. Or open <a href="https://wallet.blitzwalletapp.com">wallet.blitzwalletapp.com</a> in your browser.'
+  line: 'Install Blitz from your app store, or open <a href="https://wallet.blitzwalletapp.com">wallet.blitzwalletapp.com</a> in your browser. Then <a href="/learn/send-bitcoin-to-friends/">send your first payment to a friend</a>.'
   actions:
     - { label: "iOS App Store", href: "https://apps.apple.com/us/app/blitz-wallet/id6476810582" }
     - { label: "Android Play Store", href: "https://play.google.com/store/apps/details?id=com.blitzwallet", ghost: true }
   rails: false
+faqTitle: "Download questions"
+faq:
+  - q: "Is Blitz Wallet free to download?"
+    a: 'Yes. Blitz is free on the App Store and Google Play, and the web wallet is free to use. Payments between Blitz contacts have no Blitz fee. Other routes and swaps can have network or provider fees, which the app shows before you confirm. See the <a href="/pages/faq/#fees">fee FAQ</a>.'
+  - q: "Which devices does Blitz support?"
+    a: 'iPhone with iOS 16 or later from the App Store, Android from Google Play or Zapstore, and any modern browser at <a href="https://wallet.blitzwalletapp.com">wallet.blitzwalletapp.com</a> with nothing to install.'
+  - q: "Do I need an account or ID to start?"
+    a: 'No. Blitz does not require government ID to create a wallet. You create a wallet in the app and write down a 12-word backup. Third-party providers used for some payment routes may have their own requirements. Read <a href="/learn/what-is-seed-phrase/">what the 12 words are for</a>.'
+  - q: "Is Blitz Wallet the same as the Blitz gaming app?"
+    a: 'No. Blitz Wallet is a Bitcoin payments wallet. It is not affiliated with the Blitz gaming companion app or other apps named Blitz. Look for "Blitz Wallet" in your app store, or use the store links on this page.'
 ---
 {% extends "layouts/page.njk" %}
 {% from "components/sections.njk" import section, cards, steps %}
@@ -28,6 +38,7 @@ close:
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
+  "@id": "https://blitzwalletapp.com/#app",
   "name": "Blitz Wallet",
   "operatingSystem": "iOS, Android, Web",
   "applicationCategory": "FinanceApplication",

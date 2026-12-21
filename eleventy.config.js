@@ -45,7 +45,8 @@ export default function (eleventyConfig) {
   ]) eleventyConfig.ignores.add(p);
 
   // Design kit is a local reference: visible under --serve, never deployed.
-  if (process.env.ELEVENTY_RUN_MODE === "build") eleventyConfig.ignores.add("pages/design-kit/**");
+  // (ELEVENTY_RUN_MODE is set only after this config loads, so check argv.)
+  if (!process.argv.includes("--serve")) eleventyConfig.ignores.add("pages/design-kit/**");
 
   // Blog authoring template is source-only; never ship it.
   eleventyConfig.on("eleventy.after", () =>
