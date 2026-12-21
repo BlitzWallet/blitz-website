@@ -260,6 +260,62 @@
     mask: url("/public/wordmark.png") center / contain no-repeat;
   }
 
+  /* ------------------------------------------------------------ Globe
+     Background art on blue plates (src/assets/images/globe.svg). Centred
+     behind a card by default; heroes push it right and fade its foot. */
+  .globe {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(44rem, 90vw, 120vmin);
+    max-width: none;
+    height: auto;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    pointer-events: none;
+  }
+  .hero__lines,
+  .page-hero__lines {
+    -webkit-mask: linear-gradient(#000 44%, transparent 70%);
+    mask: linear-gradient(#000 44%, transparent 70%);
+  }
+  .hero__lines {
+    left: 70%;
+    top: 61%;
+    width: clamp(36rem, 64vw, 122svh);
+  }
+  @media (orientation: portrait) {
+    .hero__lines {
+      top: 42%; /* above the headline, which sits at the foot */
+      width: max(36rem, 95vw);
+    }
+  }
+  @media (orientation: landscape) and (max-height: 599px) {
+    .hero__lines {
+      left: 88%; /* clear of the copy, which fills a sideways phone */
+      width: 26rem;
+    }
+  }
+  /* Shorter heroes: hang from under the header, past the end of the title. */
+  .page-hero__lines {
+    left: 80%;
+    top: 1rem;
+    width: clamp(30rem, 52vw, 64rem);
+    translate: -50% 0;
+  }
+  @media (max-width: 899px) {
+    .page-hero__lines {
+      left: 100%;
+      opacity: 0.6; /* the copy runs over it here */
+    }
+  }
+  @media (max-width: 599px) {
+    .page-hero__lines {
+      width: 25rem;
+      opacity: 0.4;
+    }
+  }
+
   /* ----------------------------------------------------------- Header */
   .site-header {
     position: fixed;

@@ -14,47 +14,6 @@
     background: var(--bg);
     color: var(--ink);
   }
-  .gift__lines {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    stroke: currentColor;
-    opacity: 0.16;
-    pointer-events: none;
-  }
-  .gift__lines * {
-    vector-effect: non-scaling-stroke;
-  }
-  /* Rings breathe slowly outward behind the card. */
-  @media (prefers-reduced-motion: no-preference) {
-    .gift__lines circle {
-      transform-origin: 500px 500px;
-      animation: gift-ring 7s ease-in-out infinite alternate;
-    }
-    .gift__lines circle:nth-child(2) {
-      animation-delay: -5.6s;
-    }
-    .gift__lines circle:nth-child(3) {
-      animation-delay: -4.2s;
-    }
-    .gift__lines circle:nth-child(4) {
-      animation-delay: -2.8s;
-    }
-    .gift__lines circle:nth-child(5) {
-      animation-delay: -1.4s;
-    }
-  }
-  @keyframes gift-ring {
-    from {
-      scale: 0.94;
-      opacity: 0.35;
-    }
-    to {
-      scale: 1.08;
-      opacity: 1;
-    }
-  }
   .gift__card {
     position: relative;
     display: grid;

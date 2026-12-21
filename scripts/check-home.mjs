@@ -16,7 +16,7 @@ const MOMENTS = {
   spend: { h2: "Spend it in real life.", search: "Use Bitcoin as money", link: "/pages/merchants/" },
 };
 
-const TITLE = "Blitz Wallet — Experience Bitcoin Differently | Bitcoin Payments Wallet";
+const TITLE = "Blitz Wallet: Bitcoin Payments App for iPhone, Android & Web";
 
 // No technical words inside the story (they're fine in the closers and FAQ).
 const TECH = [
@@ -164,7 +164,7 @@ check("title", () => {
 check("meta", () => {
   const miss = [];
   const d = meta("name", "description");
-  if (!/Bitcoin payments wallet/i.test(d) || !/split/i.test(d) || !/gift/i.test(d)) miss.push("description wording");
+  if (!/Bitcoin and Lightning wallet/i.test(d) || !/split/i.test(d) || !/gift/i.test(d)) miss.push("description wording");
   if (!/href="https:\/\/blitzwalletapp\.com\/"/.test(head.match(/<link rel="canonical"[^>]*>/)?.[0] ?? "")) miss.push("canonical");
   for (const k of ["og:title", "og:description", "og:image", "og:url"]) if (!meta("property", k)) miss.push(k);
   for (const k of ["twitter:card", "twitter:description"]) if (!meta("name", k)) miss.push(k);

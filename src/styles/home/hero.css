@@ -16,20 +16,6 @@
     min-height: 92svh;
     padding: calc(var(--header-h) + 3rem) var(--gutter) clamp(1.75rem, 5svh, 3.5rem);
   }
-  .hero__lines {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    stroke: currentColor;
-    stroke-width: 0.75;
-    vector-effect: non-scaling-stroke;
-    opacity: 0.16;
-    pointer-events: none;
-  }
-  .hero__lines * {
-    vector-effect: non-scaling-stroke;
-  }
   .hero__copy {
     position: relative;
     width: 100%;
@@ -183,7 +169,7 @@
       opacity: clamp(0, calc(1 - var(--p, 0) / 0.1), 1);
     }
     .js .hero__lines {
-      opacity: calc(0.16 * clamp(0, calc(1 - var(--p, 0) / 0.3), 1));
+      opacity: clamp(0, calc(1 - var(--p, 0) / 0.3), 1);
     }
     .js .hero__m1 {
       flex: none;
