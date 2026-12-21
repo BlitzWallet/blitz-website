@@ -54,7 +54,7 @@ function buildGiftOgImageUrl(baseUrl, giftId, data) {
     `&denom=${encodeURIComponent(denom)}` +
     `&satDisplay=${encodeURIComponent(satDisplay)}` +
     `&id=${encodeURIComponent(giftId)}` +
-    `&v=7`
+    `&v=8`
   );
 }
 
@@ -103,7 +103,7 @@ export async function handler(event, context) {
   } else {
     ogTitle = "You've received a Bitcoin Gift!";
     ogDescription = "Claim your Bitcoin gift on Blitz Wallet.";
-    ogImage = `${baseUrl}/og-gift?v=7`;
+    ogImage = `${baseUrl}/og-gift?v=8`;
   }
 
   const values = {
@@ -123,6 +123,9 @@ export async function handler(event, context) {
         "public, durable, max-age=3600, stale-while-revalidate=86400",
     },
     // One pass, so a value containing a placeholder is not expanded again.
-    body: template.replace(/__(TITLE|DESC|IMAGE|URL|ID)__/g, (key) => values[key]),
+    body: template.replace(
+      /__(TITLE|DESC|IMAGE|URL|ID)__/g,
+      (key) => values[key],
+    ),
   };
 }

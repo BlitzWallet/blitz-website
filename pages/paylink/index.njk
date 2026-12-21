@@ -1,0 +1,285 @@
+---
+# Template for /paylink/:id. netlify/handle-paylink.js replaces the __TITLE__,
+# __DESC__, __IMAGE__, __URL__ and __ID__ placeholders (already escaped).
+# A standalone page: no site header or footer, so it does not use base.njk.
+# Same shell as /gift; the flow screens reuse flow.css (shared with /tips).
+permalink: /paylink-template.html
+---
+{%- from "components/ui.njk" import emptyState -%}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      document.documentElement.classList.add("js");
+      try {
+        var t = localStorage.getItem("blitz-theme");
+        if (t === "dim" || t === "out") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-WNRJ7Y4RVE");
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WNRJ7Y4RVE"></script>
+    <title>__TITLE__</title>
+    <meta name="description" content="__DESC__" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href="__URL__" />
+    <meta name="theme-color" content="#0375f6" />
+    <meta name="apple-mobile-web-app-title" content="Blitz Wallet" />
+    <meta name="apple-itunes-app" content="app-id=6476810582, app-argument=__URL__" />
+
+    <link rel="icon" type="image/png" href="/public/favicon/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/public/favicon/favicon.svg" />
+    <link rel="shortcut icon" href="/public/favicon/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/public/favicon/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="__URL__" />
+    <meta property="og:title" content="__TITLE__" />
+    <meta property="og:description" content="__DESC__" />
+    <meta property="og:image" content="__IMAGE__" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="628" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="__TITLE__" />
+    <meta name="twitter:description" content="__DESC__" />
+    <meta name="twitter:image" content="__IMAGE__" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="/src/styles/tokens.css" />
+    <link rel="stylesheet" href="/src/styles/base.css" />
+    <link rel="stylesheet" href="/src/styles/components.css" />
+    <link rel="stylesheet" href="/src/styles/flow-shell.css" />
+    <link rel="stylesheet" href="/src/styles/pages/flow.css" />
+    <link rel="stylesheet" href="/src/styles/pages/paylink.css" />
+    <link rel="stylesheet" href="/src/components/toast/toast.css" />
+
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"
+      integrity="sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+      defer
+    ></script>
+    <script src="/src/js/styled-qr.js" defer></script>
+    <script src="/src/components/downloadModal/sheet.js" defer></script>
+    <script src="/src/components/toast/toast.js" defer></script>
+    <script src="/src/js/paylink.js" defer></script>
+  </head>
+  <body class="plate-theme">
+    <main class="paylink plate-blue" id="paylink" data-paylink-id="__ID__">
+      <svg class="paylink__lines" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true"><circle cx="500" cy="500" r="240"/><circle cx="500" cy="500" r="340"/><circle cx="500" cy="500" r="450"/><circle cx="500" cy="500" r="570"/><circle cx="500" cy="500" r="700"/></svg>
+
+      <div class="paylink__card" id="pl-card">
+        <section class="paylink__info plate-dim">
+          <a class="paylink__logo" href="/" aria-label="Blitz Wallet home"><span class="wordmark"></span></a>
+          <h1 class="paylink__title" id="pl-title">Payment request</h1>
+          <p class="paylink__amount" id="pl-amount" hidden></p>
+          <p class="paylink__note" id="pl-note" hidden></p>
+          <p class="paylink__lead" id="pl-lead">Pay with Bitcoin, stablecoins or Cash App.</p>
+        </section>
+
+        <section class="paylink__pay flow plate-white" aria-live="polite">
+          <button type="button" class="input-action-btn paylink__address-btn" id="pl-address-btn" aria-label="View address" title="View address" hidden>{% icon "scan-search" %}</button>
+          <button type="button" class="input-action-btn paylink__history" id="pl-history" aria-label="Past swaps" title="Past swaps">{% icon "history" %}</button>
+
+          <!-- Loading -->
+          <div id="screen-loading" class="tips-screen flow-step active">
+            <div class="creating-content"><span class="creating-spinner" aria-hidden="true"></span></div>
+          </div>
+
+          <!-- Choose how to pay -->
+          <div id="screen-initial" class="tips-screen flow-step">
+            <h2 class="flow__title">How would you like to pay?</h2>
+            <div class="payment-options">
+              <button type="button" class="payment-option-btn" id="btn-btc" data-action="btc">
+                <span class="payment-option-icon-wrap payment-option-icon-wrap--bitcoin"><img src="/src/assets/images/bitcoinIcon.png" alt="" /></span>
+                <span class="payment-option-text">
+                  <span class="payment-option-label">Bitcoin</span>
+                  <span class="payment-option-sub">Via Lightning</span>
+                </span>
+              </button>
+              <button type="button" class="payment-option-btn" id="btn-stable" data-action="stable">
+                <span class="payment-option-icon-wrap payment-option-icon-wrap--stable"><img src="/src/assets/images/dollarIcon.png" alt="" /></span>
+                <span class="payment-option-text">
+                  <span class="payment-option-label">Stablecoins</span>
+                  <span class="payment-option-sub">USDC or USDT</span>
+                </span>
+              </button>
+              <button type="button" class="payment-option-btn" id="btn-cashapp" data-action="cashapp">
+                <span class="payment-option-icon-wrap paylink__cashapp"><img src="/src/assets/images/cashapp-logo.svg" alt="" /></span>
+                <span class="payment-option-text">
+                  <span class="payment-option-label">Cash App</span>
+                  <span class="payment-option-sub">Continue in Cash App</span>
+                </span>
+              </button>
+            </div>
+            <a class="text-link download-btn" href="{{ site.links.download }}">New to Blitz? Get the app</a>
+          </div>
+
+          <!-- Stablecoin: token and network -->
+          <div id="screen-network" class="tips-screen flow-step">
+            <h2 class="flow__title">Pay with stablecoin</h2>
+            <p class="flow__note">Choose a token and the chain you'll send from.</p>
+            <div class="currency-toggle">
+              <button type="button" class="currency-toggle-btn active" id="btn-usdc" data-action="currency" data-currency="USDC">USDC</button>
+              <button type="button" class="currency-toggle-btn" id="btn-usdt" data-action="currency" data-currency="USDT">USDT</button>
+            </div>
+            <div class="network-grid" id="network-grid"></div>
+            <div class="qr-actions">
+              <button type="button" class="cta cta--solid" data-action="to-refund">Continue</button>
+              <button type="button" class="cta cta--ghost" data-action="home">Back</button>
+            </div>
+          </div>
+
+          <!-- Stablecoin: refund address -->
+          <div id="screen-refund-address" class="tips-screen flow-step">
+            <h2 class="flow__title">Refund address</h2>
+            <p class="flow__note">If the swap fails, funds will be returned to this address. Optional.</p>
+            <input type="text" id="refund-address-input" class="flow__input" aria-label="Refund address" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your address (optional)" />
+            <div class="qr-actions">
+              <button type="button" class="cta cta--solid" data-action="create-swap">Continue</button>
+              <button type="button" class="cta cta--ghost" data-action="to-network">Back</button>
+            </div>
+          </div>
+
+          <!-- Creating swap / invoice -->
+          <div id="screen-creating-swap" class="tips-screen flow-step">
+            <div class="creating-content">
+              <span class="creating-spinner" id="creating-spinner" aria-hidden="true"></span>
+              <p class="flow__note" id="creating-status">Creating swap…</p>
+              <p class="flow__error" id="creating-error" hidden></p>
+              <button type="button" class="cta cta--ghost" id="creating-back-btn" data-action="to-refund" hidden>Go back</button>
+            </div>
+          </div>
+          <div id="screen-creating-invoice" class="tips-screen flow-step">
+            <div class="creating-content">
+              <span class="creating-spinner" aria-hidden="true"></span>
+              <p class="flow__note">Creating invoice…</p>
+            </div>
+          </div>
+
+          <!-- Stablecoin: deposit -->
+          <div id="screen-stable-pay" class="tips-screen flow-step">
+            <h2 class="flow__title" id="stable-screen-title"></h2>
+            <p class="flow__amount" id="stable-amount"></p>
+            <div class="flow__qr clickable" id="stable-qr-wrapper">
+              <div id="qr-stable-address" role="img" aria-label="Deposit address QR code"></div>
+            </div>
+            <div class="stable-tron-submit" id="stable-tron-submit" hidden>
+              <p class="flow__note">Paste your Tron transaction hash to confirm your payment.</p>
+              <input type="text" class="flow__input" id="stable-tron-txhash" aria-label="Transaction hash" autocomplete="off" spellcheck="false" placeholder="Transaction hash" />
+              <p class="flow__error" id="stable-tron-error" hidden></p>
+              <button type="button" class="cta cta--solid" data-action="submit-tron">Submit payment</button>
+            </div>
+            <div class="qr-actions">
+              <button type="button" class="cta cta--solid" id="stable-primary-btn">Connect and Pay</button>
+              <button type="button" class="cta cta--ghost" data-action="home">Cancel</button>
+            </div>
+          </div>
+
+          <!-- Stablecoin: processing -->
+          <div id="screen-stable-processing" class="tips-screen flow-step">
+            <div class="creating-content">
+              <span class="creating-spinner" id="stable-processing-spinner" aria-hidden="true"></span>
+              <p class="flow__note" id="stable-processing-status">Waiting for payment…</p>
+            </div>
+          </div>
+
+          <!-- Bitcoin: invoice -->
+          <div id="screen-invoice" class="tips-screen flow-step">
+            <h2 class="flow__title">Send Bitcoin via Lightning</h2>
+            <p class="flow__amount" id="invoice-amount" hidden></p>
+            <div class="flow__qr clickable" id="invoice-qr-wrapper">
+              <div id="invoice-qr-code" role="img" aria-label="Lightning invoice QR code"></div>
+            </div>
+            <div class="qr-actions">
+              <button type="button" class="cta cta--solid" id="invoice-primary-btn">Copy invoice</button>
+              <button type="button" class="cta cta--ghost" data-action="home">Cancel</button>
+            </div>
+          </div>
+
+          <!-- Swap failed or was refunded -->
+          <div id="screen-swap-failed" class="tips-screen flow-step">
+            {% call emptyState("circle-alert", "Swap couldn't be completed", "If you were charged, contact support with the quote ID below.", class="empty--danger") %}
+              <p class="flow__note" id="failed-quote-id"></p>
+              <button type="button" class="cta cta--solid" data-action="home">Start over</button>
+              <a class="text-link" href="/pages/contact/">Contact support</a>
+            {% endcall %}
+          </div>
+
+          <!-- Still processing after a long wait -->
+          <div id="screen-timeout" class="tips-screen flow-step">
+            {% call emptyState("clock", "Taking longer than expected", "We haven't seen your payment confirm yet. If you already sent it, it may still be processing.", class="empty--ink") %}
+              <p class="flow__note" id="timeout-quote-id"></p>
+              <button type="button" class="cta cta--solid" data-action="recheck">Check again</button>
+              <a class="text-link" href="/pages/contact/">Contact support</a>
+            {% endcall %}
+          </div>
+
+          <!-- Paid (by this payer, or by someone else) -->
+          <div id="screen-success" class="tips-screen flow-step">
+            <div class="success-content">
+              <div class="success-icon" aria-hidden="true">{% icon "check" %}</div>
+              <h2 class="flow__title">Payment received.</h2>
+              <p class="flow__note">The payment was completed successfully.</p>
+            </div>
+          </div>
+          <div id="screen-paid" class="tips-screen flow-step">
+            <div class="success-content">
+              <div class="success-icon" aria-hidden="true">{% icon "check" %}</div>
+              <h2 class="flow__title">Already paid.</h2>
+              <p class="flow__note">This request has already been completed.</p>
+            </div>
+          </div>
+
+          <!-- View address: half modal over the QR section -->
+          <div class="pl-sheet" id="pl-address-sheet">
+            <div class="pl-sheet__backdrop" id="pl-address-backdrop"></div>
+            <div class="pl-sheet__panel" role="dialog" aria-labelledby="pl-address-title">
+              <span class="pl-sheet__grab" aria-hidden="true"></span>
+              <h3 class="pl-sheet__title" id="pl-address-title"></h3>
+              <p class="pl-sheet__sub">Check that this matches the address in your wallet before you send.</p>
+              <div class="pl-sheet__address" id="pl-address-text"></div>
+              <button type="button" class="cta cta--ghost" id="pl-address-copy">Copy</button>
+            </div>
+          </div>
+
+          <!-- Past swaps -->
+          <div class="swap-history-dropdown" id="pl-swap-history" role="dialog" aria-label="Past swaps">
+            <div class="currency-dropdown-header">
+              <span class="currency-dropdown-title">Past swaps</span>
+              <button type="button" class="currency-dropdown-close" id="pl-history-close" aria-label="Close">{% icon "x" %}</button>
+            </div>
+            <div class="swap-history-list" id="pl-swap-history-list"></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Not found or failed to load: replaces the card, as on /gift -->
+      <div class="paylink__done plate-white" id="pl-done" role="status" hidden>
+        {% call emptyState("unlink", "Payment request not found", "This link doesn't exist or has expired. Ask the sender for a new one.", class="empty--danger", attrs='id="pl-missing" hidden') %}
+          <a class="cta cta--ghost" href="/">Go to Blitz Wallet</a>
+        {% endcall %}
+        {% call emptyState("wifi-off", "We couldn't load this request", "Check your connection, then try again. The link still works.", class="empty--danger", attrs='id="pl-failed" hidden') %}
+          <button type="button" class="cta cta--solid" id="pl-retry">Try again</button>
+        {% endcall %}
+      </div>
+
+      <div id="alert-overlay" class="overlay-backdrop" role="alertdialog" aria-modal="true" aria-labelledby="alert-title" aria-describedby="alert-message">
+        <div class="overlay-card">
+          <p class="overlay-title" id="alert-title">Notice</p>
+          <p id="alert-message" class="overlay-body"></p>
+          <button type="button" class="cta cta--solid" id="alert-ok">OK</button>
+        </div>
+      </div>
+    </main>
+    {% include "components/download-modal.njk" %}
+  </body>
+</html>

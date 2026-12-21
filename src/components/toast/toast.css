@@ -1,0 +1,23 @@
+@layer sections {
+  .blitz-toast {
+    position: fixed;
+    top: 1rem;
+    left: 50%;
+    z-index: 9995;
+    padding: 0.625rem 1.25rem;
+    border-radius: var(--r-pill);
+    background: var(--ink);
+    color: var(--bg);
+    font-size: 0.9375rem;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -150%);
+    transition:
+      transform 260ms var(--ease-ui),
+      opacity 260ms var(--ease-ui);
+  }
+  .blitz-toast.active {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
