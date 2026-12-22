@@ -1,0 +1,144 @@
+@layer sections {
+  /* Section 4: the gift beside the words, media first. */
+  .gift-sec {
+    padding-block: var(--section);
+    background: var(--white);
+    border-top: var(--hair);
+  }
+  .gift-sec__grid {
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: center;
+  }
+  .gift-sec__media {
+    display: grid;
+    justify-items: center;
+    gap: 1.25rem;
+    padding: clamp(2rem, 6vw, 4.5rem) clamp(1.25rem, 4vw, 3rem);
+    border-radius: var(--r-card);
+    background: #f6f6f8;
+  }
+  .gift-sec__back {
+    color: var(--muted);
+    font-size: 0.8125rem;
+    text-align: center;
+  }
+  .gift-sec__back svg {
+    display: inline-block;
+    width: 0.875rem;
+    height: 0.875rem;
+    margin-right: 0.35rem;
+    vertical-align: -0.15em;
+  }
+
+  .giftcard {
+    display: grid;
+    justify-items: center;
+    width: min(100%, 21rem);
+    padding: 1.25rem 1.5rem 1.75rem;
+    border: var(--hair);
+    border-radius: 20px;
+    background: var(--white);
+    text-align: center;
+  }
+  .giftcard__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    max-width: 100%;
+    padding: 0.3rem 0.75rem;
+    border-radius: var(--r-pill);
+    background: #f3f3f5;
+    color: var(--muted);
+    font-size: 0.75rem;
+  }
+  .giftcard__link svg {
+    width: 0.875rem;
+    height: 0.875rem;
+    flex: none;
+  }
+  .giftcard__icon {
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    aspect-ratio: 1;
+    margin-top: 2rem;
+    border-radius: 22px;
+    background: color-mix(in srgb, var(--blue) 10%, var(--white));
+    color: var(--blue);
+  }
+  .giftcard__icon svg {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  .giftcard__amount {
+    margin-top: 1.25rem;
+    font-size: 2.5rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .giftcard__note {
+    display: grid;
+    margin-top: 0.625rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  .giftcard__closed,
+  .giftcard__open {
+    grid-area: 1 / 1;
+  }
+  .giftcard__closed {
+    opacity: 0;
+  }
+  .giftcard__claimed {
+    margin-top: 1.25rem;
+    color: var(--blue);
+  }
+
+  @media (max-width: 1023px) {
+    .gift-sec__copy {
+      order: -1; /* words first on phones */
+    }
+  }
+  @media (min-width: 1024px) {
+    .gift-sec__grid {
+      grid-template-columns: 7fr 5fr;
+    }
+  }
+
+  /* The gift opens once, when seen: the gift pops, the amount shows, Sam claims. */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .giftcard__icon {
+      transition: scale 480ms var(--ease-enter) 700ms;
+    }
+    .js .giftcard__amount {
+      transition:
+        opacity 480ms var(--ease-enter) 950ms,
+        translate 480ms var(--ease-enter) 950ms;
+    }
+    .js .giftcard__closed,
+    .js .giftcard__open {
+      transition: opacity 200ms var(--ease-ui) 950ms;
+    }
+    .js .giftcard__claimed {
+      transition:
+        opacity 420ms var(--ease-enter) 1600ms,
+        translate 420ms var(--ease-enter) 1600ms;
+    }
+    .js .giftcard:not(.is-played) .giftcard__icon {
+      scale: 0.85;
+    }
+    .js .giftcard:not(.is-played) .giftcard__amount,
+    .js .giftcard:not(.is-played) .giftcard__claimed {
+      opacity: 0;
+      translate: 0 8px;
+    }
+    .js .giftcard:not(.is-played) .giftcard__open {
+      opacity: 0;
+    }
+    .js .giftcard:not(.is-played) .giftcard__closed {
+      opacity: 1;
+    }
+  }
+}

@@ -1,0 +1,33 @@
+/* /pages/merchants/ and /pages/gift-cards/: category filter and the dim "more" column. */
+@layer sections {
+  .spend-filters,
+  .spend-more__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .spend-filters {
+    margin-bottom: 1.5rem;
+  }
+  .spend-pill {
+    min-height: 2.75rem;
+    border: var(--hair);
+    background: var(--card);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .spend-pill[aria-pressed="true"] {
+    border-color: transparent;
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .spend-tag {
+    margin-bottom: 0.5rem;
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+  .spend-more {
+    display: grid;
+    gap: 1rem;
+  }
+}

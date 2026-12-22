@@ -1,0 +1,112 @@
+---
+title: "Wallet Connect: Connect Apps to Blitz | Blitz"
+description: "Connect apps like Telegram bots and Nostr clients to Blitz Wallet with Nostr Wallet Connect. Separate balance, permissions you choose, and spending budgets enforced on your phone."
+ogTitle: "Wallet Connect: Connect Apps to Blitz Wallet"
+ogDescription: "Let apps request payments from a separate Blitz account, with permissions and a budget you control."
+getBar: true
+# Served at /nwc/* (netlify.toml).
+canonical: https://blitzwalletapp.com/nwc/
+crumb: Wallet Connect
+headline: "Wallet Connect: Connect Apps to Blitz Wallet"
+article: {}
+hero:
+  title: "Connect apps to"
+  tone: "Blitz Wallet"
+  lead: "Let apps like Telegram bots, Nostr clients and games request payments from a separate Blitz account, with the permissions and spending budget you choose."
+  actions:
+    - { label: "Use Blitz in Telegram", href: "https://t.me/BlitzWalletBot" }
+    - { label: "Get Blitz", href: /pages/download/, download: true, ghost: true }
+faqTitle: "Wallet Connect questions"
+faq:
+  - q: "What is Wallet Connect?"
+    a: "Wallet Connect (Nostr Wallet Connect, NWC) is an open protocol that lets apps ask your wallet to create invoices, check your balance or send payments. In Blitz, connected apps use a separate Wallet Connect account, and you choose what each app may do."
+  - q: "Can a connected app reach my main Blitz balance?"
+    a: "No. Connected apps only use your Wallet Connect account, which has its own balance. Your main balance is never available to them."
+  - q: "How do I disconnect an app?"
+    a: "Open Blitz, go to Settings → Wallet Connect, choose the connection and delete it. The app loses access immediately."
+  - q: "Why does Wallet Connect need notifications?"
+    a: "Your wallet lives on your phone. Requests from apps reach Blitz as push notifications, so Blitz can answer them even when the app is closed."
+close:
+  title: "Connect your first app"
+  line: "Get Blitz, then open Settings → Wallet Connect."
+  actions:
+    - { label: "Open Blitz", href: /pages/download/, download: true }
+---
+{% extends "layouts/page.njk" %}
+{% from "components/sections.njk" import pageHero, section, cards, steps %}
+{% block styles %}<link rel="stylesheet" href="/src/styles/pages/nwc.css" />{% endblock %}
+{% block scripts %}<script src="/pages/nwc/script.js" defer></script>{% endblock %}
+{% block head %}{{ super() }}
+{#- Pairing links carry a one-time code: keep it out of Referer headers and analytics. #}
+<meta name="referrer" content="no-referrer" />
+<script>
+  dataLayer.forEach(function (a) {
+    if (a[0] === "config") {
+      a[2] = { page_location: location.origin + location.pathname };
+      a.length = 3;
+    }
+  });
+</script>
+{% endblock %}
+
+{#- Connection request fallback. Filled in by script.js. #}
+{% block hero %}{% call pageHero(hero) %}
+<div class="nwc-pair plate-theme" id="pair" hidden>
+  <h2><span class="nwc-pair__app" id="pair-app">An app</span> wants to connect to Blitz</h2>
+  <p class="nwc-pair__muted" id="pair-summary"></p>
+  <div class="nwc-pair__qr" id="pair-qr-wrapper">
+    <div class="nwc-pair__code" id="pair-qr" aria-label="Connection QR code"></div>
+    <span class="nwc-pair__hint">{% icon "copy" %} Tap to copy</span>
+  </div>
+  <ol>
+    <li>On your phone, tap <strong>Open in Blitz</strong>.</li>
+    <li>On a computer, scan the code with the Blitz camera (Send → Scan).</li>
+    <li>Review what the app asks for, then approve or decline.</li>
+  </ol>
+  <div class="nwc-pair__actions">
+    <a class="cta cta--solid" id="pair-open" href="#">Open in Blitz</a>
+    <button type="button" class="cta cta--ghost" id="pair-copy">Copy link</button>
+  </div>
+  <p class="nwc-pair__muted">The app chose its own name, so only approve a request you just started yourself. No secret is shared: the app uses its own key.</p>
+</div>
+<div class="nwc-pair plate-theme" id="pair-invalid" hidden>
+  <h2>This connection link isn't valid</h2>
+  <p class="nwc-pair__muted">Ask the app for a new link, or create a connection manually in Blitz → Settings → Wallet Connect.</p>
+</div>
+{% endcall %}{% endblock %}
+
+{% block body %}
+{% call section("how", "Apps can request,", "but your wallet decides") %}
+  {{ cards([
+    { icon: "layers", title: "A separate account", text: "Connected apps use your Wallet Connect account, with its own balance. Your main balance is never available to them." },
+    { icon: "sliders-horizontal", title: "Permissions per app", text: "Choose what each app can do: receive payments, send payments, see your balance, see transactions or check invoices." },
+    { icon: "shield-check", title: "Spending budgets", text: "Cap what an app can send per day, week, month or year. Blitz enforces the limit on your phone, not the app." }
+  ]) }}
+{% endcall %}
+
+{% call section("connect", "Approve it in one tap", recess=true, line="Apps that support one-tap connections send you a link. Nothing to copy, and no secret leaves the app.") %}
+  {{ steps([
+    { title: "Open the link", text: "Tap the app's connect link on your phone, or scan its QR code with Blitz." },
+    { title: "Review the request", text: "Blitz shows the permissions and budget the app asks for. Sending stays off unless you turn it on." },
+    { title: "Approve", text: "The app connects right away. Change or remove it any time in Settings → Wallet Connect." }
+  ]) }}
+  {{ cards([
+    { title: "Apps that need a connection string", text: "Some apps ask you to paste a connection string instead. In Blitz, go to Settings → Wallet Connect → Add connection, choose permissions and a budget, and copy the string into the app. Treat it like a password: anyone who has it can use that connection." }
+  ], 1) }}
+{% endcall %}
+
+{% call section("telegram", "Your wallet,", "right in your chats") %}
+  {{ cards([
+    { icon: "wallet", title: "Check, receive and pay", text: 'Message <a class="text-link" href="https://t.me/BlitzWalletBot">@BlitzWalletBot</a> to see your balance, create invoices and pay them. Every payment needs your confirmation and PIN.' },
+    { icon: "zap", title: "Request money in any chat", text: "Type <code>@BlitzWalletBot 5000 pizza</code> in any chat to post a payment request. Friends pay it from their own wallet; your balance stays private." }
+  ], 2) }}
+{% endcall %}
+
+{% call section("habits", "Good habits for connected apps", recess=true) %}
+  {{ cards([
+    { title: "One connection per app", text: "Give each app its own connection so you can remove one without touching the others." },
+    { title: "Set a budget", text: "A budget limits what an app could spend even if it were compromised." },
+    { title: "Approve only what you started", text: "Apps name themselves. Decline any request you didn't just begin." }
+  ]) }}
+{% endcall %}
+{% endblock %}

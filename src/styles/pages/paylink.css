@@ -1,0 +1,252 @@
+/* /paylink/:id: the /gift shell (one two-panel card on a standalone blue
+   screen) around the shared payment flow (flow.css). Phones stack the request
+   above the flow; from 768px the request sits beside it. */
+@layer sections {
+  /* Safari shows the body behind its toolbar and on overscroll. */
+  body:has(> .paylink) {
+    background: var(--blue);
+  }
+  .paylink [hidden] {
+    display: none !important;
+  }
+  .paylink {
+    --on-accent: var(--blue-deep);
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 100dvh;
+    overflow: hidden;
+    padding: 1.75rem 1.25rem calc(2rem + env(safe-area-inset-bottom));
+    background: var(--bg);
+    color: var(--ink);
+  }
+
+  /* ------------------------------------------------------------- Card */
+  .paylink__card {
+    position: relative;
+    display: grid;
+    /* minmax(0, …): a long address in the flow must not widen the card. */
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    max-width: 30rem;
+    overflow: hidden;
+    border-radius: 28px;
+  }
+  .paylink__info,
+  .paylink__pay {
+    background: var(--bg);
+    color: var(--ink);
+  }
+  /* container: long amounts shrink to one line (--len = characters). */
+  .paylink__info {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1.5rem 1.5rem 1.75rem;
+  }
+  .paylink__logo {
+    display: block;
+    width: 7rem;
+    margin-bottom: 0.75rem;
+  }
+  .paylink__title {
+    font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    overflow-wrap: anywhere;
+  }
+  .paylink__amount {
+    font-family: "Blitz Sats", Poppins, sans-serif;
+    font-size: min(
+      clamp(2.75rem, 2rem + 3vw, 4rem),
+      100cqi / (var(--len, 1) * 0.6)
+    );
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .paylink__note,
+  .paylink__lead {
+    max-width: 100%;
+    color: var(--muted);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .paylink__note {
+    font-size: 1.0625rem;
+  }
+  /* On a phone the amount and note are what matter; the lead is for desktop. */
+  .paylink__lead {
+    display: none;
+  }
+
+  /* The flow panel reuses .flow (flow.css) without its page padding/ground. */
+  .paylink__pay.flow {
+    --on-accent: var(--white);
+    position: relative;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    min-height: 22rem;
+    padding: 4rem 1.5rem 1.75rem; /* titles clear the corner buttons */
+  }
+  .paylink__history {
+    position: absolute;
+    top: 0.875rem;
+    right: 0.875rem;
+  }
+  .paylink__address-btn {
+    position: absolute;
+    top: 0.875rem;
+    left: 0.875rem;
+  }
+  /* Half modal over the QR section, like the app's view-address sheet. */
+  .pl-sheet {
+    position: absolute;
+    inset: 0;
+    z-index: 11;
+    visibility: hidden;
+    transition: visibility 0s 260ms;
+  }
+  .pl-sheet.active {
+    visibility: visible;
+    transition: none;
+  }
+  .pl-sheet__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgb(0 0 0 / 0.4);
+    opacity: 0;
+    transition: opacity 260ms var(--ease-ui);
+  }
+  .pl-sheet.active .pl-sheet__backdrop {
+    opacity: 1;
+  }
+  .pl-sheet__panel {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-height: calc(100% - 0.75rem);
+    padding: 0.75rem 1.5rem 1.5rem;
+    border-radius: 24px 24px 0 0;
+    background: var(--paper);
+    transform: translateY(100%);
+    transition: transform 260ms var(--ease-ui);
+  }
+  .pl-sheet.active .pl-sheet__panel {
+    transform: none;
+  }
+  .pl-sheet__grab {
+    align-self: center;
+    width: 2.5rem;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--track);
+  }
+  .pl-sheet__title {
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
+  .pl-sheet__sub {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+  .pl-sheet__address {
+    min-height: 0;
+    overflow-y: auto;
+    padding: 1rem;
+    border-radius: var(--r-sm);
+    background: var(--track);
+    font-size: 1rem;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+  }
+  .pl-sheet__alt {
+    color: var(--muted);
+  }
+  .paylink__cashapp {
+    overflow: hidden;
+  }
+  .paylink__cashapp img {
+    width: 100%;
+    height: 100%;
+  }
+  .paylink__pay .tips-screen {
+    gap: 1rem;
+  }
+  .paylink__pay .empty {
+    padding-block: 1.5rem;
+  }
+
+  /* Not found / failed to load: one card, like /gift. */
+  .paylink__done {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 26rem;
+    padding: 2.5rem 1.75rem 2rem;
+    border-radius: 28px;
+    background: var(--bg);
+    color: var(--ink);
+    --on-accent: var(--white);
+  }
+  .paylink__done .paylink__logo {
+    margin-bottom: 1.5rem;
+    color: var(--blue);
+  }
+
+  .paylink .overlay-backdrop {
+    padding: 1.5rem;
+  }
+  .paylink .overlay-card {
+    max-width: 22rem;
+    padding: 1.5rem;
+  }
+
+  /* ---------------------------------------------------------- Desktop */
+  @media (min-width: 850px) {
+    .paylink__card {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      max-width: 60rem;
+      min-height: 33rem;
+    }
+    /* container: long amounts shrink to one line (--len = characters). */
+  .paylink__info {
+    container-type: inline-size;
+      justify-content: center;
+      gap: 1rem;
+      /* top clears the absolutely placed logo when the title wraps */
+      padding: 6rem 2.75rem 2.75rem;
+    }
+    .paylink__info .paylink__logo {
+      position: absolute;
+      top: 2.75rem;
+      left: 2.75rem;
+      margin: 0;
+    }
+    .paylink__lead {
+      display: block;
+    }
+    .paylink__pay.flow {
+      padding: 4.25rem 2.75rem 2.75rem;
+    }
+    .paylink__history {
+      top: 1.5rem;
+      right: 1.5rem;
+    }
+    .paylink__address-btn {
+      top: 1.5rem;
+      left: 1.5rem;
+    }
+  }
+}

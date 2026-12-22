@@ -1,0 +1,77 @@
+---
+title: "Self-Custody Bitcoin Wallet: How It Works | Blitz"
+description: "Learn how Blitz's 12-word seed, Spark operators, and recovery process fit together. Understand the limits before choosing a wallet."
+ogTitle: "Self-Custody Bitcoin Wallet: How It Works"
+ogDescription: "Understand Blitz's user-held seed phrase, Spark operator role, and recovery requirements."
+getBar: true
+crumb: Self-Custody
+headline: "What self-custody means for a Blitz Wallet"
+article: {}
+hero:
+  title: "What self-custody"
+  tone: "means."
+  lead: "A self-custody Bitcoin wallet means you hold the keys. Not a bank, not an exchange, not Blitz. Your 12-word seed phrase is the backup that lets you recover the wallet."
+  actions:
+    - { label: "Create a Blitz wallet", href: /pages/download/, download: true }
+    - { label: "Read recovery evidence", href: /pages/security/, ghost: true }
+howTo:
+  name: "How to back up a wallet seed phrase"
+  description: "Write down and securely store the 12-word seed phrase that restores your wallet."
+  steps:
+    - title: "Write the backup"
+      text: "Copy the 12 words in order by hand."
+    - title: "Store it safely"
+      text: "Keep the backup offline in a dry, secure place and never share it."
+    - title: "Understand separate recovery requirements"
+      text: 'A seed phrase restores wallet keys but does not prove that Spark funds can be moved when operators are unavailable. Review the current <a href="/pages/security/">security page</a> and recovery evidence.'
+faqTitle: "Common questions"
+faq:
+  - q: "Can Blitz help if I lose my backup?"
+    a: "Blitz cannot retrieve your seed phrase. If you lose it and have no other copy, you will lose access to the wallet. Keep the words private and backed up."
+  - q: "Is self-custody harder to use?"
+    a: "Blitz is designed to make day-to-day payments simple, but you are responsible for keeping your seed phrase safe."
+  - q: "What about large amounts?"
+    a: "Blitz is designed for day-to-day use. Before keeping a large balance in any wallet, understand its payment and recovery model and choose a setup that fits your needs."
+close:
+  title: "Create your wallet."
+  line: "Make a wallet and save your 12 words."
+  actions:
+    - { label: "Create wallet", href: /pages/download/, download: true }
+    - { label: "Is Blitz Wallet safe?", href: /pages/faq/, ghost: true }
+---
+{% extends "layouts/page.njk" %}
+{% from "components/sections.njk" import section, cards, steps, compare %}
+
+{% block body %}
+{% call section("self-custody-bitcoin-wallet", "What self-custody means.", line="Think of a safe you own. Only your key opens it. Blitz helps you use it, but cannot open it for you.") %}
+  {{ cards([
+    { icon: "key", title: "You hold the seed phrase", text: "Blitz does not store your 12-word backup. Anyone who gets the words may be able to control the wallet." },
+    { icon: "lock", title: "Operators help process transfers", text: "Spark operators participate in ordinary Spark state changes. If they are unavailable or do not cooperate, normal Spark transfers can be delayed or stop." },
+    { icon: "refresh-cw", title: "Recovery has requirements", text: 'If Spark operators go offline, Spark’s unilateral exit lets you withdraw to Bitcoin without them, though today it’s a technical process that isn’t built into Blitz. Our <a href="/pages/security/">security page</a> explains the steps and limits.' }
+  ]) }}
+  {{ cards([
+    { icon: "shield-alert", title: "Never share your seed phrase", text: "Never send your seed phrase by email, chat, or form. Blitz also publishes a browser-based recovery tool that asks for a seed; using it means entering the words on a website. Verify the official project and understand its limits before deciding whether to use it. Anyone who gets your words may control the wallet." }
+  ], 1) }}
+{% endcall %}
+
+{% call section("compare", "How they compare.", "Custodial vs self-custodial.", recess=true) %}
+  {{ compare(["Question", "Custodial service (varies)", "Blitz"], [
+    ["Who holds the keys?", "The service provider", "You control the seed phrase; Spark operators participate in state changes"],
+    ["Who participates in normal transfers?", "The service provider", "Spark operators participate"],
+    ["Can you exit without the provider?", "Depends on the wallet", "Through Spark’s unilateral exit"],
+    ["If you lose backup?", "Reset password", "Key access may be lost; Spark recovery is a separate process"],
+    ["Privacy", "Account information varies by provider", "No ID is required to create a Blitz wallet"]
+  ], us=false, caption="Custodial and self-custodial wallets compared") }}
+{% endcall %}
+
+{% call section("backup", "How to back up your wallet.") %}
+  {{ steps([
+    { title: "Write it on paper", text: "Copy the 12 words in order by hand and double check them. Keep the backup in a secure place." },
+    { title: "Never share or screenshot", text: "Anyone with the words can take the funds. Do not email, save to the cloud, or share them. Blitz will never ask for them." },
+    { title: "Test your recovery", text: "After backing up, try restoring on another device, then wipe it. If it works once, it will work when you need it." }
+  ]) }}
+  {{ cards([
+    { icon: "lock", title: "Add a PIN & biometrics", text: "Blitz lets you lock the app with PIN, Face ID or fingerprint. Your wallet secret stays encrypted on device." }
+  ], 1) }}
+{% endcall %}
+{% endblock %}

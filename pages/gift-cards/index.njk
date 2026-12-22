@@ -1,0 +1,117 @@
+---
+title: "Buy Gift Cards with Bitcoin — Shop Brands in Seconds | Blitz Wallet"
+description: "Turn Bitcoin into gift cards for everyday brands in seconds. Buy gift cards with Bitcoin or dollars directly inside Blitz Wallet with instant delivery."
+ogDescription: "Turn Bitcoin into everyday gift cards in seconds—right inside Blitz Wallet."
+getBar: true
+crumb: Gift Cards
+hero:
+  title: 'Buy gift cards with Bitcoin'
+  tone: 'in seconds.'
+  lead: 'Turn your Bitcoin—or your dollar balance—into gift cards for groceries, coffee, dining, travel, and retail right inside Blitz Wallet.'
+  actions:
+    - { label: "Get Blitz", href: /pages/download/, download: true }
+    - { label: "Try Web Wallet", href: "https://wallet.blitzwalletapp.com", ghost: true }
+howTo:
+  name: 'Three steps. Zero friction.'
+  steps:
+    - title: 'Pick a brand & amount'
+      text: 'Open the Shop tab in Blitz, search the brand you want, and select the exact dollar value.'
+    - title: 'Pay with BTC or dollars'
+      text: 'Confirm the payment over Spark or Lightning—or pay directly from your <a href="/pages/stablecoins/">dollar balance</a>.'
+    - title: 'Redeem immediately'
+      text: 'Your gift card code appears right in Blitz, ready to scan in-store or paste at online checkout.'
+faqTitle: 'Bitcoin gift card questions'
+faq:
+  - q: 'How do I buy a gift card with Bitcoin?'
+    a: 'In Blitz Wallet, open the Explore tab and tap Shop with Bitcoin. Choose a brand and amount from the Bitrefill store, then pay the Lightning invoice from your wallet.'
+  - q: 'Can I pay with Lightning?'
+    a: 'Yes. Gift card purchases in Blitz are paid over the <a href="/pages/lightning-wallet/">Lightning Network</a>, so payment usually confirms in seconds.'
+  - q: 'Which gift cards can I buy with Bitcoin?'
+    a: 'Brands across groceries, dining, shopping and travel, such as Amazon, Walmart, Target, Starbucks, Uber and Airbnb. The catalog is run by Bitrefill, and availability depends on your country.'
+  - q: 'How do I receive my gift card?'
+    a: 'You enter an email address at checkout. Your code and redemption instructions are provided by Bitrefill once the payment goes through.'
+  - q: 'Are gift cards bought with Bitcoin refundable?'
+    a: 'Generally no. Gift cards are issued by third-party providers, so check the brand, country and amount before you pay. See our <a href="/pages/terms/">terms</a>.'
+  - q: 'Does spending Bitcoin on a gift card affect my taxes?'
+    a: 'It can. In some countries, including the United States, spending Bitcoin may be a taxable event. Keep your records and ask a local tax professional.'
+  - q: 'Can I spend Bitcoin without a gift card?'
+    a: 'Yes. Pay <a href="/pages/merchants/">merchants that accept Bitcoin</a> directly, or send money to a friend as a <a href="/pages/gifts/">Bitcoin gift link</a>.'
+close:
+  title: 'Start shopping with Bitcoin today.'
+  line: 'Get Blitz Wallet on iOS or Android, or open the Web Wallet on desktop.'
+---
+{% extends "layouts/page.njk" %}
+{% from "components/sections.njk" import section, steps %}
+{% from "components/ui.njk" import phone %}
+{% import "components/app.njk" as app %}
+
+{% block styles %}
+  <link rel="stylesheet" href="/src/styles/pages/spend-feature.css" />
+{% endblock %}
+
+{% block head %}
+{{ super() }}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Buy Gift Cards with Bitcoin — Blitz Wallet",
+  "description": "Turn Bitcoin into gift cards for everyday brands in seconds inside Blitz Wallet.",
+  "url": "https://blitzwalletapp.com/pages/gift-cards/"
+}
+</script>
+{% endblock %}
+
+{% block body %}
+{% call section("directory", "Spend Bitcoin at thousands of everyday brands.", line="Pick a category, choose an amount, and get your digital gift card code delivered instantly inside your wallet.", recess=true) %}
+  <div>
+    <div class="spend-filters" role="group" aria-label="Filter gift card categories">
+      <button class="cta spend-pill" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="cta spend-pill" type="button" data-filter="dining" aria-pressed="false">Coffee &amp; Dining</button>
+      <button class="cta spend-pill" type="button" data-filter="groceries" aria-pressed="false">Groceries</button>
+      <button class="cta spend-pill" type="button" data-filter="shopping" aria-pressed="false">Shopping</button>
+      <button class="cta spend-pill" type="button" data-filter="travel" aria-pressed="false">Travel &amp; Rides</button>
+    </div>
+    <ul class="cards" style="--cols:4" data-filter-grid>
+      {% for key, label, brands in [
+    ["dining", "Coffee &amp; Dining", [["Starbucks", "starbucks"], ["Dunkin’", "dunkin-donuts"], ["Chipotle", "chipotle"], ["DoorDash", "doordash"]]],
+    ["groceries", "Groceries", [["Instacart", "instacart"], ["Kroger", "kroger"], ["Safeway", "safeway"], ["Publix", "publix"]]],
+    ["shopping", "Shopping", [["Amazon", "amazon_com"], ["Walmart", "walmart"], ["Target", "target"], ["Nike", "nike"]]],
+    ["travel", "Travel &amp; Rides", [["Uber", "uber"], ["Lyft", "lyft"], ["Airbnb", "airbnb"], ["Delta Air Lines", "delta-air-lines"]]]
+      ] %}
+        {% for brand in brands %}
+          <li data-category="{{ key }}" data-rise style="--d:{{ loop.index }}">
+            <article class="card card--art">
+              <div class="card__art">
+                <img src="/src/assets/images/brands/{{ brand[1] }}-usa.webp" alt="" width="360" height="216" loading="lazy" />
+              </div>
+              <div class="card__body">
+                <span class="spend-tag">{{ label | safe }}</span>
+                <h3>{{ brand[0] }}</h3>
+              </div>
+            </article>
+          </li>
+        {% endfor %}
+      {% endfor %}
+    </ul>
+  </div>
+{% endcall %}
+
+{% call section("how", "Three steps.", "Zero friction.", line="No exchange withdrawals, no waiting days for bank transfers.") %}
+  {{ steps(howTo.steps) }}
+{% endcall %}
+
+<script type="module">
+  const buttons = document.querySelectorAll("[data-filter]");
+  const cards = document.querySelectorAll("[data-filter-grid] [data-category]");
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.filter;
+      buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      cards.forEach((card) => {
+        card.hidden = target !== "all" && card.dataset.category !== target;
+      });
+    });
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,30 @@
+/* Blog index: whole card is the post link. */
+@layer sections {
+  .page-hero {
+    padding-bottom: 0; /* same ground as the list below: one gap, not two */
+  }
+  .blog-card {
+    position: relative;
+    height: 100%;
+  }
+  .card h2 {
+    font-size: 1.3125rem;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+  }
+  .blog-card h2 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .blog-card:hover h2 a {
+    text-decoration: underline;
+  }
+  .blog-card__meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: var(--fs-small);
+  }
+}

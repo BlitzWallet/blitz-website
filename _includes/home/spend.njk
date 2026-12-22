@@ -1,0 +1,49 @@
+{#- Section 6: spend it in real life. Two cards side by side: the map of
+    places that take Bitcoin, and gift cards. Markup is the finished state. -#}
+{% from "components/ui.njk" import words %}
+{%- set brands = [
+  ["Amazon", "amazon_com"], ["Starbucks", "starbucks"], ["Walmart", "walmart"],
+  ["Uber", "uber"], ["Target", "target"], ["DoorDash", "doordash"],
+  ["Nike", "nike"], ["Airbnb", "airbnb"], ["Chipotle", "chipotle"]
+] -%}
+<section class="spend-sec" id="spend" aria-labelledby="spend-title" data-inview>
+  <div class="wrap">
+    <header class="spend-sec__head">
+      <h2 class="sec-title" id="spend-title">{{ words("Spend it in real life.") }} <span class="tone">{{ words("Down the street or online.", 5) }}</span></h2>
+      <p class="sec-line" data-rise>Use Bitcoin as money at shops near you, or turn it into gift cards for everyday brands.</p>
+    </header>
+
+    <div class="spend-sec__cards">
+      <article class="spend-card" data-rise style="--d:2">
+        <div class="spend-card__art spend-map" data-play aria-hidden="true">
+          <img class="spend-map__img" src="/src/assets/images/map-light.png" alt="" width="500" height="500" loading="lazy" />
+          <div class="spend-map__card">
+            <span class="spend-map__tile">☕</span>
+            <span class="spend-map__name">Corner Café<small>Coffee · 0.2 mi</small></span>
+            <span class="spend-map__pay"><span class="spend-map__btn">Pay</span><span class="spend-map__paid"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3.5 8.5l3 3 6-7"/></svg>Paid $4.50</span></span>
+          </div>
+        </div>
+        <div class="spend-card__text">
+          <h3>Pay at places near you</h3>
+          <p>Find shops that take Bitcoin on the map in Blitz, then pay in seconds.</p>
+          <a class="text-link" href="/pages/merchants/">Places that take Bitcoin</a>
+        </div>
+      </article>
+
+      <article class="spend-card" data-rise style="--d:3">
+        <div class="spend-card__art spend-cards" data-play>
+          <ul class="spend-cards__grid" aria-label="Gift card brands">
+            {%- for b in brands %}
+            <li style="--i:{{ loop.index0 }}"><img src="/src/assets/images/brands/{{ b[1] }}-usa.webp" alt="{{ b[0] }}" width="360" height="216" loading="lazy" /></li>
+            {%- endfor %}
+          </ul>
+        </div>
+        <div class="spend-card__text">
+          <h3>Buy gift cards</h3>
+          <p>Shop everyday brands with Bitcoin or dollars, right in the app.</p>
+          <a class="text-link" href="/pages/gift-cards/">Gift cards with Bitcoin</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,1612 @@
+---
+title: "Terms of Service | Blitz Wallet"
+description: "Review Blitz Wallet's Terms of Service to understand user responsibilities, including securing wallet credentials, acknowledging inherent risks, and limitations of liability."
+robots: "noindex, follow"
+ogTitle: "Blitz Wallet Terms of Service: User Responsibilities and Limitations"
+ogDescription: "Review Blitz Wallet's Terms of Service to understand user responsibilities, including securing wallet credentials, acknowledging inherent risks, and limitations of liability."
+ogImage: "https://blitzwalletapp.com/public/twitterCard.png"
+headline: "Terms of Usage"
+---
+{% extends "layouts/article.njk" %}
+
+{% block body %}
+      
+
+      <p>Last Updated: <time>Aug 3, 2026</time></p>
+
+      
+        <h2>Key Risks — Please Read First</h2>
+        <p>
+          Blitz Wallet is self-custodial, non-custodial software. Before you use
+          it, understand the following. These points are summarized here and
+          explained in full in the sections below.
+        </p>
+        <ul>
+          <li>
+            <strong>Only you control your funds.</strong> Blitz Wallet cannot
+            move, freeze, recover, or access your funds, and cannot restore a
+            lost recovery phrase. If you lose your recovery phrase, your funds
+            are gone permanently.
+          </li>
+          <li>
+            <strong>Blitz is a "hot wallet."</strong> Your recovery phrase is
+            stored on your device. If your device is lost, stolen, or infected
+            with malware, your funds can be taken and Blitz cannot stop it (see
+            Section 8).
+          </li>
+          <li>
+            <strong>Your seed is briefly transmitted in-memory</strong> to a
+            sandboxed component to run the wallet (see Section 12).
+          </li>
+          <li>
+            <strong>On-chain data is permanent and public</strong> and cannot be
+            deleted by anyone.
+          </li>
+          <li>
+            <strong>The Spark network is in beta;</strong> stablecoins may lose
+            their peg; swaps carry slippage and failure risk.
+          </li>
+          <li>
+            <strong>Store purchases are non-refundable</strong> and third-party
+            services are used entirely at your own risk.
+          </li>
+          <li>
+            <strong>Blitz is not a bank, custodian, or exchange.</strong>
+            It is software that lets you use public networks directly.
+          </li>
+        </ul>
+
+      
+        <h2 id="intro_accept">1. Introduction and Acceptance</h2>
+        <p>
+          These Terms of Use ("Terms") constitute a legally binding agreement
+          between you ("you," "your," or "User") and Blitz Wallet Inc ("Blitz
+          Wallet," "we," "us," or "our"), governing your access to and use of
+          the Blitz Wallet application (the "App").
+        </p>
+        <p>
+          <strong>
+            By installing, accessing, or using the App, you acknowledge that you
+            have read, understood, and agree to be bound by these Terms.</strong
+          >
+          If you do not agree to these Terms, you must immediately discontinue
+          use of the App and uninstall it from your device.
+        </p>
+
+      
+        <h2 id="definitions">2. Definitions</h2>
+        <p>For purposes of these Terms:</p>
+        <ul>
+          <li>
+            "App" means the Blitz Wallet self-custodial Bitcoin and Lightning
+            wallet application.
+          </li>
+          <li>
+            "Brale" means Brale, Inc., the issuer of USDB. Brale's terms are
+            available at https://brale.xyz/legal/terms.
+          </li>
+          <li>
+            "Digital Assets" means Bitcoin, Spark tokens, Supported Stablecoins
+            (USDB, USDC, USDT), and any other cryptocurrency or digital tokens
+            supported by the App.
+          </li>
+          <li>
+            "Flashnet" or "Flashnet Services" means the third-party
+            functionality facilitated by Flashnets Markets, Inc. (a Republic of
+            Panama corporation), which may be accessed through the App to
+            provide swap, liquidity, and yield services. Flashnet's terms are
+            available at https://www.flashnet.xyz/terms-of-service.
+          </li>
+          <li>
+            "Savings Feature" means the functionality within the App that allows
+            Users to hold USDB and earn yield through the Flashnet Protocol,
+            facilitated by Flashnet.
+          </li>
+          <li>
+            "Seed" or "Recovery Phrase" means the cryptographic seed phrase used
+            to generate and restore your wallet.
+          </li>
+          <li>
+            "Spark Network" means the scaling network operated by Lightspark /
+            Spark, as more fully described at https://spark.info/.
+          </li>
+          <li>
+            "Third-Party Services" means external services, applications, or
+            websites that may be accessed through or integrated with the App.
+          </li>
+          <li>
+            "USDB" means the USD-backed stablecoin issued by Brale, Inc. on the
+            Spark Network.
+          </li>
+          <li>
+            "Supported Stablecoins" means the USD-backed stablecoins accessible
+            through the App, currently USDB (issued by Brale, Inc.), USDC
+            (issued by Circle), and USDT (issued by Tether). Each stablecoin is
+            issued and managed by an independent third party subject to its own
+            terms and risks.
+          </li>
+          <li>
+            "Stablecoin Swap" means the conversion between Bitcoin (BTC) and a
+            Supported Stablecoin, or between Supported Stablecoins, facilitated
+            through the Flashnet Protocol on the Spark Network.
+          </li>
+          <li>
+            "Wallet Credentials" means your private keys, recovery phrases, PIN
+            codes, passwords, and other authentication information required to
+            access your wallet.
+          </li>
+          <li>
+            "Processing System" means the secure processing architecture Blitz
+            Wallet uses to handle wallet and payment operations, as described in
+            Section 12.
+          </li>
+          <li>
+            "WebView Component" means the sandboxed JavaScript execution
+            environment used by the Processing System.
+          </li>
+        </ul>
+
+      
+        <h2 id="descrip_services">3. Description of Services</h2>
+        <p>
+          Blitz Wallet provides a self-custodial digital wallet application that
+          enables you to:
+        </p>
+        <ul>
+          <li>
+            Store, send, and receive Bitcoin and other supported Digital Assets
+          </li>
+          <li>Access Lightning Network functionality</li>
+          <li>Utilize Spark network features (currently in beta testing)</li>
+          <li>
+            Hold USDB stablecoin and earn yield through the Savings Feature
+          </li>
+          <li>
+            Swap between BTC and supported stablecoins (USDB, USDC, USDT), or
+            between supported stablecoins, through the Flashnet Protocol
+          </li>
+          <li>Make in-app purchases for certain services</li>
+          <li>
+            Send and receive digital gift cards through third-party providers
+          </li>
+        </ul>
+        <p>
+          Important: The App is provided as open-source software under the
+          Apache 2.0 License (available at
+          <a href="http://www.apache.org/licenses/LICENSE-2.0">
+            http://www.apache.org/licenses/LICENSE-2.0)</a
+          >. Your use of the App as an end user is governed by these Terms. Use,
+          modification, or distribution of the source code is governed by the
+          Apache 2.0 License. Both agreements may apply simultaneously. In any
+          conflict between them as they relate to your end-user use of the App,
+          these Terms control.
+        </p>
+
+      
+        <h2 id="user_eligability">4. User Eligibility and Account Requirements</h2>
+        <p>
+          Age Requirement: You must be at least 18 years of age, or the age of
+          majority in your jurisdiction if higher, to use the App. By using the
+          App you represent and warrant that you meet this age requirement. Use
+          of the App by persons under 18 is strictly prohibited. If you are a
+          parent or guardian and believe a minor has accessed the App, please
+          contact us immediately at support@blitzwalletapp.com.
+        </p>
+        <p>
+          Legal Capacity: You represent and warrant that you have the legal
+          capacity to enter into these Terms and that you are not prohibited
+          from using the App under any applicable laws.
+        </p>
+        <p>
+          Jurisdiction Compliance: You are responsible for determining whether
+          the App is legal in your jurisdiction and for complying with all
+          applicable laws and regulations.
+        </p>
+      
+        <h2 id="self_custodial_resp">5. Self-Custodial Wallet and User Responsibilities</h2>
+        <p>
+          Blitz Wallet is non-custodial software. Blitz Wallet Inc does not
+          hold, custody, control, or have access to your funds, private keys, or
+          recovery phrase at any time, and cannot move, freeze, seize, or
+          recover your funds.
+        </p>
+        <p>
+          Creating a wallet does not create an account with Blitz Wallet.
+          Wallets are generated locally on your device from a seed phrase that
+          only you control. No approval, registration, or identity verification
+          by Blitz Wallet is required or possible.
+        </p>
+        <p>
+          Blitz Wallet does not transmit money or digital assets on your behalf,
+          does not act as an intermediary or counterparty to your transactions,
+          and does not operate the Bitcoin, Lightning, Spark, Liquid, or other
+          public networks. The App is software that enables you to interact
+          directly with these public, permissionless networks and with
+          independent third-party service providers. All transactions are
+          initiated, authorized, and broadcast solely by you.
+        </p>
+        <p>
+          <strong
+            >Blitz Wallet is not a bank, custodian, exchange, or broker and does
+            not provide any of those services.</strong
+          >
+        </p>
+        <h3>5.1 Self-Custodial Nature</h3>
+        <p>The App is self-custodial, meaning:</p>
+        <ul>
+          <li>
+            You retain exclusive control of your Wallet Credentials and Digital
+            Assets
+          </li>
+          <li>Blitz Wallet does not have access to your Wallet Credentials</li>
+          <li>
+            Blitz Wallet cannot recover lost Wallet Credentials or restore
+            access to your funds
+          </li>
+          <li>
+            You are solely responsible for the security and safekeeping of your
+            Wallet Credentials
+          </li>
+        </ul>
+        <h3>5.2 Your Responsibilities</h3>
+        <ul>
+          <li>Securely store your Wallet Credentials in a safe location</li>
+          <li>Never share your Wallet Credentials with anyone</li>
+          <li>
+            Create backups of your recovery phrase and store them securely
+            offline
+          </li>
+          <li>
+            Protect your device with strong passwords, biometric authentication,
+            and up-to-date security software
+          </li>
+          <li>
+            Verify all transaction details carefully before confirming any
+            transaction
+          </li>
+        </ul>
+        <h3>5.3 Consequences of Lost Credentials</h3>
+        <p>
+          <strong>CRITICAL WARNING:</strong> If you lose, forget, or compromise
+          your Wallet Credentials:
+        </p>
+        <ul>
+          <li>
+            Your Digital Assets will be permanently and irretrievably lost
+          </li>
+          <li>
+            Blitz Wallet cannot and will not be able to recover your funds
+          </li>
+          <li>
+            No customer support, legal action, or technical intervention can
+            restore access
+          </li>
+        </ul>
+        <p>
+          By using this App, you acknowledge and accept full responsibility for
+          this risk.
+        </p>
+        <h3>5.4 Recovering Your Funds Without Blitz</h3>
+        <p>
+          Because your funds are controlled solely by your recovery phrase, they
+          do not depend on Blitz Wallet, the Blitz app, or Blitz servers
+          continuing to exist. Your recovery phrase can be imported into other
+          compatible wallets to access and move your funds independently of
+          Blitz Wallet. Blitz Wallet is open-source software (Apache 2.0), so
+          the client can be independently reviewed and built.
+        </p>
+        <h3>5.5 If Blitz Wallet Becomes Unavailable</h3>
+        <p>
+          If Blitz Wallet ever discontinues the App or its services, your funds
+          remain yours and under your control, provided you have securely backed
+          up your recovery phrase. To retain access, back up your recovery
+          phrase and, if needed, restore it in another compatible wallet. For
+          funds held on the Spark network, you may perform a unilateral exit to
+          recover funds without relying on Blitz or Spark operators (see
+          <a
+            href="https://docs.spark.money/wallet/developer-guide/unilateral-exit"
+            target="_blank"
+            >Spark's unilateral exit guide</a
+          >). Blitz servers provide optional conveniences such as profile sync,
+          notifications, and store purchases; they are never required to control
+          or recover your Bitcoin.
+        </p>
+
+      
+        <h2>6. Supported Digital Assets</h2>
+        <h3>6.1 Currently Supported Assets</h3>
+        <p>The App currently supports:</p>
+        <ul>
+          <li>Bitcoin (BTC)</li>
+          <li>Spark tokens</li>
+          <li>
+            USDB, USDC, and USDT (USD-backed stablecoins, each issued by an
+            independent third party)
+          </li>
+        </ul>
+        <h3>6.2 Unsupported Assets</h3>
+        <p>
+          WARNING: Attempting to send, receive, or store digital assets not
+          explicitly supported by the App may result in permanent and
+          irreversible loss of those assets. Blitz Wallet is not responsible for
+          any losses resulting from use of unsupported assets.
+        </p>
+        <h3>6.3 Changes to Supported Assets</h3>
+        <p>
+          We reserve the right to add or remove support for specific Digital
+          Assets at any time. We will provide reasonable notice of such changes
+          when feasible.
+        </p>
+        <h3>6.4 USDB Stablecoin and Savings Feature</h3>
+        <p>
+          The App may offer a savings feature ("Savings Feature") that enables
+          you to hold USDB, a USD-backed stablecoin issued by Brale, Inc.
+          ("Brale"), and earn yield facilitated by Flashnets Markets, Inc.
+          ("Flashnet") through the Flashnet Protocol on the Spark Network. By
+          using the Savings Feature, you acknowledge and agree that:
+        </p>
+        <ul>
+          <li>
+            (a) Third-Party Issuance. USDB is issued and managed by Brale, Inc.
+            and is not a product of Blitz Wallet. Your use of USDB is subject to
+            Brale's Terms of Service available at https://brale.xyz/legal/terms,
+            which you must review and accept independently.
+          </li>
+          <li>
+            (b) Yield via Flashnet. Any yield or earnings generated through the
+            Savings Feature are facilitated by Flashnets Markets, Inc.
+            ("Flashnet"), a Republic of Panama corporation, through its protocol
+            on the Spark Network. Your use of Flashnet's services is subject to
+            Flashnet's Terms of Service at
+            https://www.flashnet.xyz/terms-of-service, which you must review and
+            accept independently.
+          </li>
+          <li>
+            (c) Not a Bank or Financial Institution. Neither Blitz Wallet,
+            Brale, nor Flashnet is a bank, broker, financial advisor, or
+            investment advisor. The Savings Feature does not constitute a
+            deposit account, investment account, or any guaranteed financial
+            product. Yield rates are variable, not guaranteed, and may be zero.
+          </li>
+          <li>
+            (d) No FDIC/SIPC Coverage. USDB and any associated yield are not
+            insured by the FDIC, SIPC, or any government agency.
+          </li>
+          <li>
+            (e) Stablecoin Risks. USDB is designed to maintain parity with the
+            US Dollar, but you acknowledge that stablecoins may lose their peg,
+            become illiquid, or lose value entirely due to market conditions,
+            regulatory action, issuer insolvency, or other factors beyond Blitz
+            Wallet's control.
+          </li>
+          <li>
+            (f) Blitz Wallet's Role. Blitz Wallet acts solely as an interface to
+            access USDB and the Flashnet Protocol. Blitz Wallet does not custody
+            USDB on your behalf, does not control yield rates, and is not a
+            party to any transaction between you and Brale or Flashnet.
+          </li>
+          <li>
+            (g) Regulatory Risk. Stablecoins and yield-generating products may
+            be subject to evolving regulations. You are solely responsible for
+            determining whether use of the Savings Feature is lawful in your
+            jurisdiction.
+          </li>
+        </ul>
+        <h3>6.5 Bitcoin and Stablecoin Swap Services</h3>
+        <p>
+          The App may enable you to swap between Bitcoin (BTC) and supported
+          stablecoins (USDB, USDC, and USDT), or between supported stablecoins,
+          through the Flashnet Protocol, operated by Flashnets Markets, Inc.
+          ("Flashnet"). By using the swap functionality, you acknowledge and
+          agree that:
+        </p>
+        <ul>
+          <li>
+            (a) Facilitated by Flashnet. All swaps are executed through the
+            Flashnet Protocol on the Spark Network. Blitz Wallet does not
+            operate or control the swap mechanism and is not a counterparty to
+            any swap transaction. Your use of the swap functionality is subject
+            to Flashnet's Terms of Service at
+            https://www.flashnet.xyz/terms-of-service.
+          </li>
+          <li>
+            (b) No Guarantee of Execution. Swaps are not guaranteed to execute
+            at any particular price or within any particular time. Swap rates
+            are determined by market conditions and Flashnet's protocol at the
+            time of execution and may differ materially from quoted or expected
+            rates.
+          </li>
+          <li>
+            (c) Slippage and Rate Risk. Quoted swap rates are estimates only.
+            The final executed rate may differ due to price slippage, liquidity
+            conditions, network congestion, or latency between the time you
+            initiate and the time your swap settles. You bear all slippage and
+            rate risk.
+          </li>
+          <li>
+            (d) Transaction Finality. Completed swaps are irreversible. Once a
+            swap transaction is submitted to the Spark Network, Blitz Wallet
+            cannot cancel, reverse, or modify it. You are solely responsible for
+            verifying all swap details — including amounts, direction, the
+            specific assets involved, and destination — before confirming.
+          </li>
+          <li>
+            (e) Fees. Swaps may be subject to fees charged by Flashnet, the
+            Spark Network, or the Lightning Network. These fees are disclosed at
+            the time of the transaction and are your sole responsibility. Fees
+            are non-refundable regardless of the outcome of the swap.
+          </li>
+          <li>
+            (f) Blitz Wallet's Role. Blitz Wallet provides the interface to
+            initiate swaps but does not take custody of funds during the swap
+            process, does not set swap rates, and is not liable for any losses
+            arising from swap execution, failure, or delay.
+          </li>
+          <li>
+            (g) Swap Failure Risk. Swaps may fail due to insufficient liquidity,
+            network congestion, protocol errors, or other conditions outside
+            Blitz Wallet's control. In the event of a failed swap, funds should
+            be returned to your wallet, but Blitz Wallet makes no guarantee of
+            fund recovery in the event of a protocol-level failure.
+          </li>
+          <li>
+            (h) Tax Responsibility. Swapping between BTC and a stablecoin, or
+            between stablecoins, may constitute a taxable event in your
+            jurisdiction. You are solely responsible for determining and
+            fulfilling any applicable tax obligations arising from swap
+            transactions.
+          </li>
+        </ul>
+
+      
+        <h2>7. Security and Device Protection</h2>
+        <h3>7.1 Your Device Security Obligations</h3>
+        <p>You must:</p>
+        <ul>
+          <li>
+            Keep your device's operating system and all software up to date
+          </li>
+          <li>
+            Use strong device authentication (passwords, biometrics, PINs)
+          </li>
+          <li>Install and maintain reputable security software</li>
+          <li>
+            Avoid using the App on compromised, rooted, or jailbroken devices
+          </li>
+          <li>
+            Not access the App on public or unsecured networks without proper
+            VPN protection
+          </li>
+          <li>
+            Be vigilant against phishing attempts, malware, and social
+            engineering attacks
+          </li>
+        </ul>
+        <h3>7.2 Our Security Measures</h3>
+        <p>
+          While we implement industry-standard security measures to protect the
+          App, you acknowledge that:
+        </p>
+        <ul>
+          <li>No security system is completely invulnerable</li>
+          <li>We cannot guarantee absolute security against all threats</li>
+          <li>
+            You assume the risks associated with digital asset storage and
+            transmission
+          </li>
+        </ul>
+
+      
+        <h2>8. Risks and Disclaimers</h2>
+        <h3>8.1 General Risks</h3>
+        <p>
+          By using the App, you acknowledge and accept the following risks:
+        </p>
+        <p>Financial Risks:</p>
+        <ul>
+          <li>Digital Assets are highly volatile and may lose value rapidly</li>
+          <li>Transaction fees may fluctuate significantly</li>
+          <li>You may lose some or all of your investment</li>
+          <li>
+            Supported stablecoins (USDB, USDC, USDT) and any savings yield are
+            not guaranteed. Each stablecoin has a separate third-party issuer;
+            de-pegging, loss of liquidity, or issuer failure may result in
+            partial or total loss of value.
+          </li>
+          <li>
+            Swap transactions between BTC and a stablecoin, or between
+            stablecoins, may execute at rates materially different from quoted
+            prices; slippage, fees, and failed transactions may result in loss
+            of value.
+          </li>
+        </ul>
+        <p>Technical Risks:</p>
+        <ul>
+          <li>Software bugs, errors, or malfunctions may occur</li>
+          <li>Network congestion may delay transactions</li>
+          <li>Blockchain forks or protocol changes may affect your assets</li>
+        </ul>
+        <p>Security Risks:</p>
+        <ul>
+          <li>
+            Your device may be compromised by malware, viruses, or hacking
+          </li>
+          <li>
+            Phishing attacks may trick you into revealing Wallet Credentials
+          </li>
+          <li>Physical theft of your device may result in loss of funds</li>
+        </ul>
+        <p>User Error Risks:</p>
+        <ul>
+          <li>
+            Sending funds to an incorrect address results in permanent loss
+          </li>
+          <li>
+            Forgetting or losing Wallet Credentials results in permanent loss
+          </li>
+          <li>
+            Accidentally deleting the App without proper backups results in
+            permanent loss
+          </li>
+        </ul>
+        <h3>8.2 Spark Network Beta Disclaimer</h3>
+        <p>
+          IMPORTANT NOTICE: The Spark network is currently in beta testing and
+          should be considered experimental.
+        </p>
+        <p>
+          By using Spark network features, you acknowledge and accept that:
+        </p>
+
+        <ul>
+          <li>
+            The Spark network may contain defects, errors, or security
+            vulnerabilities
+          </li>
+          <li>
+            Transactions may fail, be delayed, or produce unexpected results
+          </li>
+          <li>
+            You may experience complete loss of any Digital Assets transmitted
+            via Spark
+          </li>
+          <li>
+            <strong
+              >You should not use the Spark network for critical or high-value
+              transactions</strong
+            >
+          </li>
+          <li>All use of the Spark network is entirely at your own risk</li>
+        </ul>
+        <p>
+          Blitz Wallet disclaims all liability for losses, damages, or other
+          consequences arising from use of the Spark network during its beta
+          phase or thereafter.
+        </p>
+        <h3>8.3 Transaction Risks with Third-Party Providers.</h3>
+        <p>
+          Transactions routed through or executed by third-party providers may
+          be subject to delays, errors, or failures outside Blitz Wallet’s
+          control. You understand and accept these risks, including potential
+          loss of funds and network-level risks associated with blockchain
+          operations. This includes BTC ↔ stablecoin (USDB, USDC, USDT) swaps
+          facilitated through the Flashnet Protocol, which are subject to
+          Flashnet's terms, smart contract risk, liquidity risk, and Spark
+          Network settlement conditions beyond Blitz Wallet's control.
+        </p>
+        <h3>8.4 No Investment Advice</h3>
+        <p>
+          Blitz Wallet does not provide investment, financial, tax, or legal
+          advice. Nothing in the App or these Terms should be construed as a
+          recommendation to buy, sell, or hold any Digital Assets. You should
+          consult with qualified professionals before making financial
+          decisions.
+        </p>
+        <h3>8.5 Disclaimer of Warranties</h3>
+        <p>
+          <strong
+            >THE APP IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES
+            OF ANY KIND, EITHER EXPRESS OR IMPLIED.
+          </strong>
+        </p>
+        <p>
+          To the fullest extent permitted by law, Blitz Wallet disclaims all
+          warranties, including but not limited to:
+        </p>
+        <ul>
+          <li>Merchantability – fitness for a particular purpose</li>
+          <li>
+            Non-infringement – that the App doesn't violate third-party rights
+          </li>
+          <li>Security – that the App is free from vulnerabilities</li>
+          <li>Accuracy – that all information displayed is correct</li>
+          <li>
+            Reliability – that the App will function without interruption or
+            error
+          </li>
+          <li>Performance – that the App will meet your expectations</li>
+        </ul>
+        <p>We do not warrant that:</p>
+        <ul>
+          <li>The App will be uninterrupted, timely, secure, or error-free</li>
+          <li>Any defects will be corrected</li>
+          <li>The App is free from viruses or harmful components</li>
+          <li>Results obtained from the App will be accurate or reliable</li>
+        </ul>
+        <h3>8.6 Hot Wallet and Device-Compromise Risk</h3>
+        <p>
+          Blitz Wallet is a "hot wallet": your recovery phrase (seed) is stored
+          on your mobile device using the device's secure storage (iOS Keychain
+          / Android Keystore via expo-secure-store).
+        </p>
+        <p>
+          App-level authentication (PIN or biometric) is
+          <strong>optional</strong>, and once the App is open it does not
+          require additional authentication to send funds or to display your
+          recovery phrase. As a result, any person or software with access to
+          your unlocked device may be able to view your recovery phrase and
+          irreversibly transfer your funds, including through:
+        </p>
+        <ul>
+          <li>Theft, loss, or unauthorized physical access to your device</li>
+          <li>Malware, spyware, or remote compromise of your device</li>
+          <li>
+            Inspection of device memory (the seed is held in the App's memory
+            while running)
+          </li>
+          <li>A device backup that contains your seed (see below)</li>
+        </ul>
+        <p>
+          <strong>Device backups:</strong> On Android, the seed is stored
+          on-device only and is never included in any backup. On iOS, current
+          versions of the App exclude the seed from iCloud backups; however, if
+          your device backups were configured before this change, an existing
+          iCloud backup may still contain your seed. If you may be affected,
+          consider moving your funds to a newly generated wallet.
+        </p>
+        <p>
+          Blitz Wallet cannot detect, prevent, reverse, or recover from any such
+          compromise.
+          <strong
+            >We strongly recommend enabling PIN or biometric protection, keeping
+            your device secure and updated, and using a dedicated cold-storage
+            or hardware wallet for large or long-term holdings.</strong
+          >
+        </p>
+
+      
+        <h2>9. Third-Party Services and Integrations</h2>
+        <h3>9.1 Third-Party Services</h3>
+        <p>
+          The App may integrate with third-party providers such as those below
+          to facilitate certain functionality. Blitz Wallet does not control the
+          performance, security, availability, or data practices of these
+          services. Your access and use of such third-party functionality is
+          also subject to the terms and privacy policies of those providers.
+          Blitz Wallet disclaims liability for losses, errors, or interruptions
+          caused by third-party services:
+        </p>
+        <ul>
+          <li>Lightning Network nodes and channels</li>
+          <li>Gift Card providers</li>
+          <li>VPN providers</li>
+          <li>SMS providers</li>
+          <li>Network Swap providers</li>
+          <li>Generative AI applications</li>
+          <li>Blitz Contact Profiles</li>
+          <li>USDB stablecoin issuer (Brale, Inc.)</li>
+          <li>
+            Savings yield and swap provider (Flashnets Markets, Inc.) — terms
+            at
+            <a href="https://www.flashnet.xyz/terms-of-service"
+              >https://www.flashnet.xyz/terms-of-service</a
+            >
+          </li>
+        </ul>
+        <h3>9.2 Your Acknowledgment</h3>
+        <p>You acknowledge and agree that:</p>
+        <ul>
+          <li>
+            Third-Party Services are operated independently by third parties
+          </li>
+          <li>
+            Each Third-Party Service has its own terms, conditions, and privacy
+            policies
+          </li>
+          <li>
+            Blitz Wallet does not control, endorse, or assume responsibility for
+            Third-Party Services
+          </li>
+          <li>
+            <strong>All use of Third-Party Services is at your own risk</strong>
+          </li>
+          <li>
+            Blitz Wallet is not liable for any losses, damages, or disputes
+            arising from Third-Party Services
+          </li>
+        </ul>
+        <h3>9.3 Your Responsibility</h3>
+        <p>You are responsible for:</p>
+        <ul>
+          <li>
+            Reviewing the terms and privacy policies of any Third-Party Services
+            you use
+          </li>
+          <li>Complying with the requirements of Third-Party Services</li>
+          <li>Any fees charged by Third-Party Services</li>
+          <li>Any disputes with Third-Party Service providers</li>
+        </ul>
+
+      
+        <h2>10. Store Purchases and Data Storage</h2>
+        <h3>10.1 In-App Purchases</h3>
+        <p>The App may offer in-app purchases, including:</p>
+        <ul>
+          <li>Credits for third-party chat applications</li>
+          <li>VPN configuration files</li>
+          <li>Anonymous SMS sending</li>
+          <li>Receiving SMS codes</li>
+          <li>Gift Cards</li>
+          <li>Other digital services or features</li>
+        </ul>
+        <h3>10.2 Data Storage</h3>
+        <p>
+          To improve user experience, we encrypt and store certain data in our
+          database, including:
+        </p>
+        <ul>
+          <li>Purchased credits and balances</li>
+          <li>VPN configuration files</li>
+          <li>Previously sent and received SMS messages</li>
+          <li>Gift cards</li>
+        </ul>
+        <h3>10.3 Non-Refundable Purchases</h3>
+        <p>
+          <strong
+            >IMPORTANT: ALL STORE PURCHASES ARE STRICTLY NON-REFUNDABLE.</strong
+          >
+        </p>
+        <p>You acknowledge and agree that:</p>
+
+        <ul>
+          <li>All purchases are final and cannot be refunded for any reason</li>
+          <li>
+            This includes situations where credits, balances, or configuration
+            files are lost, deleted, corrupted, or become unavailable
+          </li>
+          <li>
+            Blitz Wallet is not liable for data loss due to corruption, system
+            failure, security incidents, or any other cause
+          </li>
+          <li>
+            Credits and configuration files stored in our systems are not
+            guaranteed to be recoverable
+          </li>
+          <li>
+            We do not guarantee long-term storage or availability of
+            store-related data
+          </li>
+        </ul>
+        <h3>10.4 Your Responsibility</h3>
+        <p>You are solely responsible for:</p>
+        <ul>
+          <li>Using purchased services promptly</li>
+          <li>
+            Maintaining backups of important configuration data when possible
+          </li>
+          <li>
+            Understanding that purchased items may expire or become unavailable
+          </li>
+        </ul>
+        <p>
+          <strong
+            >If you do not agree to these non-refundable terms, do not make any
+            purchases through the App.
+          </strong>
+        </p>
+
+      
+        <h2>11. Gift Card Feature</h2>
+        <h3>11.1 Gift Card Service</h3>
+        <p>
+          The App may allow you to send or receive digital gift cards. You
+          acknowledge that:
+        </p>
+        <ul>
+          <li>Gift cards are issued and fulfilled by third-party providers</li>
+          <li>
+            Blitz Wallet acts solely as a reseller and does not issue, warrant,
+            or guarantee gift cards
+          </li>
+          <li>
+            Gift card claim codes are handled and displayed to our systems
+            during transfers
+          </li>
+        </ul>
+        <h3>11.2 Security Risk Acknowledgment</h3>
+
+        <p>
+          <strong>IMPORTANT SECURITY NOTICE:</strong>
+        </p>
+        <p>
+          While we employ reasonable security measures, in the event of a
+          compromise of Blitz Wallet's reseller accounts or related systems,
+          gift card claim codes could potentially be exposed to unauthorized
+          parties.
+        </p>
+        <p>
+          <strong
+            >By using the gift card feature, you expressly acknowledge and
+            accept this risk.</strong
+          >
+        </p>
+        <h3>11.3 Limitation of Liability for Gift Cards</h3>
+        <p>
+          Blitz Wallet is not liable for any losses, disputes, or damages
+          related to gift cards, including:
+        </p>
+        <ul>
+          <li>Unauthorized redemption of gift card codes</li>
+          <li>Third-party provider breaches or failures</li>
+          <li>User error in transmitting gift card codes</li>
+          <li>Expired or invalid gift cards</li>
+          <li>Disputes with gift card issuers</li>
+        </ul>
+
+      
+        <h2>12. WebView Processing System</h2>
+        <h3>12.1 System Overview</h3>
+        <p>
+          The App utilizes a proprietary secure Processing System that operates
+          through a sandboxed WebView Component to handle computationally
+          intensive wallet operations without impacting application performance.
+        </p>
+        <h3>12.2 Seed Transmission</h3>
+        <p><strong>Critical Technical Disclosure: </strong></p>
+        <p>
+          To initialize your wallet, the App must perform a
+          <strong> one-time, in-memory transmission</strong> of your Seed from
+          your device's secure storage into the WebView Component during each
+          wallet session. This transmission is necessary to enable wallet
+          functionality including:
+        </p>
+        <ul>
+          <li>Sending and receiving payments</li>
+          <li>Getting wallet balance</li>
+          <li>Getting wallet transactions</li>
+          <li>Other wallet actions</li>
+        </ul>
+        <h3>12.3 Security Safeguards</h3>
+        <p>
+          We implement multiple security measures to protect the Processing
+          System, including:
+        </p>
+        <p><strong>Cryptographic Protections:</strong></p>
+        <ul>
+          <li>
+            Hash verification of the WebView bundle before execution to ensure
+            file integrity
+          </li>
+          <li>
+            Session-specific keypair generation with random nonces for mutual
+            authentication
+          </li>
+          <li>
+            Encrypted message passing using ephemeral keys unique to each
+            session
+          </li>
+          <li>
+            Replay and duplication protection through sequential identifiers and
+            timestamps
+          </li>
+        </ul>
+        <p><strong>Isolation Measures:</strong></p>
+        <ul>
+          <li>
+            Restrictive Content Security Policy (CSP) to mitigate script
+            injection and cross-site scripting
+          </li>
+          <li>WebView execution in an isolated, incognito context</li>
+          <li>
+            Debugging, file system access, caching, and third-party network
+            requests disabled
+          </li>
+        </ul>
+        <h3>12.4 Acknowledgment of Inherent Risks</h3>
+        <p>
+          <strong
+            >BY USING THE APP, YOU EXPRESSLY ACKNOWLEDGE AND AGREE:
+          </strong>
+        </p>
+        <ul>
+          <li>
+            You understand that the Processing System requires controlled,
+            in-memory transfer of your Seed to the WebView Component
+          </li>
+          <li>
+            <strong
+              >Despite all reasonable security precautions, no system is
+              entirely immune to compromise</strong
+            >
+          </li>
+          <li>
+            There remains an unavoidable residual risk that your Seed, wallet
+            data, or transaction information could be compromised due to:
+          </li>
+          <ul>
+            <li>Device-level compromise or malware</li>
+            <li>Operating system vulnerabilities</li>
+            <li>Zero-day exploits or other advanced threats</li>
+            <li>Physical access to your device by unauthorized parties</li>
+            <li>Other factors beyond Blitz Wallet's control</li>
+          </ul>
+          <li>You are solely responsible for:</li>
+          <ul>
+            <li>
+              Maintaining the physical and digital security of your device
+            </li>
+            <li>
+              Enabling system security updates, strong authentication, and
+              encryption
+            </li>
+            <li>Preventing unauthorized access by third parties</li>
+            <li>Regular backups of your recovery phrase</li>
+          </ul>
+          <li>You acknowledge that:</li>
+          <ul>
+            <li>
+              Blitz Wallet cannot recover your Seed if it is lost, corrupted, or
+              compromised
+            </li>
+            <li>
+              Any compromise of your Seed may result in total loss of your
+              Digital Assets
+            </li>
+            <li>
+              You assume all risks associated with use of the Processing System
+            </li>
+          </ul>
+        </ul>
+        <h3>12.5 WebView System Warranties Disclaimer</h3>
+        <p>
+          <strong
+            >THE PROCESSING SYSTEM AND WEBVIEW COMPONENT ARE PROVIDED "AS IS"
+            AND "AS AVAILABLE" WITHOUT ANY WARRANTIES.
+          </strong>
+        </p>
+        <p>
+          We make no representation or warranty that the Processing System or
+          WebView Component will be:
+        </p>
+        <ul>
+          <li>Error-free or uninterrupted</li>
+          <li>Completely secure or immune from unauthorized access</li>
+          <li>Free from vulnerabilities or defects</li>
+        </ul>
+        <p>
+          <strong
+            >If you do not accept these risks, you must immediately cease using
+            the App.</strong
+          >
+        </p>
+
+      
+        <h2>13. Privacy and Data Protection</h2>
+        <p>
+          Your use of the App is subject to our Privacy Policy, which is
+          incorporated into these Terms by reference. The Privacy Policy
+          describes how we collect, use, disclose, and protect your information.
+          By using the App, you consent to the data practices described in our
+          Privacy Policy.
+        </p>
+        <p>
+          Our Privacy Policy is available at:
+          <a href="https://blitzwalletapp.com/pages/privacyPolicy/"
+            >https://blitzwalletapp.com/pages/privacyPolicy/</a
+          >
+        </p>
+        <p>
+          If there is any conflict between these Terms and the Privacy Policy
+          regarding privacy matters, the Privacy Policy controls. We encourage
+          you to review the Privacy Policy carefully before using the App.
+        </p>
+
+      
+        <h2>14. Sanctions, Geographic Restrictions, and AML Compliance</h2>
+        <h3>14.1 Compliance with Laws</h3>
+        <p>You agree to:</p>
+        <ul>
+          <li>
+            Comply with all applicable federal, state, local, and international
+            laws and regulations
+          </li>
+          <li>
+            Ensure that your use of Digital Assets complies with tax,
+            securities, and financial regulations in your jurisdiction
+          </li>
+          <li>
+            Obtain any licenses or registrations required in your jurisdiction
+          </li>
+        </ul>
+        <h3>14.2 Prohibited Activities</h3>
+        <p>You agree NOT to:</p>
+        <ul>
+          <li>
+            Use the App for any illegal purposes, including money laundering,
+            terrorist financing, or sanctions violations
+          </li>
+          <li>Engage in fraudulent transactions or schemes</li>
+          <li>
+            Attempt to hack, reverse engineer, or compromise the App's security
+            (except for responsible security research conducted in good faith)
+          </li>
+          <li>Transmit viruses, malware, or harmful code</li>
+          <li>Interfere with other users' access to the App</li>
+          <li>Use the App to harass, abuse, or harm others</li>
+          <li>Impersonate any person or entity</li>
+          <li>
+            Violate any third party's intellectual property or privacy rights
+          </li>
+        </ul>
+
+        <h3>14.3 Prohibited Jurisdictions</h3>
+        <p>
+          The App is not available to residents, nationals, or agents of
+          countries or regions subject to comprehensive sanctions by the United
+          States, the United Nations Security Council, the European Union, or
+          the United Kingdom, including but not limited to Cuba, Iran, North
+          Korea, Syria, Belarus, Russia, and the Crimea, Luhansk, Donetsk,
+          Zaporizhzhia, and Kherson regions of Ukraine (collectively,
+          "Restricted Territories"). By using the App, you represent and warrant
+          that you are not located in, incorporated in, or a resident of any
+          Restricted Territory.
+        </p>
+
+        <h3>14.4 Sanctions Compliance</h3>
+        <p>You represent and warrant that you are not:</p>
+        <ul>
+          <li>
+            Listed on any U.S. government list of prohibited or restricted
+            parties, including the U.S. Treasury Department's Office of Foreign
+            Assets Control (OFAC) Specially Designated Nationals (SDN) list
+          </li>
+          <li>
+            Listed on any equivalent sanctions list maintained by the United
+            Nations, European Union, or United Kingdom
+          </li>
+          <li>
+            Acting on behalf of any person or entity subject to such sanctions
+          </li>
+        </ul>
+
+        <h3>14.5 AML Compliance</h3>
+        <p>
+          You agree to use the App only for lawful purposes and in compliance
+          with all applicable anti-money laundering (AML), counter-terrorism
+          financing (CTF), and know-your-customer (KYC) laws and regulations.
+        </p>
+
+        <h3>14.6 Consequences of Violations</h3>
+        <p>Violations of these obligations may result in:</p>
+        <ul>
+          <li>Immediate termination of your access to the App</li>
+          <li>Legal action and cooperation with law enforcement</li>
+          <li>Liability for damages caused by your violations</li>
+        </ul>
+
+      
+        <h2>15. Indemnification</h2>
+        <p>
+          You agree to indemnify, defend, and hold harmless Blitz Wallet, its
+          affiliates, officers, directors, employees, agents, licensors, and
+          contractors from and against any and all claims, liabilities, damages,
+          losses, costs, expenses, or fees (including reasonable attorneys'
+          fees) arising from or relating to:
+        </p>
+
+        <ul>
+          <li>Your use or misuse of the App</li>
+          <li>Your violation of these Terms</li>
+          <li>Your violation of any applicable laws or regulations</li>
+          <li>Your violation of any third-party rights</li>
+          <li>Any disputes between you and third parties</li>
+          <li>Your negligence or willful misconduct</li>
+        </ul>
+        <p>
+          This indemnification obligation survives termination of these Terms.
+        </p>
+
+      
+        <h2>16. Limitation of Liability</h2>
+        <h3><strong>16.1 Types of Damages Excluded</strong></h3>
+        <p>
+          <strong
+            >TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, BLITZ WALLET,
+            ITS AFFILIATES, DEVELOPERS, OFFICERS, DIRECTORS, EMPLOYEES,
+            CONTRACTORS, AND LICENSORS SHALL NOT BE LIABLE FOR:</strong
+          >
+        </p>
+        <p>
+          <strong
+            >Indirect, Incidental, or Consequential Damages, including but not
+            limited to:</strong
+          >
+        </p>
+        <ul>
+          <li>Loss of Digital Assets or funds</li>
+          <li>Loss of profits, revenue, or business opportunities</li>
+          <li>Loss of data or information</li>
+          <li>Loss of goodwill or reputation</li>
+          <li>Device damage or malfunction</li>
+          <li>Data breaches or unauthorized access</li>
+          <li>System failures or downtime</li>
+          <li>Losses from stablecoin de-pegging</li>
+          <li>Yield rate changes</li>
+          <li>Brale/Flashnet service failures</li>
+          <li>Any other intangible losses</li>
+        </ul>
+        <p>
+          Even if Blitz Wallet has been advised of the possibility of such
+          damages.
+        </p>
+        <h3>16.2 Specific Excluded Liabilities</h3>
+        <p>
+          Blitz Wallet is not liable for losses resulting from:
+        </p>
+        <ul>
+          <li>User error, including:</li>
+          <ul>
+            <li>Loss or theft of Wallet Credentials</li>
+            <li>Sending funds to incorrect addresses</li>
+            <li>Failure to backup recovery phrases</li>
+            <li>Accidental deletion of the App</li>
+          </ul>
+          <li>Security issues, including:</li>
+          <ul>
+            <li>Unauthorized access to your device or App</li>
+            <li>Malware, viruses, or hacking</li>
+            <li>Phishing or social engineering attacks</li>
+            <li>Compromise of the Processing System or WebView Component</li>
+          </ul>
+          <li>Technical issues, including:</li>
+          <ul>
+            <li>Software bugs, errors, or malfunctions</li>
+            <li>Network failures or congestion</li>
+            <li>Third-Party Service failures</li>
+            <li>Blockchain forks or protocol changes</li>
+          </ul>
+          <li>Market factors, including:</li>
+          <ul>
+            <li>Volatility of Digital Assets</li>
+            <li>Changes in transaction fees</li>
+            <li>Regulatory changes affecting Digital Assets</li>
+          </ul>
+          <li>Any other events beyond our reasonable control</li>
+        </ul>
+        <h3>16.3 Maximum Liability Cap</h3>
+        <p>
+          <strong
+            >IN NO EVENT SHALL BLITZ WALLET'S TOTAL AGGREGATE LIABILITY TO YOU
+            FOR ALL CLAIMS ARISING UNDER OR RELATED TO THESE TERMS EXCEED THE
+            GREATER OF:
+          </strong>
+        </p>
+        <p>
+          <strong
+            >(A) THE AMOUNT YOU PAID TO BLITZ WALLET FOR THE APP IN THE 12
+            MONTHS PRECEDING THE CLAIM; OR
+          </strong>
+        </p>
+        <p>
+          <strong>(B) ONE HUNDRED DOLLARS ($100 USD) </strong>
+        </p>
+        <h3>16.4 Jurisdictional Limitations</h3>
+        <p>
+          Some jurisdictions do not allow the exclusion or limitation of certain
+          warranties or liabilities. In such jurisdictions, our liability will
+          be limited to the maximum extent permitted by law.
+        </p>
+        <h3>16.5 Assumption of Risk and Release</h3>
+        <p>
+          By using the App, you knowingly and voluntarily assume all risks
+          associated with:
+        </p>
+        <ul>
+          <li>Storage and management of Digital Assets</li>
+          <li>Use of self-custodial wallet technology</li>
+          <li>
+            Transfer and handling of your Seed within the Processing System
+          </li>
+          <li>All other aspects of the App's functionality</li>
+        </ul>
+        <p>
+          You hereby release and discharge Blitz Wallet and its affiliates from
+          any and all claims, demands, liabilities, losses, damages, or causes
+          of action (whether known or unknown, suspected or unsuspected) arising
+          from or relating to:
+        </p>
+        <ul>
+          <li>Any compromise or loss of your Seed or wallet data</li>
+          <li>Any loss of Digital Assets</li>
+          <li>Any use of or reliance upon the App</li>
+        </ul>
+
+      
+        <h2>17. Dispute Resolution and Governing Law</h2>
+        <h3>17.1 Governing Law</h3>
+        <p>
+          These Terms shall be governed by and construed in accordance with the
+          laws of the State of Michigan and applicable federal laws of the
+          United States, without regard to conflict of law principles.
+        </p>
+        <h3>17.2 Agreement to Arbitrate</h3>
+        <p>
+          <strong>
+            PLEASE READ THIS SECTION CAREFULLY. IT AFFECTS YOUR LEGAL RIGHTS,
+            INCLUDING YOUR RIGHT TO FILE A LAWSUIT IN COURT.
+          </strong>
+        </p>
+        <p>
+          You and Blitz Wallet agree that any dispute, claim, or controversy
+          arising out of or relating to these Terms, the App, or your use of the
+          App (collectively, "Disputes") shall be resolved through binding
+          individual arbitration rather than in court, except as specified in
+          Section 17.7.
+        </p>
+
+        <h3>17.3 Informal Dispute Resolution Requirement</h3>
+        <p>
+          Before initiating arbitration, you agree to first contact us to
+          attempt to resolve the Dispute informally.
+        </p>
+        <p><strong>Process:</strong></p>
+        <ol>
+          <li>
+            Send a written description of the Dispute to:
+            blake@blitzwalletapp.com
+          </li>
+          <li>
+            Include your name, contact information, and a detailed description
+            of the problem
+          </li>
+          <li>Include your proposed resolution</li>
+          <li>Allow us 90 days to investigate and respond</li>
+        </ol>
+        <p>
+          We will attempt in good faith to resolve the Dispute informally. If we
+          cannot resolve the Dispute within 90 days, either party may initiate
+          arbitration.
+        </p>
+        <p>
+          <strong
+            >This informal dispute resolution is a prerequisite to arbitration
+            and must be completed before arbitration can begin.</strong
+          >
+        </p>
+        <h3>17.4 Arbitration Rules and Procedures</h3>
+        <p>
+          If informal resolution fails, the Dispute shall be resolved by binding
+          arbitration administered by the American Arbitration Association (AAA)
+          under its Consumer Arbitration Rules (the "AAA Rules"), as modified by
+          these Terms.
+        </p>
+        <p>Key Terms:</p>
+        <ul>
+          <li>
+            Arbitrator: One neutral arbitrator selected according to AAA Rules
+          </li>
+          <li>
+            Location: Arbitration shall take place in Michigan or, at your
+            option, via telephone, video conference, or other remote electronic
+            means
+          </li>
+          <li>
+            Rules: AAA Consumer Arbitration Rules available at
+            <a href="https://www.adr.org/">www.adr.org</a>
+          </li>
+          <li>
+            Governing Law: The Federal Arbitration Act (9 U.S.C. § 1 et seq.)
+            governs the interpretation and enforcement of this arbitration
+            provision
+          </li>
+        </ul>
+        <h3>17.5 Arbitration Costs</h3>
+        <ul>
+          <li>
+            AAA Rules govern payment of filing, administration, and arbitrator
+            fees
+          </li>
+          <li>
+            Each party pays its own attorneys' fees unless awarded by the
+            arbitrator
+          </li>
+        </ul>
+        <h3>17.6 Class Action Waiver</h3>
+        <p>
+          <strong
+            >YOU AND BLITZ WALLET AGREE THAT DISPUTES MUST BE BROUGHT ON AN
+            INDIVIDUAL BASIS ONLY, AND NOT AS A PLAINTIFF OR CLASS MEMBER IN ANY
+            PURPORTED CLASS, CONSOLIDATED, OR REPRESENTATIVE PROCEEDING.</strong
+          >
+        </p>
+        <p>
+          Unless both you and Blitz Wallet agree otherwise in writing:
+        </p>
+        <ul>
+          <li>No class arbitrations or class actions are permitted</li>
+          <li>
+            No consolidation of individual arbitrations without consent of all
+            parties
+          </li>
+          <li>No representative actions on behalf of others</li>
+          <li>
+            The arbitrator may award relief only in favor of the individual
+            party seeking relief and only to the extent necessary to provide
+            relief warranted by that party's individual claim
+          </li>
+        </ul>
+        <h3>17.7 Exceptions to Arbitration</h3>
+        <p>
+          The following Disputes are not subject to arbitration and may be
+          brought in court:
+        </p>
+        <ul>
+          <li>
+            Intellectual property claims: Claims of intellectual property
+            infringement or misappropriation
+          </li>
+          <li>
+            Injunctive relief: Requests for injunctive or equitable relief to
+            prevent unauthorized use or abuse of the App
+          </li>
+          <li>
+            Emergency security issues: Claims involving immediate threats to the
+            security or integrity of the App
+          </li>
+        </ul>
+        <h3>17.8 Opt-Out Right</h3>
+        <p>
+          <strong
+            >You have the right to opt out of this arbitration
+            agreement.</strong
+          >
+        </p>
+        <p>
+          To opt out, you must send written notice to us within 30 days of first
+          accepting these Terms:
+        </p>
+        <p>Opt-Out Notice Must Include:</p>
+        <ul>
+          <li>Your full name</li>
+          <li>Email address</li>
+          <li>Statement: "I opt out of the arbitration agreement"</li>
+          <li>Your signature (electronic signature acceptable)</li>
+        </ul>
+        <p>Send to: blake@blitzwalletapp.com</p>
+        <p>If you opt out:</p>
+        <ul>
+          <li>You retain your right to pursue Disputes in court</li>
+          <li>Blitz Wallet will not take any adverse action against you</li>
+          <li>All other Terms remain in full effect</li>
+          <li>
+            This is your only opportunity to opt out; you cannot opt out at a
+            later date
+          </li>
+        </ul>
+        <h3>17.9 Jurisdiction and Venue (If Arbitration Does Not Apply)</h3>
+        <p>
+          If the arbitration agreement is invalid, unenforceable, waived, or
+          does not apply to a particular Dispute, or if you validly opt out, you
+          agree that any judicial proceeding shall be brought exclusively in the
+          state or federal courts located in Oakland County, Michigan, and you
+          consent to the personal jurisdiction of these courts.
+        </p>
+        <h3>17.10 Jury Trial Waiver</h3>
+        <p>
+          <strong
+            >TO THE MAXIMUM EXTENT PERMITTED BY LAW, YOU AND BLITZ WALLET WAIVE
+            ANY RIGHT TO A JURY TRIAL for any Dispute, whether in arbitration or
+            in court.</strong
+          >
+        </p>
+        <h3>17.11 Time Limitation for Claims</h3>
+        <p>
+          You agree that any claim or cause of action arising out of or related
+          to these Terms or the App must be filed within SIX (6) MONTHS after
+          such claim or cause of action arose, or it will be permanently barred.
+        </p>
+        <p>
+          This six-month period begins when you knew or reasonably should have
+          known of the facts giving rise to the claim.
+        </p>
+        <h3>17.12 Severability of Dispute Resolution Terms</h3>
+        <p>
+          If any portion of this Section 17 is found to be invalid or
+          unenforceable, the remainder shall continue in full effect, except:
+        </p>
+        <ul>
+          <li>
+            If the Class Action Waiver (Section 17.6) is found unenforceable,
+            the entire arbitration agreement (Sections 17.2-17.6) becomes void
+          </li>
+          <li>
+            If the arbitration agreement is found invalid, the Jury Trial Waiver
+            and Time Limitation provisions remain enforceable
+          </li>
+        </ul>
+        <h3>17.13 Changes to Arbitration Terms</h3>
+        <p>
+          Notwithstanding Section 18 (Modifications to Terms), if Blitz Wallet
+          makes any material changes to this arbitration agreement (other than a
+          change to the contact information), you may reject the change by
+          sending written notice within 30 days of the change to 230 W Maple
+          Road, Troy, MI 48084. Your rejection means you will arbitrate under
+          the version of the arbitration agreement that existed when you first
+          accepted these Terms (or, if applicable, the version you most recently
+          accepted).
+        </p>
+
+      
+        <h2>18. Modifications to Terms</h2>
+        <h3>18.1 Right to Modify</h3>
+        <p>
+          Blitz Wallet reserves the right to modify, amend, or update these
+          Terms at any time in our sole discretion. When we make changes, we
+          will:
+        </p>
+        <ul>
+          <li>Post the updated Terms on our website and/or within the App</li>
+          <li>Update the "Last Updated" date at the top of these Terms</li>
+        </ul>
+        <h3>18.2 Your Acceptance of Changes</h3>
+        <p>
+          <strong>
+            Your continued use of the App after changes are posted constitutes
+            your acceptance of the modified Terms.
+          </strong>
+        </p>
+        <p>If you do not agree to any changes, you must:</p>
+        <ul>
+          <li>Stop using the App immediately</li>
+          <li>
+            Transfer any Digital Assets to another wallet before discontinuing
+            use
+          </li>
+          <li>Uninstall the App from your device</li>
+        </ul>
+        <h3>18.3 Checking for Updates</h3>
+        <p>
+          You are responsible for regularly reviewing these Terms. We recommend
+          checking our website periodically for updates.
+        </p>
+
+      
+        <h2>19. Termination</h2>
+        <h3>19.1 Termination by You</h3>
+        <p>You may stop using the App at any time by:</p>
+        <ul>
+          <li>Uninstalling the App from your device</li>
+          <li>
+            Transferring your Digital Assets to another wallet before
+            uninstalling
+          </li>
+          <li>Discontinuing all use of Blitz Wallet services</li>
+        </ul>
+        <p><strong>WARNING:</strong> Before terminating your use:</p>
+        <ul>
+          <li>Ensure you have securely recorded your recovery phrase</li>
+          <li>Transfer all Digital Assets to another wallet</li>
+          <li>Backup any important data or configuration files</li>
+          <li>
+            Understand that uninstalling without proper backups will result in
+            permanent loss of funds
+          </li>
+        </ul>
+        <h3>19.2 Termination by Us</h3>
+        <p>
+          We reserve the right to suspend or terminate your access to the App at
+          any time, with or without notice, for any reason, including:
+        </p>
+        <ul>
+          <li>Violation of these Terms</li>
+          <li>Fraudulent, illegal, or harmful conduct</li>
+          <li>Threats to the security or integrity of the App</li>
+          <li>Court orders or legal requirements</li>
+          <li>Discontinuation of the App or certain features</li>
+        </ul>
+        <h3>19.3 Effect of Termination</h3>
+        <p>Upon termination:</p>
+        <ul>
+          <li>Your license to use the App immediately ends</li>
+          <li>You must cease all use of the App</li>
+          <li>
+            Provisions of these Terms that by their nature should survive
+            termination shall survive, including: ownership provisions, warranty
+            disclaimers, indemnification, limitations of liability, and dispute
+            resolution provisions
+          </li>
+        </ul>
+        <p>
+          IMPORTANT: Because the App is self-custodial, termination does not
+          affect your control over Digital Assets, provided you have properly
+          secured your Wallet Credentials. However, you will no longer be able
+          to access your funds through the Blitz Wallet App.
+        </p>
+
+      
+        <h2>20. General Provisions</h2>
+        <h3>20.1 Entire Agreement</h3>
+        <p>
+          These Terms, together with our Privacy Policy, constitute the entire
+          agreement between you and Blitz Wallet regarding the App and supersede
+          all prior agreements, understandings, and communications.
+        </p>
+        <h3>20.2 Severability</h3>
+        <p>
+          If any provision of these Terms is found to be invalid, illegal, or
+          unenforceable, the remaining provisions shall continue in full force
+          and effect. The invalid provision shall be modified to the minimum
+          extent necessary to make it valid and enforceable.
+        </p>
+        <h3>20.3 Waiver</h3>
+        <p>
+          Our failure to enforce any right or provision of these Terms does not
+          constitute a waiver of that right or provision. Any waiver must be in
+          writing and signed by an authorized representative of Blitz Wallet.
+        </p>
+        <h3>20.4 Assignment</h3>
+        <p>
+          You may not assign, transfer, or delegate these Terms or your rights
+          and obligations without our prior written consent. We may assign these
+          Terms without restriction. Any attempted assignment in violation of
+          this section is void.
+        </p>
+        <h3>20.5 No Partnership</h3>
+        <p>
+          Nothing in these Terms creates a partnership, joint venture, agency,
+          or employment relationship between you and Blitz Wallet.
+        </p>
+        <h3>20.6 Force Majeure</h3>
+        <p>
+          Blitz Wallet is not liable for any failure or delay in performance due
+          to circumstances beyond our reasonable control, including acts of God,
+          natural disasters, war, terrorism, labor disputes, government actions,
+          or internet/network failures.
+        </p>
+        <h3>20.7 Export Controls</h3>
+        <p>
+          You agree to comply with all applicable export and import laws and
+          regulations. You represent that you are not located in, and will not
+          use the App in, any country subject to U.S. embargo or designated as a
+          "terrorist supporting" country, and that you are not on any U.S.
+          government list of prohibited or restricted parties.
+        </p>
+        <h3>20.8 Notices</h3>
+        <p>
+          Notices to you may be made via posting on our website. Notices to us
+          should be sent to the contact information provided in Section 21.
+        </p>
+        <h3>20.9 Language</h3>
+        <p>
+          These Terms are prepared in English, and the English version shall
+          prevail in the event of any conflict with translations.
+        </p>
+      
+        <h2>21. Contact Information</h2>
+        <p>
+          If you have any questions, concerns, or complaints about these Terms
+          or the App, please contact us:
+        </p>
+        <p>
+          <strong>Blitz Wallet Inc</strong>
+        </p>
+        <p>Email: support@blitzwalletapp.com</p>
+        <p>Website Contact Form</p>
+        <p>Mailing Address: 230 W Maple Road Troy, MI 48084</p>
+        <p>
+          For security reports or vulnerability disclosures, please use:
+          security@blitzwalletapp.com
+        </p>
+        <p>We aim to respond to all inquiries within 7-14 business days</p>
+    
+{% endblock %}

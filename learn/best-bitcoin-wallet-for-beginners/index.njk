@@ -1,0 +1,81 @@
+---
+title: "Best Bitcoin Wallet for Beginners (2026) - Simple & Free"
+description: "New to Bitcoin? Compare the best Bitcoin wallets for beginners: Blitz, Coinbase, Cash App, and Muun. See who holds your keys, what you pay, and how fast you can start."
+ogType: article
+ogDescription: "Blitz vs Coinbase vs Cash App vs Muun. Who holds your keys, what you pay, and how fast you can start. Plain English, no jargon."
+getBar: true
+crumb: Best Bitcoin Wallet for Beginners
+headline: "Best Bitcoin Wallet for Beginners (2026) - Simple & Free"
+article: { datePublished: "2026-09-03", dateModified: "2026-12-20" }
+hero:
+  title: "Best Bitcoin wallet"
+  tone: "for beginners."
+  lead: "You want three things: your own keys, low fees, and an app that feels familiar. Here is how the popular options compare."
+  actions:
+    - { label: "Create your wallet", href: /pages/download/, download: true }
+    - { label: "Compare wallets", href: "#compare", ghost: true }
+close:
+  title: "Start with a wallet you own."
+  line: "Download Blitz, save your 12 words, and review the route and recovery requirements before adding funds."
+  actions:
+    - { label: "Create your wallet", href: "/pages/download/#free-bitcoin-wallet-download", download: true }
+    - { label: "What self-custody means", href: /pages/self-custody/, ghost: true }
+faqTitle: "Beginner questions"
+faq:
+  - q: "Is Blitz Wallet really free for beginners?"
+    a: "The app has no monthly charge. Blitz-to-Blitz contact payments have no Blitz transaction fee. Network or swap fees may apply on other routes; review the displayed fee before confirming."
+  - q: "Do I need an ID to start a Bitcoin wallet?"
+    a: "Blitz does not require government ID to create a wallet. Other providers may request identity information for specific Bitcoin services, depending on the service and region. Check their current requirements."
+  - q: "Should I keep Bitcoin on Coinbase?"
+    a: "A Coinbase exchange account and Blitz use different custody models. Blitz users control a 12-word seed phrase, while Spark operators participate in ordinary transfers. Spark's unilateral exit isn't built into Blitz yet. Compare each service's current recovery information."
+  - q: "Is Cash App or Blitz better for friends?"
+    a: "Blitz if you want your own keys and worldwide reach. Cash App if you already use it daily and only want small US Bitcoin buys."
+  - q: "What is the difference between Blitz and Muun?"
+    a: "Blitz uses Spark for supported wallet payments and also supports Lightning and on-chain Bitcoin. Users control a 12-word seed phrase, but Spark's unilateral exit isn't built into Blitz yet. Muun has a different payment and recovery model; review each wallet's current documentation and displayed fees. See the <a href='/pages/security/'>Blitz recovery guide</a>."
+  - q: "Can I move Bitcoin I already own into Blitz?"
+    a: "Yes. Tap Receive in Blitz, copy your address, and send a small test first. Then move the rest. See <a href='/learn/how-to-receive-bitcoin/'>how to receive Bitcoin</a>."
+---
+{% extends "layouts/page.njk" %}
+{% from "components/sections.njk" import section, cards, steps, compare %}
+
+{% block body %}
+{% call section("questions", "Six questions.", "Ask them before you pick.", line="They help you compare the tradeoffs behind the marketing.") %}
+  {{ cards([
+    { icon: "key-round", title: "Who holds the keys?", text: "If you hold the seed phrase, you control the wallet keys, but a payment route may still depend on a service or operator." },
+    { icon: "receipt", title: "What do you pay?", text: "Compare the fees for the route you plan to use. Fixed and percentage fees affect small payments differently." },
+    { icon: "id-card", title: "Do you need an ID?", text: "Blitz does not require government ID to create a wallet. Other providers may, depending on the service and region." },
+    { icon: "globe", title: "Does it work worldwide?", text: "Bitcoin is an open network, but providers may set regional limits. Check the terms where you live." },
+    { icon: "users", title: "Can you pay friends easily?", text: "A saved contact helps you avoid copying a long address. Check the recipient and amount before confirming." },
+    { icon: "life-buoy", title: "What if you lose your phone?", text: "Ask what a backup restores. Some designs need more than a seed phrase to move funds through every route." }
+  ], 3) }}
+{% endcall %}
+
+{% call section("compare", "Blitz, Coinbase, Cash App, Muun.", "Side by side.", line="A starting point. Features, fees, availability, and recovery options change, so check each wallet's current documentation.", recess=true) %}
+  {{ compare(["Question", "Blitz Wallet", "Coinbase (exchange)", "Cash App", "Muun"], [
+    ["Wallet model", "You hold a 12-word seed. Spark operators participate in ordinary transfers; Spark's unilateral exit isn't built into Blitz yet.", "The Coinbase.com exchange account is custodial. Coinbase Wallet is a separate self-custody product.", "Cash App's Bitcoin account is a custodial service under its terms.", "Describes its wallet as self-custodial and uses a 2-of-2 multisig design."],
+    ["Payment routes", "Spark, Lightning, and on-chain Bitcoin; availability can vary.", "Depends on the account and supported features.", "Buying, sending, receiving, and withdrawals under Cash App's terms.", "Bitcoin on-chain and Lightning."],
+    ["Backup and recovery", "A seed-based tool can restore keys. Spark's unilateral exit isn't built into Blitz yet.", "Coinbase's account recovery process, not a user-held key backup.", "Cash App's account and verification flows.", "An Emergency Kit and Recovery Code."],
+    ["Fees and availability", "Shown before you confirm. No Blitz fee between Blitz contacts.", "Depends on current terms. Check directly.", "Depends on current terms. Check directly.", "Depends on current terms. Check directly."]
+  ], false, "Blitz, Coinbase, Cash App and Muun compared") }}
+  <p class="sec-note">Checked September 23, 2026. See each provider's current description: <a href="https://help.coinbase.com/en/coinbase/other-topics/legal-policies/what-does-coinbase-do-with-my-digital-assets" target="_blank" rel="noopener">Coinbase exchange vs. Coinbase Wallet</a>, <a href="https://cash.app/legal/us/en-us/tos" target="_blank" rel="noopener">Cash App Bitcoin terms</a>, and <a href="https://muun.com/" target="_blank" rel="noopener">Muun's wallet and recovery overview</a>.</p>
+{% endcall %}
+
+{% call section("fit", "Who fits where.", "Our honest take.") %}
+  {{ cards([
+    { icon: "zap", title: "Pick Blitz for contacts and routes", text: "Contacts, Lightning, on-chain Bitcoin, stablecoins, and supported offline Spark receives. Blitz does not store your seed phrase.", href: "/pages/security/", link: "Security and recovery" },
+    { icon: "shopping-cart", title: "Pick Coinbase to buy first", text: "Coinbase sells through an exchange account. Review its custody, fees, and withdrawal terms before deciding where to hold Bitcoin." },
+    { icon: "wallet", title: "Pick Cash App for dollars plus a little Bitcoin", text: "Dollar services and Bitcoin features for eligible users. Check availability, ID requirements, fees, and custody in your region." },
+    { icon: "git-compare", title: "Muun works differently", text: "Muun has its own payment and recovery model. Compare each wallet's current documentation and displayed fees." },
+    { icon: "move-right", title: "Already own Bitcoin elsewhere?", text: "Tap Receive, match the sending wallet's network, and try a small test payment first.", href: "/learn/how-to-receive-bitcoin/", link: "How to receive Bitcoin" },
+    { icon: "shield-check", title: "The one rule for every wallet", text: "Keys alone don't settle recovery; the wallet's design does. Keep a protected backup and learn <a href='/learn/what-is-seed-phrase/'>what 12 words mean</a>." }
+  ], 3) }}
+{% endcall %}
+
+{% call section("start", "Your first wallet.", "In three steps.", line="The full walkthrough is in <a href='/pages/bitcoin-wallet/'>how to create a Bitcoin wallet</a>.", recess=true) %}
+  {{ steps([
+    { title: "Download Blitz", text: "Get it on <a href='https://apps.apple.com/us/app/blitz-wallet/id6476810582' target='_blank' rel='noopener'>iOS</a>, <a href='https://play.google.com/store/apps/details?id=com.blitzwallet' target='_blank' rel='noopener'>Android</a>, or the <a href='https://wallet.blitzwalletapp.com' target='_blank' rel='noopener'>web wallet</a>. No monthly app charge and no government ID." },
+    { title: "Save your 12 words", text: "Write them on paper in order. They restore your wallet in supported flows, but do not guarantee funds can move during an operator outage." },
+    { title: "Receive your first sats", text: "Ask a friend to send a little, or move some from an exchange. Then try paying a contact or sending a <a href='/pages/gifts/'>gift</a>." }
+  ]) }}
+{% endcall %}
+{% endblock %}

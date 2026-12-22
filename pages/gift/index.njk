@@ -1,0 +1,108 @@
+---
+# Template for /gift/:id. netlify/handle-gift.js replaces the __TITLE__,
+# __DESC__, __IMAGE__, __URL__ and __ID__ placeholders (already escaped).
+# A standalone page: no site header or footer, so it does not use base.njk.
+permalink: /gift-template.html
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      document.documentElement.classList.add("js");
+      try {
+        var t = localStorage.getItem("blitz-theme");
+        if (t === "dim" || t === "out") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-WNRJ7Y4RVE");
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WNRJ7Y4RVE"></script>
+    <title>__TITLE__</title>
+    <meta name="description" content="__DESC__" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href="__URL__" />
+    <meta name="theme-color" content="#0375f6" />
+
+    <link rel="icon" type="image/png" href="/public/favicon/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/public/favicon/favicon.svg" />
+    <link rel="shortcut icon" href="/public/favicon/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/public/favicon/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="__URL__" />
+    <meta property="og:title" content="__TITLE__" />
+    <meta property="og:description" content="__DESC__" />
+    <meta property="og:image" content="__IMAGE__" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="628" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="__TITLE__" />
+    <meta name="twitter:description" content="__DESC__" />
+    <meta name="twitter:image" content="__IMAGE__" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="/src/styles/tokens.css" />
+    <link rel="stylesheet" href="/src/styles/base.css" />
+    <link rel="stylesheet" href="/src/styles/components.css" />
+    <link rel="stylesheet" href="/src/styles/pages/gift.css" />
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+    <script src="/src/js/styled-qr.js" defer></script>
+    <script src="/src/components/downloadModal/sheet.js" defer></script>
+    <script src="/src/js/gift.js" defer></script>
+  </head>
+  <body class="plate-theme">
+    <main class="gift plate-blue" id="gift" data-gift-id="__ID__">
+      <img class="globe" src="/src/assets/images/globe.svg" alt="" width="1280" height="1280" />
+      <div class="gift__card" id="gift-card">
+        <div class="gift__info plate-dim">
+          <a class="gift__logo" href="/" aria-label="Blitz Wallet home"><span class="wordmark"></span></a>
+          <h1 class="gift__title"><span id="gift-headline">You've received a gift.</span></h1>
+          <p class="gift__lead" id="gift-lead">Someone sent you a gift with Blitz Wallet.</p>
+          <p class="gift__amount" id="gift-amount" hidden></p>
+          <p class="gift__note" id="gift-note" hidden></p>
+          <span class="tag" id="gift-tag" hidden></span>
+          <ol class="gift__steps" id="gift-steps" hidden>
+            <li>Get the free Blitz Wallet app.</li>
+            <li class="gift__desk">Scan the code with your phone's camera.</li>
+            <li class="gift__phone">Come back here and tap Open in Blitz.</li>
+          </ol>
+        </div>
+        <div class="gift__claim plate-white" aria-live="polite">
+          <div class="gift__loading" id="gift-loading">
+            <span class="gift__spinner" aria-hidden="true"></span>
+            <p>Loading your gift...</p>
+          </div>
+          <div class="gift__actions" id="gift-open" hidden>
+            <div class="gift__desk gift__scan">
+              <div class="gift__qr" id="gift-qr" role="img" aria-label="QR code for this gift link"></div>
+              <p>Scan with your phone's camera</p>
+            </div>
+            <button type="button" class="cta cta--solid cta-phone" id="gift-claim">Open in Blitz</button>
+            <a class="cta cta--ghost cta-phone download-btn" href="{{ site.links.download }}">Get Blitz Wallet</a>
+            <a class="cta cta--solid cta-desk download-btn" href="{{ site.links.download }}">Get Blitz Wallet</a>
+            <button type="button" class="cta cta--ghost" id="gift-copy">Copy gift link</button>
+          </div>
+        </div>
+      </div>
+      <div class="gift__done plate-white" id="gift-done" role="status" hidden>
+        <a class="gift__logo" href="/" aria-label="Blitz Wallet home"><span class="wordmark"></span></a>
+        <h1 class="gift__title" id="gift-done-title"></h1>
+        <p class="gift__lead" id="gift-done-lead"></p>
+        <div class="gift__actions">
+          <button type="button" class="cta cta--solid" id="gift-retry" hidden>Try again</button>
+          <a class="cta cta--solid download-btn" id="gift-get" href="{{ site.links.download }}">Get Blitz Wallet</a>
+        </div>
+        <a class="text-link" href="/pages/gifts/">How Bitcoin gifts work</a>
+      </div>
+    </main>
+    {% include "components/download-modal.njk" %}
+  </body>
+</html>

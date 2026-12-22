@@ -1,0 +1,60 @@
+---
+title: "Lightning Address: How It Works | Blitz"
+description: "Learn how a Lightning Address works in Blitz. See how routing works, choose USD or BTC for incoming payments, and troubleshoot common payment errors."
+ogTitle: "What Is a Lightning Address? Routing, Currency and Accounts"
+ogDescription: "Your contact name is your address. Choose USD or BTC on receive."
+getBar: true
+crumb: Lightning Address
+headline: "What Is a Lightning Address? Routing, Currency and Accounts"
+article: {}
+hero:
+  title: "What is a"
+  tone: "Lightning Address?"
+  lead: "A Lightning Address is a readable way to receive Lightning payments. In Blitz, your contact name becomes an address such as <code>you@blitzwalletapp.com</code>."
+  actions:
+    - { label: "Get a Lightning Address", href: /pages/lightning-address/ }
+    - { label: "About accounts", href: /pages/accounts/, ghost: true }
+faqTitle: "Lightning Address questions"
+faq:
+  - q: "What is a Lightning Address?"
+    a: "A Lightning Address is a readable way to receive Lightning payments. In Blitz, your contact name becomes an address such as <code>you@blitzwalletapp.com</code>."
+  - q: "Can a Lightning Address receive dollars?"
+    a: 'Yes. A Blitz Lightning Address can be set to receive as BTC or USDB, the dollar balance on <a href="https://docs.spark.money" target="_blank" rel="noopener">Spark</a>. The selected preference determines where the incoming payment appears.'
+  - q: "Can every Lightning wallet pay a Lightning Address?"
+    a: "The sender needs a wallet that supports Lightning Addresses. If it cannot resolve the address, share a one-time invoice QR instead."
+  - q: "Why has a Lightning payment not arrived?"
+    a: "Check the spelling, confirm that the sender wallet supports Lightning Addresses, and check whether the payment landed in your BTC or USDB balance based on your receive preference."
+close:
+  title: "Get your address"
+  line: "Create a Blitz contact name and choose how you want to receive."
+  actions:
+    - { label: "Open Blitz", href: /pages/download/, download: true }
+---
+{% extends "layouts/page.njk" %}
+{% from "components/sections.njk" import section, cards %}
+
+{% block body %}
+{% call section("how", "One address, many places to use it") %}
+  {{ cards([
+    { icon: "at-sign", title: "It’s your contact name", text: "Your Blitz contact name becomes your Lightning address. No long invoice to copy." },
+    { icon: "repeat-2", title: "Choose USD or BTC", text: "Customize the receiving currency. Receive as USD (USDB) to keep value stable, or as BTC to stack." },
+    { icon: "layers", title: "Per-account addresses", text: "Each personal account and each NWC sub-account can have its own Lightning Address, with the same USD or BTC options." },
+    { title: "Example", text: "If Alex chooses “receive as USD,” any Lightning payment to <code>alex@blitzwalletapp.com</code> lands as USDB. Switch to BTC anytime in settings." }
+  ], 2) }}
+{% endcall %}
+
+{% call section("where", "Share it wherever you post", recess=true) %}
+  {{ cards([
+    { title: "Put it on profiles", text: "Add it to X, Nostr, or your bio. Anyone with a Lightning wallet can pay it." },
+    { title: "Works with compatible wallets", text: "Other compatible wallets can pay it too. The sender needs a wallet that supports Lightning Addresses. If their wallet cannot resolve the address, share a one-time invoice QR instead." }
+  ], 2) }}
+{% endcall %}
+
+{% call section("troubleshooting", "When a Lightning payment does not arrive") %}
+  {{ cards([
+    { title: "Check the spelling", text: "Addresses are exact. Confirm the contact name and domain before the sender pays." },
+    { title: "Check the wallet", text: "The sender must use a wallet that supports Lightning Addresses. A BOLT11 invoice QR is a useful fallback." },
+    { title: "Check the preference", text: "If you chose USDB, the payment may appear in your dollar balance instead of your BTC balance." }
+  ]) }}
+{% endcall %}
+{% endblock %}

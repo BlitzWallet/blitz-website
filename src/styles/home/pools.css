@@ -1,0 +1,183 @@
+@layer sections {
+  /* Section 5: words and a short list beside the pool, in the app's Dim theme. */
+  .pools-sec {
+    padding-block: var(--section);
+  }
+  .pools-sec__grid {
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: center;
+  }
+  .pools-sec__points {
+    max-width: 26rem;
+    margin-top: 2.25rem;
+    list-style: none;
+    border-top: var(--hair);
+  }
+  .pools-sec__points li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.5rem;
+    border-bottom: var(--hair);
+    font-size: 0.9375rem;
+  }
+  .pools-sec__points svg {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    color: var(--muted);
+  }
+
+  .pool {
+    display: grid;
+    justify-items: center;
+    width: min(100%, 26rem);
+    justify-self: center;
+    padding: 1.75rem clamp(1.25rem, 3vw, 2rem) 1.25rem;
+    border: var(--hair);
+    border-radius: var(--r-card);
+    background: var(--surface);
+    text-align: center;
+  }
+  .pool__title {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  .pool__ring {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: min(13rem, 62vw);
+    aspect-ratio: 1;
+    margin-top: 1.5rem;
+  }
+  .pool__ring svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke-width: 7;
+    stroke-linecap: round;
+  }
+  .pool__track {
+    stroke: var(--surface-2);
+  }
+  .pool__fill {
+    stroke: var(--blue);
+    stroke-dasharray: 100;
+    stroke-dashoffset: calc(100 - var(--f));
+  }
+  .pool__ring p {
+    display: grid;
+  }
+  .pool__ring strong {
+    font-size: 2rem;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .pool__ring small {
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+  .pool__by {
+    margin-top: 1.25rem;
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+  .pool__people {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+  }
+  .pool__stack {
+    display: flex;
+  }
+  .pool__stack .avatar {
+    --size: 2rem;
+    margin-left: -0.25rem;
+    box-shadow: 0 0 0 2px var(--surface);
+  }
+  .pool__stack .avatar:first-child {
+    margin-left: 0;
+  }
+  .pool__more {
+    background: var(--surface-2) !important;
+    color: var(--ink) !important;
+  }
+  .pool__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    width: 100%;
+    margin-top: 1.5rem;
+  }
+  .pool__btn {
+    display: grid;
+    place-items: center;
+    min-height: 2.75rem;
+    border-radius: var(--r-pill);
+    background: var(--surface-2);
+    font-size: 0.875rem;
+  }
+  .pool__btn--accent {
+    background: var(--blue);
+    color: var(--white);
+  }
+  .pool__activity {
+    width: 100%;
+    margin-top: 1.25rem;
+    list-style: none;
+    text-align: left;
+  }
+  .pool__activity li {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.25rem;
+    border-top: var(--hair);
+    font-size: 0.875rem;
+  }
+  .pool__activity .avatar {
+    --size: 2rem;
+  }
+  .pool__note {
+    color: var(--muted);
+  }
+  .pool__amt {
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (min-width: 900px) {
+    .pools-sec__grid {
+      grid-template-columns: 5fr 6fr;
+    }
+  }
+
+  /* The ring fills and the contributions arrive, once, when seen. */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .pool__fill {
+      transition: stroke-dashoffset 1400ms var(--ease-enter) 300ms;
+    }
+    .js .pool__activity li {
+      transition:
+        opacity 420ms var(--ease-enter),
+        translate 420ms var(--ease-enter);
+      transition-delay: calc(500ms + var(--i) * 260ms);
+    }
+    .js .pool:not(.is-played) .pool__fill {
+      stroke-dashoffset: 100;
+    }
+    .js .pool:not(.is-played) .pool__activity li {
+      opacity: 0;
+      translate: 0 8px;
+    }
+  }
+}

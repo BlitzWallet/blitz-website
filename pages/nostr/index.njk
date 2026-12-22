@@ -1,0 +1,71 @@
+---
+title: "Nostr Wallet Connect (NWC) Wallet with Budgets | Blitz"
+description: "Connect Blitz Wallet to Nostr apps with Nostr Wallet Connect (NWC), set spending budgets, and claim a NIP-05 address."
+ogTitle: "Nostr Wallet Connect (NWC) Wallet with Budgets | Blitz"
+ogDescription: "Connect Blitz Wallet to Nostr apps with Nostr Wallet Connect (NWC), set spending budgets, and claim a NIP-05 address."
+getBar: true
+crumb: Nostr
+headline: "Nostr Wallet Connect (NWC) Wallet with Budgets | Blitz"
+article: {}
+hero:
+  title: "Nostr Wallet Connect"
+  tone: "(NWC) in Blitz."
+  lead: "Nostr is an open social network. Blitz lets you use it with your wallet: create a readable NIP-05 identity, connect apps with Nostr Wallet Connect, and set permissions and spending limits."
+  actions:
+    - { label: "Set up Nostr", href: /pages/download/, download: true }
+    - { label: "How accounts work", href: /pages/accounts/, ghost: true }
+howTo:
+  name: "How to connect a Nostr app to Blitz Wallet"
+  description: "Create a scoped Nostr Wallet Connect connection with a separate sub-account."
+  steps:
+    - title: "Create your Nostr identity"
+      text: "Create a customizable NIP-05 address in Blitz."
+    - title: "Connect an app"
+      text: "Create a Nostr Wallet Connect connection and name it so you know which app is connected."
+    - title: "Set limits"
+      text: "Choose permissions and a spending budget, then revoke the connection whenever you want."
+faqTitle: "Nostr wallet questions"
+faq:
+  - q: "What is a NIP-05 address?"
+    a: "A NIP-05 address is a readable identifier such as <code>you@blitzwalletapp.com</code> that helps Nostr clients verify your identity."
+  - q: "What is Nostr Wallet Connect?"
+    a: "Nostr Wallet Connect lets a Nostr app request wallet actions through a named connection. In Blitz, you choose permissions and a spending budget for each connection."
+  - q: "Can a Nostr app spend all my funds?"
+    a: "A connected app can only use the permissions and budget you grant it. It can also only spend what is in your NWC sub-account never your main wallet. Review the connection name and limits, and revoke the connection when you no longer need it."
+  - q: "What happens if I delete a Nostr connection?"
+    a: "The service that uses that connection string will no longer work and you will have to link a new connection string. Its separate sub-account remains governed by your wallet backup and account controls."
+close:
+  title: "Connect Nostr, keep control"
+  line: "Create a NIP-05 and a scoped NWC connection with limits."
+  actions:
+    - { label: "Open Blitz", href: /pages/download/, download: true }
+    - { label: "Lightning Address", href: /pages/lightning-address/, ghost: true }
+---
+{% extends "layouts/page.njk" %}
+{% from "components/sections.njk" import section, cards, steps %}
+
+{% block body %}
+{% call section("what", "Your Nostr identity and wallet link") %}
+  {{ cards([
+    { icon: "at-sign", title: "Customizable NIP‑05 addresses", text: "Create human-readable NIP-05 like <code>you@blitzwalletapp.com</code> for Nostr. It proves your identity across Nostr clients." },
+    { icon: "plug", title: "Nostr Wallet Connect (NWC)", text: "Connect Nostr apps to your Blitz wallet. Customize connection name, permissions, and budget limits per connection." },
+    { icon: "layers", title: "NWC is its own personal sub-account", text: "Your NWC wallet is a separate personal sub-account, derived from your main 12-word backup so it’s recoverable, and it gets its own LNURL address you can receive as USD or BTC." }
+  ]) }}
+{% endcall %}
+
+{% call section("control", "Permissions and budgets you control", recess=true, center=true) %}
+  {{ cards([
+    { title: "Name each connection", text: "“My Nostr client” vs “Zapper”." },
+    { title: "Set permissions", text: "Choose what the app can do: pay, read balance, etc." },
+    { title: "Limit the budget", text: "Cap how much an app can spend. Revoke anytime." }
+  ]) }}
+{% endcall %}
+
+{% call section("how", "Connect a Nostr app in three steps", line="Keep the social identity separate from the spending authority. Name every connection so you know what you approved.") %}
+  {{ steps([
+    { title: "Create your NIP‑05", text: "Choose a readable identity in Blitz, then use it in compatible Nostr clients. Your Lightning address can be the payment destination." },
+    { title: "Create a named NWC", text: "Start a Nostr Wallet Connect connection for one app and label it clearly, such as “Nostr client” or “Zapper.”" },
+    { title: "Set a budget and review", text: "Grant only the permissions you need, set a spending budget, and revoke the connection if the app or use case changes." }
+  ]) }}
+{% endcall %}
+{% endblock %}

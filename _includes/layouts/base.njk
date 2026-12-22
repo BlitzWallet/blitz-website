@@ -1,0 +1,81 @@
+{#- Base layout for every Eleventy page.
+    Front matter: title, description, ogImage?, bodyPlate? (default plate-theme),
+    getBar? (mobile download bar). Pages extend this and fill blocks. -#}
+{%- set canonical = canonical or (site.origin + (page.url | replace("index.html", ""))) -%}
+{%- set ogImage = ogImage or (site.origin + "/public/twitterCard.png") -%}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script>
+      document.documentElement.classList.add("js");
+      try {
+        var t = localStorage.getItem("blitz-theme");
+        if (t === "dim" || t === "out") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-WNRJ7Y4RVE");
+      addEventListener("load", function () {
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id=G-WNRJ7Y4RVE";
+        document.head.appendChild(s);
+      });
+    </script>
+    <title>{{ title }}</title>
+    <meta name="description" content="{{ description }}" />
+    <meta name="robots" content="{{ robots or 'index, follow' }}" />
+    <link rel="canonical" href="{{ canonical }}" />
+    <meta name="theme-color" content="#0375f6" />
+
+    <link rel="icon" type="image/png" href="/public/favicon/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/public/favicon/favicon.svg" />
+    <link rel="shortcut icon" href="/public/favicon/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/public/favicon/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Blitz Wallet" />
+    <link rel="manifest" href="/public/favicon/site.webmanifest" />
+    <link rel="alternate" type="text/markdown" href="{{ site.origin }}/llms.txt" title="Blitz Wallet LLM guide" />
+
+    <meta property="og:type" content="{{ ogType or 'website' }}" />
+    <meta property="og:url" content="{{ canonical }}" />
+    <meta property="og:title" content="{{ ogTitle or title }}" />
+    <meta property="og:description" content="{{ ogDescription or description }}" />
+    <meta property="og:image" content="{{ ogImage }}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{ ogTitle or title }}" />
+    <meta name="twitter:description" content="{{ ogDescription or description }}" />
+    <meta name="twitter:image" content="{{ ogImage }}" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="/src/styles/tokens.css" />
+    <link rel="stylesheet" href="/src/styles/base.css" />
+    <link rel="stylesheet" href="/src/styles/components.css" />
+    <link rel="stylesheet" href="/src/styles/sections.css" />
+    {%- block styles %}{% endblock %}
+
+    <script type="module" src="/src/js/site.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+    <script src="/src/js/styled-qr.js" defer></script>
+    <script src="/src/components/downloadModal/sheet.js" defer></script>
+    <script src="/src/js/icons.js" defer></script>
+    <script src="/src/js/webmcp-tools.js" defer></script>
+    <script src="/src/js/moments.js" defer></script>
+    {%- block scripts %}{% endblock %}
+    {%- block head %}{% endblock %}
+  </head>
+  <body class="{{ bodyPlate or 'plate-theme' }}">
+    <a class="skip-link" href="#main">Skip to main content</a>
+    {% include "components/header.njk" %}
+    <main id="main">
+      {% block content %}{% endblock %}
+    </main>
+    {% include "components/footer.njk" %}
+    {% if getBar %}{% include "components/get-bar.njk" %}{% endif %}
+    {% include "components/download-modal.njk" %}
+  </body>
+</html>

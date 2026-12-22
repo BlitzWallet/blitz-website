@@ -1,0 +1,68 @@
+---
+title: "Blitz Wallet Security: Keys, Operators & Recovery"
+description: "How Blitz Wallet security works: you hold the 12-word seed, Spark operators co-sign payments, and Spark's unilateral exit is the fallback, with its current limits."
+ogTitle: "Blitz Wallet Security: Keys, Operators & Recovery"
+ogDescription: "A plain-language explanation of Blitz Wallet keys, Spark operators, and recovery requirements."
+ogType: article
+getBar: true
+crumb: Security
+headline: "How Blitz Wallet keys, operators, and recovery work"
+article:
+  type: TechArticle
+  datePublished: "2026-09-23"
+  dateModified: "2026-09-24"
+hero:
+  title: "How Blitz Wallet"
+  tone: "recovery works"
+  lead: "How recovery works, what that means, and what happens if operators go offline."
+  actions:
+    - { label: "Read common questions", href: /pages/faq/ }
+    - { label: "Review the app source", href: "https://github.com/BlitzWallet/BlitzWallet", ghost: true }
+faqTitle: "Security and recovery"
+faq:
+  - q: "Does Blitz know my seed phrase?"
+    a: "No. Blitz doesn’t store your 12 words. Keep your backup private: anyone who has it can control your wallet."
+  - q: "Can Spark operators stop a payment?"
+    a: "Yes. Operators co-sign Spark transfers, so if they go offline or refuse to sign, normal Spark payments can be delayed or stop. They don’t hold your seed phrase."
+  - q: "What if Spark shuts down?"
+    a: "Spark’s unilateral exit lets you withdraw to the Bitcoin blockchain without operators. Today that means a command-line process with on-chain fees and waiting periods, and small balances aren’t worth exiting."
+close:
+  title: "Read before you choose."
+  line: "Protect your 12 words, understand how Spark works, and choose a wallet that fits how much you plan to hold."
+  actions:
+    - { label: "Download Blitz Wallet", href: /pages/download/ }
+    - { label: "Visit the FAQ", href: /pages/faq/, ghost: true }
+---
+{% extends "layouts/page.njk" %}
+{% from "components/sections.njk" import section, cards, steps, actions %}
+
+{% block body %}
+{% call section("trust", "Three things.", "To understand.", line="Owning your keys, making everyday payments, and recovering funds are related, but each works differently.") %}
+  {{ cards([
+    { icon: "key", title: "Your seed phrase", text: "Your 12 words create the keys to your wallet, and Blitz doesn’t store them. Anyone who gets your 12 words can control your wallet, so keep them private and offline." },
+    { icon: "users", title: "Spark operators", text: 'Spark transfers are signed by you together with a group of Spark operators. <a href="https://docs.spark.money/spark/trust-model" target="_blank" rel="noopener">Spark’s trust model</a> assumes at least one operator behaves honestly during each transfer. If operators go offline or refuse to sign, normal Spark payments can be delayed or stop.' },
+    { icon: "life-buoy", title: "Unilateral exit", text: 'Spark includes a <a href="https://docs.spark.money/wallet/developer-guide/unilateral-exit" target="_blank" rel="noopener">unilateral exit</a>: pre-signed Bitcoin transactions that let you withdraw to the Bitcoin blockchain without operator permission. Today it’s a technical process that isn’t built into the Blitz app.' }
+  ]) }}
+  {{ cards([
+    { icon: "shield-alert", title: "Protect your 12 words", text: "Blitz support will never ask for your seed phrase by email, chat, or form. Before entering it into any recovery tool, check that you’re using the official open-source project linked on this page." }
+  ], 1) }}
+{% endcall %}
+
+{% call section("recovery", "What recovery looks like today.", recess=true) %}
+  {{ steps([
+    { title: "Lost your phone", text: "Install Blitz on a new device and enter your 12 words. Your wallet and its accounts come back. Like normal payments, this works with Spark operators online." },
+    { title: "Blitz app or servers unavailable", text: 'The open-source <a href="https://github.com/BlitzWallet/spark-recover" target="_blank" rel="noopener">spark-recover</a> tool lets you enter your seed, see your balance, and send funds without the Blitz app. It still relies on Spark operators to move funds.' },
+    { title: "Spark operators unavailable", text: "The unilateral exit is the fallback. It currently means using Spark’s command-line tool, paying Bitcoin network fees from on-chain Bitcoin you already hold, and waiting for timelocks." }
+  ]) }}
+  {{ cards([
+    { icon: "code", title: "Open source", text: 'The <a href="https://github.com/BlitzWallet/BlitzWallet" target="_blank" rel="noopener">Blitz app</a> and <a href="https://github.com/BlitzWallet/spark-recover" target="_blank" rel="noopener">recovery tool</a> are public on GitHub under the Apache 2.0 license, so anyone can review how keys and payments are handled.' }
+  ], 1) }}
+  <div class="page-hero__actions" style="margin-top:2rem">
+    {{- actions([
+      { label: "Read Spark documentation", href: "https://docs.spark.money", ghost: true },
+      { label: "Learn about self-custody", href: "/pages/self-custody/", ghost: true },
+      { label: "Report a security issue", href: "https://github.com/BlitzWallet/BlitzWallet/blob/main/SECURITY.md", ghost: true }
+    ]) }}
+  </div>
+{% endcall %}
+{% endblock %}

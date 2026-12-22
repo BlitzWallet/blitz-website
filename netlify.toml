@@ -6,10 +6,25 @@
 # `netlify dev` serves the source files directly, so edits show up on reload
 # without rebuilding dist/. dist/ is only a copy of these files for deploys.
 [dev]
-  publish = "."
+  framework = "#custom"
+  command = "npx @11ty/eleventy --serve --port 8787 --quiet"
+  targetPort = 8787
+  publish = "dist"
 
 [functions]
   "*" = { timeout = 20 }
+
+[functions."dynamic-profile"]
+  included_files = ["dist/profile-template.html"]
+
+[functions."handle-gift"]
+  included_files = ["dist/gift-template.html"]
+
+[functions."handle-paylink"]
+  included_files = ["dist/paylink-template.html"]
+
+[functions."handle-pool"]
+  included_files = ["dist/pool-template.html"]
 
 # Keep all public aliases out of the duplicate-content set. The domains in
 # these rules are configured as aliases in Netlify; the primary domain remains
@@ -77,6 +92,11 @@
   force = true
 
 [[headers]]
+  for = "/public/*.pdf"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+[[headers]]
   for = "/health"
   [headers.values]
     Cache-Control = "no-store, no-cache, must-revalidate"
@@ -85,6 +105,9 @@
 [[headers]]
   for = "/llms.txt"
   [headers.values]
+    # Readable by LLM crawlers, but keep raw markdown out of search results
+    # so queries land on the HTML pages with download CTAs.
+    X-Robots-Tag = "noindex"
     Cache-Control = "public, max-age=3600"
     Content-Type = "text/markdown; charset=utf-8"
     Access-Control-Allow-Origin = "*"
@@ -92,6 +115,9 @@
 [[headers]]
   for = "/llms-full.txt"
   [headers.values]
+    # Readable by LLM crawlers, but keep raw markdown out of search results
+    # so queries land on the HTML pages with download CTAs.
+    X-Robots-Tag = "noindex"
     Cache-Control = "public, max-age=3600"
     Content-Type = "text/markdown; charset=utf-8"
     Access-Control-Allow-Origin = "*"
@@ -215,12 +241,6 @@ X-Content-Type-Options = "nosniff"
 [[redirects]]
   from = "/gift/:giftInfo"
   to = "/.netlify/functions/handle-gift"
-  status = 200
-
-# Child account invite landing page (static)
-[[redirects]]
-  from = "/managed/*"
-  to = "/pages/child/child.html"
   status = 200
 
 # Consolidate the older self-custody explainer into the current canonical guide.
@@ -365,7 +385,7 @@ X-Content-Type-Options = "nosniff"
   signed = "API_SIGNATURE_TOKEN"
 
   [redirects.rate_limit]
-    window_limit = 10
+    window_limit = 30
     window_size = 60
     aggregate_by = ["ip", "domain"]
 

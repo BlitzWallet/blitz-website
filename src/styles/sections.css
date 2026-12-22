@@ -1,0 +1,775 @@
+/* Shared page sections, built from the homepage look. Markup comes from the
+   macros in _includes/components/sections.njk; layouts/page.njk and
+   layouts/article.njk assemble them. Colours read plate tokens only, so every
+   block follows Light, Dim and Lights out. */
+@layer sections {
+  /* ------------------------------------------------------------ Page hero
+     Blue by default (the page's one loud opening). Title words fade in on
+     load; the foot (lead + actions) rises after. */
+  .page-hero {
+    position: relative;
+    overflow: hidden;
+    padding: calc(var(--header-h) + clamp(4.5rem, 11vw, 9rem)) 0
+      clamp(2rem, 5vw, 3.5rem);
+    background: var(--paper);
+  }
+  .page-hero.plate-blue {
+    --on-accent: var(--blue-deep);
+  }
+  .page-hero__grid {
+    position: relative;
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4rem);
+    align-items: end;
+  }
+  .page-hero__title {
+    max-width: 18ch;
+    font-size: clamp(2.25rem, 1.3rem + 5vw, 6.25rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+  .page-hero__title .tone {
+    display: block;
+    color: var(--tone);
+  }
+  .page-hero__foot {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: clamp(1.75rem, 4vw, 3rem);
+    padding-top: 1.5rem;
+    border-top: var(--hair);
+  }
+  .page-hero__lead {
+    max-width: 32rem;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .page-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .page-hero__media {
+    display: grid;
+    justify-items: center;
+  }
+  .page-hero__media .phone {
+    width: min(17rem, 68vw);
+  }
+  @media (min-width: 900px) {
+    .page-hero__foot {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+    }
+  }
+  @media (min-width: 1024px) {
+    .page-hero--media .page-hero__grid {
+      grid-template-columns: 7fr 5fr;
+    }
+    .page-hero--media .page-hero__foot {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .page-hero__title .w {
+      animation: page-word 480ms var(--ease-enter) both;
+      animation-delay: calc(120ms + var(--i) * 70ms);
+    }
+    .page-hero__foot,
+    .page-hero__media {
+      animation: page-rise 560ms var(--ease-enter) 380ms both;
+    }
+  }
+  @keyframes page-word {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes page-rise {
+    from {
+      opacity: 0;
+      translate: 0 12px;
+    }
+  }
+
+  /* -------------------------------------------------------------- Section
+     Paper (white) by default; --recess for the alternate ground. Neighbours
+     should never match. A card always takes the other ground (--card). */
+  .sec {
+    --ground: var(--paper);
+    --card: var(--recess);
+    padding-block: var(--section);
+    background: var(--paper);
+  }
+  .sec--recess {
+    --ground: var(--recess);
+    --card: var(--paper);
+    background: var(--recess);
+    border-top: var(--hair);
+  }
+  .sec-head + * {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+  .sec-head--center {
+    text-align: center;
+  }
+  .sec-head--center .sec-title,
+  .sec-head--center .sec-line {
+    margin-inline: auto;
+  }
+
+  /* Two columns: words beside a demo. Stacks under 1000px. */
+  .split {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .split .sec-head + * {
+    margin-top: 0;
+  }
+  @media (min-width: 1000px) {
+    .split {
+      grid-template-columns: 5fr 7fr;
+    }
+    .split--flip {
+      grid-template-columns: 7fr 5fr;
+    }
+    .split--flip > :first-child {
+      order: 2;
+    }
+  }
+
+  /* A media well (art, video, coded app screen) inside a section. */
+  .well {
+    display: grid;
+    place-items: center;
+    min-height: 22rem;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border: var(--hair);
+    border-radius: var(--r-card);
+    background: var(--card);
+  }
+
+  /* ---------------------------------------------------------------- Cards
+     Icon or art over words. Grid columns: --cols (default 3). */
+  .cards {
+    display: grid;
+    gap: 1rem;
+    list-style: none;
+  }
+  @media (min-width: 640px) {
+    .cards {
+      grid-template-columns: repeat(min(2, var(--cols, 3)), minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1000px) {
+    .cards {
+      grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+    }
+  }
+  .cards + .cards {
+    margin-top: 1rem;
+  }
+  :is(.card, .steps) code {
+    font-size: 0.8125em; /* an address and its full stop fit one line on a 320px phone */
+  }
+  .steps + .cards {
+    margin-top: 2.5rem;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    height: 100%;
+    padding: clamp(1.5rem, 2.5vw, 2rem);
+    border: var(--hair);
+    border-radius: var(--r-card);
+    background: var(--card);
+    overflow-wrap: anywhere; /* long addresses wrap on narrow phones */
+  }
+  .card__icon {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-bottom: 1rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--ink) 6%, var(--card));
+  }
+  .card__icon svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .card h3 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .card p {
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .card .text-link {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    font-size: 0.9375rem;
+  }
+  .card--art {
+    padding: 0.75rem;
+  }
+  .card__art {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: calc(var(--r-card) - 0.75rem);
+    background: var(--ground, var(--paper));
+  }
+  .card__art :is(img, video) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .card--art .card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 1.25rem 1rem 1rem;
+  }
+
+  /* ---------------------------------------------------------------- Tiles
+     One rounded frame, 1px gaps, each whole tile is a link. */
+  .tiles {
+    display: grid;
+    overflow: hidden;
+    list-style: none;
+    border: var(--hair);
+    border-radius: var(--r-card);
+    background: var(--card);
+  }
+  /* Real borders, not a 1px gap: gaps vanish on half-pixel columns. The
+     negative margin tucks the outer edges under the list's own border. */
+  .tiles li {
+    margin: -1px 0 0 -1px;
+    border-top: 1px solid var(--rule);
+    border-left: 1px solid var(--rule);
+  }
+  .tiles a {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.375rem;
+    height: 100%;
+    min-height: 10.5rem;
+    padding: 1.75rem clamp(1.25rem, 2.5vw, 2rem);
+    background: var(--card);
+    transition: background-color 160ms var(--ease-ui);
+  }
+  .tiles a:focus-visible {
+    outline-offset: -4px; /* .tiles clips anything outside the tile */
+  }
+  .tiles a:hover {
+    background: color-mix(in srgb, var(--ink) 2.5%, var(--card));
+  }
+  .tiles__icon {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-bottom: 1rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--ink) 6%, var(--card));
+  }
+  .tiles__icon svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .tiles strong {
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  .tiles__note {
+    max-width: 22rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  .tiles__chev {
+    position: absolute;
+    top: 1.75rem;
+    right: 1.5rem;
+    width: 1rem;
+    height: 1rem;
+    color: var(--muted);
+    transition: translate 160ms var(--ease-ui);
+  }
+  .tiles a:hover .tiles__chev {
+    translate: 2px 0;
+  }
+  @media (max-width: 639px) {
+    .tiles a {
+      min-height: 0;
+      padding-block: 1.5rem;
+    }
+    .tiles__icon {
+      margin-bottom: 0.5rem;
+    }
+  }
+  @media (min-width: 640px) {
+    .tiles {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 1000px) {
+    .tiles {
+      grid-template-columns: repeat(var(--cols, 3), 1fr);
+    }
+  }
+
+  /* ---------------------------------------------------------------- Steps
+     A real sequence, so it's numbered. Hairline on top of each step. */
+  .steps {
+    display: grid;
+    gap: 2rem;
+    list-style: none;
+    counter-reset: step;
+  }
+  .steps li {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    padding-top: 1.5rem;
+    border-top: var(--hair);
+    counter-increment: step;
+  }
+  .steps li::before {
+    content: counter(step);
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    margin-bottom: 0.75rem;
+    border: var(--hair);
+    border-radius: 50%;
+    background: var(--card);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .steps h3 {
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .steps p {
+    max-width: 28rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  @media (min-width: 800px) {
+    .steps {
+      grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+    }
+  }
+
+  /* Inline links in body copy, and a source note under a block. */
+  :is(.card p, .steps p, .sec-line, .sec-note) a:not(.text-link) {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+  .sec-note {
+    max-width: 46rem;
+    margin-top: 1.25rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  /* -------------------------------------------------------- Compare table */
+  .compare {
+    overflow-x: auto;
+    border: var(--hair);
+    border-radius: var(--r-card);
+    background: var(--card);
+  }
+  .compare table {
+    width: 100%;
+    min-width: 40rem;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+  .compare :is(th, td) {
+    padding: 1rem clamp(1rem, 2vw, 1.5rem);
+    text-align: left;
+    vertical-align: top;
+  }
+  .compare th {
+    color: var(--muted);
+    font-size: 0.8125rem;
+    font-weight: 400;
+  }
+  .compare tbody tr {
+    border-top: var(--hair);
+  }
+  .compare td {
+    color: var(--muted);
+  }
+  .compare tbody th {
+    color: var(--ink);
+    font-size: inherit;
+    font-weight: 500;
+  }
+  /* Tint the row, not its cells, so it also covers the stacked row's padding. */
+  .compare tr.is-us {
+    background: color-mix(in srgb, var(--accent) 6%, transparent);
+  }
+  .compare tr.is-us > * {
+    color: var(--ink);
+  }
+  /* Phones: no sideways scroll. Each row stacks, each value under its column name. */
+  @media (max-width: 43.99rem) {
+    .compare table {
+      min-width: 0;
+    }
+    .compare :is(table, tbody, tr, th, td) {
+      display: block;
+    }
+    .compare thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .compare tbody tr {
+      padding-block: 0.625rem;
+    }
+    .compare tbody tr:first-child {
+      border-top: 0;
+    }
+    .compare tbody :is(th, td) {
+      padding-block: 0.375rem;
+    }
+    .compare td::before {
+      content: attr(data-label);
+      display: block;
+      color: var(--muted);
+      font-size: 0.8125rem;
+    }
+  }
+
+  /* ------------------------------------------------------------------ FAQ
+     Heading left, native <details> with hairlines right. */
+  .faq-sec {
+    padding-block: var(--section);
+    background: var(--paper);
+  }
+  .faq-sec__grid {
+    display: grid;
+    gap: 2rem;
+  }
+  .faq-sec__more {
+    margin-top: 1rem;
+    font-size: 0.9375rem;
+  }
+  .faq-sec__list {
+    border-top: var(--hair);
+  }
+  .faq-sec__item {
+    border-bottom: var(--hair);
+  }
+  .faq-sec__item summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 4rem;
+    padding-block: 1rem;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    cursor: pointer;
+    list-style: none;
+  }
+  .faq-sec__item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-sec__sign {
+    position: relative;
+    width: 0.875rem;
+    height: 0.875rem;
+    flex: none;
+  }
+  .faq-sec__sign::before,
+  .faq-sec__sign::after {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    height: 1.5px;
+    margin-top: -0.75px;
+    border-radius: 1px;
+    background: currentColor;
+  }
+  .faq-sec__sign::after {
+    inset: 0 auto 0 50%;
+    width: 1.5px;
+    height: auto;
+    margin: 0 0 0 -0.75px;
+    transition: opacity 180ms var(--ease-ui);
+  }
+  .faq-sec__item[open] .faq-sec__sign::after {
+    opacity: 0;
+  }
+  .faq-sec__item p {
+    max-width: 40rem;
+    padding-bottom: 1.5rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+  .faq-sec__item p a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  @media (min-width: 900px) {
+    .faq-sec__grid {
+      grid-template-columns: 5fr 7fr;
+    }
+  }
+
+  /* ---------------------------------------------------------------- Close
+     The page's second loud moment, on Blitz Blue, centred. */
+  .close {
+    --on-accent: var(--blue-deep);
+    padding-block: calc(var(--section) * 1.1);
+    text-align: center;
+  }
+  .close__title {
+    font-size: clamp(2.65rem, 1.4rem + 5.4vw, 6.5rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+  .close__line {
+    max-width: 30rem;
+    margin: 1.5rem auto 0;
+    color: var(--muted);
+  }
+  .close__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 2.25rem;
+  }
+  .close .stores {
+    justify-content: center;
+  }
+  .close .store {
+    border-radius: var(--r-pill);
+    transition: none;
+  }
+  .close .store:active {
+    transform: none;
+  }
+  .close__rails {
+    text-wrap: balance;
+    margin-top: 2.5rem;
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+  .close__rails a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    transition: text-decoration-color 160ms var(--ease-ui);
+  }
+  .close__rails a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* -------------------------------------------------------------- Article
+     Long-form pages: blog posts, guides, legal. */
+  .article-head {
+    padding: calc(var(--header-h) + clamp(4rem, 9vw, 7rem)) 0
+      clamp(2.5rem, 5vw, 4rem);
+    background: var(--paper);
+  }
+  .article-head__inner,
+  .article-body {
+    max-width: calc(46rem + var(--gutter) * 2);
+  }
+  .article-head__crumb {
+    margin-bottom: 1.5rem;
+    font-size: 0.875rem;
+  }
+  .article-head__crumb a {
+    color: var(--muted);
+    transition: color 160ms var(--ease-ui);
+  }
+  .article-head__crumb a:hover {
+    color: var(--ink);
+  }
+  .article-head h1 {
+    font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4rem);
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+  }
+  .article-head__lead {
+    margin-top: 1.25rem;
+    color: var(--muted);
+    font-size: 1.125rem;
+    line-height: 1.55;
+  }
+  .article-head__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem clamp(0.625rem, 3vw, 1.25rem);
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: var(--hair);
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  .article-head__meta img {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .article-head__meta strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  /* Phones: name over date and read time, beside the avatar. One row can't fit them all. */
+  @media (max-width: 480px) {
+    .article-head__meta:has(img) {
+      display: grid;
+      grid-template-columns: auto auto 1fr;
+      gap: 0 0.75rem;
+    }
+    .article-head__meta img {
+      grid-row: span 2;
+    }
+    .article-head__meta img + span {
+      grid-column: 2 / -1;
+    }
+  }
+  .article-body {
+    padding-bottom: var(--section);
+  }
+  .article {
+    background: var(--paper);
+  }
+
+  /* Prose: plain HTML from a post or policy. */
+  .prose {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+  .prose > * + * {
+    margin-top: 1.25em;
+    word-break: break-word;
+  }
+  .prose > :first-child {
+    margin-top: 0;
+  }
+  .prose :is(h2, h3, h4) {
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+  .prose h2 {
+    margin-top: 2.5em;
+    font-size: 1.75rem;
+  }
+  .prose h3 {
+    margin-top: 2em;
+    font-size: 1.3125rem;
+  }
+  .prose h4 {
+    margin-top: 1.75em;
+    font-size: 1.0625rem;
+  }
+  .prose :is(h2, h3, h4) + * {
+    margin-top: 0.75em;
+  }
+  .prose :is(ul, ol) {
+    padding-left: 1.25em;
+  }
+  .prose li + li {
+    margin-top: 0.5em;
+  }
+  .prose li::marker {
+    color: var(--muted);
+  }
+  .prose a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    transition: text-decoration-color 160ms var(--ease-ui);
+  }
+  .prose a:hover {
+    text-decoration-color: currentColor;
+  }
+  .prose strong {
+    font-weight: 600;
+  }
+  .prose blockquote {
+    padding-left: 1.25rem;
+    border-left: 2px solid var(--line);
+    color: var(--muted);
+  }
+  .prose :is(img, video, iframe) {
+    max-width: 100%;
+    height: auto;
+    border: var(--hair);
+    border-radius: calc(var(--r-card) - 0.5rem);
+  }
+  .prose figcaption {
+    margin-top: 0.75rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+    text-align: center;
+  }
+  .prose hr {
+    margin-block: 3rem;
+    border: 0;
+    border-top: var(--hair);
+  }
+  .prose code {
+    padding: 0.15em 0.4em;
+    border-radius: 6px;
+    background: var(--recess);
+    font-size: 0.875em;
+  }
+  .prose table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+  .prose :is(th, td) {
+    padding: 0.75rem 0.5rem;
+    border-bottom: var(--hair);
+    text-align: left;
+    vertical-align: top;
+  }
+  .prose th {
+    color: var(--muted);
+    font-weight: 400;
+  }
+}

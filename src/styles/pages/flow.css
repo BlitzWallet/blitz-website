@@ -1,0 +1,476 @@
+/* Focused payment flows (tips, paylink, pay): one panel on the recessed ground.
+   Buttons are the shared .cta; these are the pieces only a flow needs. */
+@layer sections {
+  .flow {
+    display: flex;
+    justify-content: center;
+    padding: calc(var(--header-h) + 2.5rem) var(--gutter) 4rem;
+    background: var(--recess);
+  }
+  .flow [hidden] {
+    display: none !important;
+  }
+  .flow__panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    max-width: 30rem;
+    padding: clamp(1.25rem, 5vw, 2rem);
+    border: var(--hair);
+    border-radius: var(--r-card);
+    background: var(--paper);
+  }
+  .flow .cta {
+    width: 100%;
+  }
+  .flow__title {
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .flow__note {
+    color: var(--muted);
+    font-size: 0.875rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+  .flow__error {
+    color: var(--danger);
+    font-size: 0.875rem;
+    text-align: center;
+  }
+  .flow__amount {
+    font-size: min(2.25rem, 8.5vw);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+  .flow__input {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.75rem 1rem;
+    border: var(--hair);
+    border-radius: var(--r-sm);
+    background: var(--track);
+    font-size: 1rem; /* under 16px, iOS zooms the page on focus */
+  }
+
+  /* QR: the code stays black on white in every theme. */
+  .flow__qr {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 18rem;
+    padding: 1rem;
+    border: var(--hair);
+    border-radius: var(--r-card);
+    background: var(--recess);
+  }
+  .flow__qr.clickable {
+    cursor: pointer;
+  }
+  .qr-code,
+  #invoice-qr-code,
+  #qr-stable-address {
+    display: flex;
+    justify-content: center;
+    padding: 0.875rem;
+    border-radius: var(--r-sm);
+    background: #fff;
+  }
+  .qr-tap-hint {
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+  .qr-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+  }
+}
+@layer sections {
+  .flow__stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+  }
+}
+
+/* Option lists, network grid, sheets, status screens and notices shared by the
+   tip and paylink flows. (Class names keep their original tips- prefix.) */
+@layer sections {
+  .input-action-btn,
+  .currency-dropdown-close {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--ink) 6%, transparent);
+  }
+  .input-action-btn:hover,
+  .currency-dropdown-close:hover {
+    background: color-mix(in srgb, var(--ink) 12%, transparent);
+  }
+  .input-action-btn svg,
+  .currency-dropdown-close svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .input-action-btn__symbol {
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  .creating-spinner {
+    display: inline-block;
+    width: 2rem;
+    height: 2rem;
+    border: 3px solid var(--surface-2);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: flow-spin 0.8s linear infinite;
+  }
+  @keyframes flow-spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+
+  /* ------------------------------------------------------------ Sheets */
+  .currency-dropdown,
+  .swap-history-dropdown {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: clamp(1.25rem, 5vw, 2rem);
+    border-radius: var(--r-card);
+    background: var(--paper);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 180ms var(--ease-ui), visibility 180ms;
+    z-index: 10;
+  }
+  .currency-dropdown.active,
+  .swap-history-dropdown.active {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 180ms var(--ease-ui); /* visible at once, so it can take focus */
+  }
+  .currency-dropdown-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .currency-dropdown-title {
+    font-size: 1.125rem;
+    font-weight: 500;
+  }
+  .currency-list,
+  .swap-history-list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+  .currency-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    padding: 0.875rem 0.25rem;
+    border-bottom: var(--hair);
+    cursor: pointer;
+  }
+  .currency-item:hover {
+    background: var(--paper-hover);
+  }
+  .currency-item:focus-visible {
+    outline-offset: -2px; /* the scrolling list would clip it */
+  }
+  .currency-code {
+    font-weight: 500;
+  }
+  .currency-name,
+  .quote-time {
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  .currency-name {
+    text-align: right;
+  }
+  .swap-quote {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-block: 0.75rem;
+    border-bottom: var(--hair);
+  }
+  .chain-icon-wrapper {
+    position: relative;
+    flex: none;
+  }
+  .chain-icon {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+  }
+  .token-overlay {
+    position: absolute;
+    right: -4px;
+    bottom: -4px;
+    width: 1.125rem;
+    height: 1.125rem;
+    border-radius: 50%;
+  }
+  .quote-middle {
+    flex: 1;
+    min-width: 0;
+  }
+  @media (max-width: 360px) {
+    .swap-quote {
+      gap: 0.5rem;
+    }
+  }
+  .quote-id {
+    font-size: 0.75rem;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  .copy-btn {
+    min-width: 4.75rem; /* "Copied!" doesn't shift the row */
+    min-height: 2.75rem;
+    padding: 0.35rem 0.875rem;
+    border: var(--hair);
+    border-radius: var(--r-pill);
+    font-size: 0.75rem;
+  }
+  .copy-btn.copied {
+    color: color-mix(in srgb, var(--accent) 50%, var(--link));
+  }
+
+  /* ----------------------------------------------------------- Screens */
+  .tips-screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+  }
+  .tips-screen.active {
+    display: flex;
+  }
+  .flow .empty__action,
+  .paylink__pay .empty__action {
+    display: grid;
+    gap: 0.75rem;
+    justify-items: center;
+  }
+  .payment-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+  }
+  .payment-option-btn {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    padding: 1rem 1.25rem;
+    border: var(--hair);
+    border-radius: var(--r-sm);
+    background: var(--recess);
+    text-align: left;
+  }
+  .payment-option-btn:hover,
+  .payment-option-btn.selected {
+    border-color: var(--accent);
+  }
+  .payment-option-btn:disabled {
+    opacity: 0.5;
+  }
+  .payment-option-icon-wrap {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+  }
+  .payment-option-icon-wrap img {
+    width: 1.375rem;
+    height: 1.375rem;
+    object-fit: contain;
+  }
+  .payment-option-icon-wrap--bitcoin {
+    background: var(--coin-btc);
+  }
+  .payment-option-icon-wrap--stable {
+    background: var(--coin-usd);
+  }
+  .payment-option-text {
+    display: flex;
+    flex-direction: column;
+  }
+  .payment-option-label {
+    font-weight: 500;
+  }
+  .payment-option-sub {
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+  .currency-toggle {
+    display: flex;
+    gap: 4px;
+    width: 100%;
+    padding: 4px;
+    border-radius: var(--r-pill);
+    background: var(--track);
+  }
+  .currency-toggle-btn {
+    flex: 1;
+    min-height: 2.75rem;
+    border: 0.5px solid transparent;
+    border-radius: var(--r-pill);
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  .currency-toggle-btn.active {
+    border: var(--hair);
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .network-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+    width: 100%;
+  }
+  .network-card {
+    padding: 0.875rem;
+    border: var(--hair);
+    border-radius: var(--r-sm);
+    background: var(--recess);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-align: center;
+    cursor: pointer;
+  }
+  .network-card:hover,
+  .network-card.selected {
+    border-color: var(--accent);
+  }
+  .network-card.selected {
+    color: color-mix(in srgb, var(--accent) 50%, var(--link));
+  }
+  .creating-content,
+  .success-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    padding-block: 2rem;
+  }
+  .success-icon {
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    background: var(--blue);
+    color: #fff;
+  }
+  .success-icon svg {
+    width: 2rem;
+    height: 2rem;
+  }
+  .qr-copy-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: var(--r-pill);
+    background: var(--track);
+  }
+  .qr-copy-text {
+    flex: 1;
+    overflow: hidden;
+    font-size: 0.875rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .qr-clipboard-btn {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: -0.75rem -0.75rem -0.75rem 0;
+  }
+  .qr-clipboard-btn svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+  .stable-tron-submit {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+    padding-top: 1rem;
+    border-top: var(--hair);
+  }
+
+  /* ------------------------------------------------------------ Notice */
+  .overlay-backdrop {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgb(0 0 0 / 0.5);
+    z-index: 9990;
+  }
+  .overlay-backdrop.active {
+    display: flex;
+  }
+  .overlay-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 24rem;
+    padding: 2rem;
+    border: var(--hair);
+    border-radius: var(--r-card);
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .overlay-title {
+    font-size: 1.125rem;
+    font-weight: 500;
+  }
+  .overlay-body {
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+}

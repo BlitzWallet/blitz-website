@@ -1,0 +1,38 @@
+{#- Section 5: a pool for a weekend away, in the app's Dim theme. Markup is
+    the finished state; moments.js counts the ring up once when seen. -#}
+{% from "components/ui.njk" import words %}
+{%- set people = [
+  { name: "Alex", ini: "A", tone: "blue", note: "Organizer" },
+  { name: "Maya Chen", ini: "MC", tone: "sand", amt: "$42.00" },
+  { name: "Jordan Ellis", ini: "JE", tone: "lilac", amt: "$35.00" },
+  { name: "Sam Rivera", ini: "SR", tone: "mint", amt: "$30.00" }
+] -%}
+<section class="pools-sec plate-dim" id="pools" aria-labelledby="pools-title" data-inview>
+  <div class="wrap pools-sec__grid">
+    <div class="pools-sec__copy">
+      <h2 class="sec-title" id="pools-title">{{ words("Chip in together.") }} <span class="tone">{{ words("One goal, one link.", 3) }}</span></h2>
+      <p class="sec-line" data-rise>Pools let you collect Bitcoin payments, and know who's contributed toward a shared goal. <a class="text-link" href="/pages/pools/">Bitcoin pools</a></p>
+      <ul class="pools-sec__points">
+        <li data-rise style="--d:2"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6.75 9.25a2.75 2.75 0 0 0 3.9 0l2-2a2.75 2.75 0 0 0-3.9-3.9l-.6.6"/><path d="M9.25 6.75a2.75 2.75 0 0 0-3.9 0l-2 2a2.75 2.75 0 0 0 3.9 3.9l.6-.6"/></svg>Share one link with the group</li>
+        <li data-rise style="--d:3"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8" cy="5.5" r="2.5"/><path d="M3 13.5c.6-2.4 2.6-3.75 5-3.75s4.4 1.35 5 3.75"/></svg>Friends can pay without Blitz</li>
+        <li data-rise style="--d:4"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2.5 12.5l3.5-4 3 2.5 4.5-6"/></svg>Watch the total grow as they do</li>
+      </ul>
+    </div>
+
+    <div class="pool" data-play data-rise style="--d:3">
+      <p class="pool__title">Lake house weekend</p>
+      <div class="pool__ring">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(-90 60 60)"><circle class="pool__track" cx="60" cy="60" r="54"/><circle class="pool__fill" cx="60" cy="60" r="54" pathLength="100" style="--f:67.2"/></g></svg>
+        <p><strong data-count="168">$168.00</strong><small>of $250.00</small></p>
+      </div>
+      <p class="pool__by">By Alex</p>
+      <div class="pool__people"><span class="pool__stack" aria-hidden="true">{%- for p in people.slice(1) %}<span class="avatar" data-tone="{{ p.tone }}">{{ p.ini }}</span>{% endfor %}<span class="avatar pool__more">+2</span></span>6 people</div>
+      <div class="pool__actions" aria-hidden="true"><span class="pool__btn pool__btn--accent">Contribute</span><span class="pool__btn">Share</span></div>
+      <ul class="pool__activity" aria-label="Contributions">
+        {%- for p in people %}
+        <li style="--i:{{ loop.index0 }}"><span class="avatar" data-tone="{{ p.tone }}" aria-hidden="true">{{ p.ini }}</span><span>{{ p.name }}</span><span class="{{ 'pool__note' if p.note else 'pool__amt' }}">{{ p.note or p.amt }}</span></li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+</section>

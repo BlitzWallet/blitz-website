@@ -1,0 +1,93 @@
+---
+title: "Blitz Wallet FAQ: Straight Answers to Common Questions"
+description: "Answers to common Blitz Wallet questions about self-custody, fees, Spark and Lightning, USDB, gifts, pools, payment links, recovery, and support."
+ogTitle: "Blitz Wallet FAQ: Straight Answers to Common Questions"
+ogDescription: "Self-custody, fees, Spark & Lightning, USDB, gifts, pools, paylinks and more."
+getBar: true
+crumb: FAQ
+hero:
+  title: "Frequently asked questions"
+  lead: 'Quick, honest answers. If you do not see yours, <a class="text-link" href="/pages/contact/">contact us</a>. We will help.'
+  actions:
+    - { label: "Try Blitz now", href: /pages/download/, download: true }
+    - { label: "See features", href: /features/, ghost: true }
+close:
+  title: "Still have a question?"
+  line: "Tell us whether you are paying someone, running a business, or learning. We will point you to the right guide."
+  actions:
+    - { label: "Contact us", href: /pages/contact/ }
+    - { label: "Download Blitz", href: /pages/download/, download: true, ghost: true }
+groups:
+  - { id: basics, title: "Start here", from: 0, to: 5 }
+  - { id: payments, title: "How paying works", from: 5, to: 12 }
+  - { id: money, title: "Bitcoin & dollars, same wallet", from: 12, to: 16 }
+  - { id: security, title: "Keep control", from: 16, to: 22 }
+faq:
+  - q: "What is Blitz Wallet?"
+    a: 'Blitz is a Bitcoin and Lightning wallet for iOS, Android, and the web. It uses Spark for payments and supports on-chain Bitcoin, Lightning addresses, gifts, pools, Nostr Wallet Connect, and point of sale.'
+  - q: "Is Blitz self-custodial?"
+    a: 'Yes. Your 12-word backup generates your keys on your device. Neither Blitz nor Spark can move your funds. See the <a href="/pages/security/">security explanation</a> and <a href="/pages/self-custody/">seed phrase guide</a>.'
+  - q: "Is it free?"
+    id: fees
+    a: 'The app has no monthly charge. Blitz-to-Blitz contact payments have no Blitz transaction fee. Other payment routes and swaps may have fees; check the app before confirming.'
+  - q: "Which devices work?"
+    a: 'iOS (App Store), Android (Play Store + Zapstore), and any browser via <a href="https://wallet.blitzwalletapp.com">wallet.blitzwalletapp.com</a>. Same wallet logic everywhere. <a href="/pages/download/">Download options</a>.'
+  - q: "Do I need to submit ID to create a Blitz wallet?"
+    a: 'Blitz does not require government ID to create a wallet. Third-party providers used for some payment routes may have their own terms and requirements.'
+  - q: "What is Spark & Lightning?"
+    a: 'Lightning is a Bitcoin payment network. <a href="https://docs.spark.money" target="_blank" rel="noopener">Spark</a> is a Bitcoin Layer 2 used by Blitz for wallet payments. Spark supports fast transfers without requiring you to manage Lightning channels. Spark operators participate in normal state changes; see the <a href="/pages/spark-wallet/">Spark wallet guide</a>.'
+  - q: "Can I pay any Lightning QR?"
+    a: 'Blitz supports compatible Lightning payment requests, LNURL, Lightning addresses, on-chain Bitcoin, and Spark payment requests. A payment can still fail if the request, amount, or route is not supported. You can also receive at a Blitz Lightning address such as <code>you@blitzwalletapp.com</code>.'
+  - q: "What are Gifts, Pools and Paylinks?"
+    id: payment-links
+    a: '<a href="/pages/gifts/">Gifts</a> = send via a shareable link that the recipient claims in Blitz. <a href="/pages/pools/">Pools</a> = collect as a group with one shared link. Paylinks = payment links that anyone can pay from any compatible Lightning wallet or with USDT/USDC. The product adds no extra gift or Pool fee, but the underlying payment or network fee still applies.'
+  - q: "Do I need the recipient’s invoice?"
+    a: 'Not for Blitz contacts. Pick a name and send. For other people, use their Lightning address or scan their QR code or invoice.'
+  - q: "Can I get paid while offline?"
+    a: 'Some supported Spark payment flows can receive while your phone is offline. Lightning behavior depends on the payment type and service availability. A sender still needs a valid payment request or Lightning address.'
+  - q: "Can I send or receive on-chain Bitcoin?"
+    a: 'Yes. Blitz supports on-chain Bitcoin send and receive options where available. Miner fees and confirmation times vary with network conditions.'
+  - q: "Are gifts and pools free?"
+    a: 'There is no extra Blitz fee to create a gift or pool. The underlying Lightning, Spark, on-chain, or stablecoin payment may have a network or service fee shown before confirmation.'
+  - q: "What is USDB?"
+    a: 'USDB is a dollar-pegged stablecoin on Spark issued by <a href="https://brale.xyz" target="_blank" rel="noopener">Brale</a>. Check current reserve and redemption disclosures from Brale before using USDB. Hold 10 or more USDB to earn up to 6% back, paid daily in BTC. Program terms can change, so check the app. Stablecoins carry issuer and platform risk. <a href="/pages/stablecoins/">USDB details</a>.'
+  - q: "Can I use USDT & USDC?"
+    a: 'Yes. Receive USDC or USDT via accumulation addresses on 9 supported networks: Arbitrum, Base, BNB Chain, Ethereum, Optimism, Plasma, Polygon, Solana, and Tron. Blitz can auto-convert to BTC or USDB. Swap inside Blitz via Flashnet.'
+  - q: "Why dollars on Bitcoin?"
+    a: 'Choose BTC or Dollars based on how you want to receive and use funds. Bitcoin’s price changes; USDB is a dollar-denominated stablecoin with issuer, redemption, and network risks. Review the current quote, route, and fee before confirming a swap.'
+  - q: "Is there a fee to hold dollars?"
+    a: 'No holding fee. Small swap fees apply. Hold 10 or more USDB to earn up to 6% back, paid daily in BTC. Program terms can change, so check the app. Stablecoins carry issuer and platform risk.'
+  - q: "What if I lose my phone?"
+    a: 'Use the 12-word seed phrase to restore wallet keys in supported Blitz flows. If you lose the phrase and have no copy, key access may be lost. This does not establish that Spark funds can be moved when operators are unavailable. <a href="/pages/security/">See the recovery requirements</a>.'
+  - q: "Can Spark operators stop a normal payment?"
+    a: 'Spark operators participate in ordinary Spark transfers. If they are unavailable or do not cooperate, normal Spark transfers can be delayed or stop. See the <a href="/pages/security/">security and recovery explanation</a>.'
+  - q: "Can I recover if Blitz disappears?"
+    a: 'Spark’s unilateral exit lets you withdraw to the Bitcoin blockchain without operators. Today it’s a command-line process with on-chain fees and waiting periods, and it isn’t built into Blitz. Read the <a href="/pages/security/">security page</a>.'
+  - q: "Is Blitz open-source?"
+    a: 'Yes. Apache 2.0 at <a href="https://github.com/BlitzWallet/BlitzWallet" target="_blank" rel="noopener">GitHub</a>.'
+  - q: "Do merchants pay more?"
+    a: 'No monthly fee for Point of Sale. Same low fees as personal payments. <a href="/pages/point-of-sale/">POS details</a>.'
+---
+{% extends "layouts/page.njk" %}
+{% from "components/sections.njk" import pageHero, close as closeSection %}
+
+{# Overrides content: the layout's single FAQ list can't hold the four headed groups. #}
+{% block content %}
+  {{ pageHero(hero) }}
+  {%- for g in groups %}
+  <section class="faq-sec" id="{{ g.id }}" aria-labelledby="{{ g.id }}-title">
+    <div class="wrap faq-sec__grid">
+      <div><h2 class="sec-title" id="{{ g.id }}-title">{{ g.title }}</h2></div>
+      <div class="faq-sec__list">
+        {%- for q in faq %}{% if loop.index0 >= g.from and loop.index0 < g.to %}
+        <details class="faq-sec__item"{% if q.id %} id="{{ q.id }}"{% endif %}>
+          <summary>{{ q.q }}<span class="faq-sec__sign" aria-hidden="true"></span></summary>
+          <p>{{ q.a | safe }}</p>
+        </details>
+        {%- endif %}{% endfor %}
+      </div>
+    </div>
+  </section>
+  {%- endfor %}
+  {{ closeSection(close) }}
+{% endblock %}

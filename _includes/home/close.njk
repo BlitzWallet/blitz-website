@@ -1,0 +1,17 @@
+{#- Sections 7-8: there's more, the download close, and the FAQ (mirrors the
+    FAQPage in seo/home-jsonld.njk; technical words are fine from here on).
+    Markup comes from the shared macros in components/sections.njk. -#}
+{% from "components/sections.njk" import section, tiles, close, faq %}
+{%- set more = [
+  { label: "Hold dollars", note: "Keep part of your money steady in dollars and still pay anywhere Bitcoin works.", href: "/pages/stablecoins/", svg: '<circle cx="10" cy="10" r="7"/><path d="M12.5 7.5c-.4-.9-1.3-1.4-2.5-1.4-1.4 0-2.5.8-2.5 1.9 0 2.6 5 1.3 5 4 0 1.1-1.1 1.9-2.5 1.9-1.3 0-2.2-.6-2.6-1.5M10 4.75v1.4M10 13.9v1.35"/>' },
+  { label: "Your own Blitz address", note: "you@blitzwalletapp.com, so anyone can pay you.", href: "/pages/lightning-address/", svg: '<circle cx="10" cy="10" r="3"/><path d="M13 10v1.25a2.25 2.25 0 0 0 4.5 0V10A7.5 7.5 0 1 0 14 16.1"/>' },
+  { label: "Point of sale", note: "Take payments at your counter, with tips.", href: "/pages/point-of-sale/", svg: '<path d="M3.5 8.5V16a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V8.5M2.5 4.5l1.5-2h12l1.5 2v2a2.25 2.25 0 0 1-4.5 0 2.25 2.25 0 0 1-4.5 0 2.25 2.25 0 0 1-4.5 0z"/><path d="M8 17v-4h4v4"/>' },
+  { label: "Savings goals", note: "Save toward something in dollars.", href: "/pages/dollar-goals/", svg: '<circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="4"/><circle cx="10" cy="10" r="1"/>' },
+  { label: "Accounts", note: "Spending, savings and business, apart.", href: "/pages/accounts/", svg: '<path d="M10 2.5l7.5 4-7.5 4-7.5-4z"/><path d="M2.5 10l7.5 4 7.5-4M2.5 13.5l7.5 4 7.5-4"/>' },
+  { label: "Spending insights", note: "See what came in and what went out each month.", href: "/pages/analytics/", svg: '<path d="M3 17h14M5.5 13.5V10M10 13.5V5.5M14.5 13.5v-6"/>' }
+] -%}
+{% call section("more", "And there's more.", "Everything else Blitz does.", recess=true) %}
+  {{ tiles(more) }}
+{% endcall %}
+{{ close() }}
+{{ faq(homeFaq) }}

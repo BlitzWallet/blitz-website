@@ -1,0 +1,55 @@
+{#- Shared UI macros. Import with: {% from "components/ui.njk" import phone, stores, avatar, chip, words, emptyState %} -#}
+
+{#- App Store + Google Play buttons. -#}
+{% macro stores(class="") -%}
+<div class="stores {{ class }}">
+  <a class="store" href="{{ site.links.appStore }}" rel="noopener"><i style="--icon: url(/src/assets/images/apple.svg)" aria-hidden="true"></i><span><small>Download on the</small>App Store</span></a>
+  <a class="store" href="{{ site.links.playStore }}" rel="noopener"><i style="--icon: url(/src/assets/images/google-play.svg)" aria-hidden="true"></i><span><small>Get it on</small>Google Play</span></a>
+</div>
+{%- endmacro %}
+
+{#- Phone frame. Put screen markup in the call body; size everything inside
+    in calc(var(--px) * N) where N is points on a 393pt-wide iPhone.
+    plate: light | dim | out | theme (follows the visitor's theme). -#}
+{% macro phone(plate="light", class="", label="", time="9:41") -%}
+<div class="phone {{ class }}"{% if label %} role="img" aria-label="{{ label }}"{% endif %}>
+  <div class="phone__screen plate-{{ plate }}">
+    <span class="phone__island"></span>
+    <div class="phone__status" aria-hidden="true"><span>{{ time }}</span><svg viewBox="0 0 54 12" style="height:calc(var(--px)*12)"><rect x="0" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="5" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="10" y="1" width="3" height="11" rx="1" fill="currentColor"/><rect x="28" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="30" y="2.5" width="16" height="7" rx="2" fill="currentColor"/><rect x="51" y="4" width="2" height="4" rx="1" fill="currentColor" opacity=".4"/></svg></div>
+    {{ caller() if caller }}
+  </div>
+</div>
+{%- endmacro %}
+
+{#- Initials avatar. tone: blue | rose | mint | sand | lilac -#}
+{% macro avatar(initials, tone="blue", class="") -%}
+<span class="avatar {{ class }}" data-tone="{{ tone }}" aria-hidden="true">{{ initials }}</span>
+{%- endmacro %}
+
+{#- Payment notification chip in the app's own wording. -#}
+{% macro chip(initials, title, sub, tone="blue", class="") -%}
+<div class="chip {{ class }}">{{ avatar(initials, tone) }}<div><strong>{{ title }}</strong><small>{{ sub }}</small></div></div>
+{%- endmacro %}
+
+
+{#- Headline words, each in a span with its index (--i) so CSS can fade them
+    in one after another. start offsets the index for a second sentence. -#}
+{% macro words(text, start=0) -%}
+{%- for w in text.split(" ") %}<span class="w" style="--i:{{ start + loop.index0 }}">{{ w }}</span>{% if not loop.last %} {% endif %}{% endfor -%}
+{%- endmacro %}
+
+{#- Empty / error state (app EmptyState.js). Styles: .empty in components.css.
+    icon: Lucide name. class: "empty--large", "empty--ink", "empty--danger".
+    Put optional buttons in the call body; attrs adds e.g. id or hidden. -#}
+{% macro emptyState(icon, title, sub="", class="", attrs="") -%}
+<div class="empty {{ class }}" {{ attrs | safe }}>
+  <span class="empty__disc">{% icon icon %}</span>
+  <h2 class="empty__title">{{ title }}</h2>
+  {%- if sub %}
+  <p class="empty__sub">{{ sub }}</p>
+  {%- endif %}
+  {%- if caller %}
+  <div class="empty__action">{{ caller() }}</div>
+  {%- endif %}
+</div>
+{%- endmacro %}

@@ -1,0 +1,144 @@
+/* Tip flow (tips_page.njk). Panel, buttons, inputs, QR, option lists, sheets,
+   screens and notices come from flow.css and .cta; this is what only the tip
+   screens need (profile, amount keypad). */
+@layer sections {
+  .tips-container {
+    display: none; /* tips.js sets flex once the profile has loaded */
+  }
+  .profile-loader {
+    display: grid;
+    place-items: center;
+    align-self: center;
+    min-height: 24rem;
+  }
+  .profile-loader.hidden,
+  .input-screen.hidden {
+    display: none;
+  }
+  .profile-loader__spinner {
+    display: inline-block;
+    width: 2rem;
+    height: 2rem;
+    border: 3px solid var(--surface-2);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: tips-spin 0.8s linear infinite;
+  }
+  @keyframes tips-spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+
+  /* ----------------------------------------------------------- Amount */
+  .input-screen {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: min(36rem, 70dvh);
+  }
+  .input-actions {
+    display: flex;
+    justify-content: space-between;
+  }
+  .profile-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .avatar-toggle {
+    position: relative;
+    width: 6rem;
+    height: 6rem;
+    margin-bottom: 0.75rem;
+    cursor: pointer;
+  }
+  .avatar-primary,
+  .avatar-badge {
+    position: absolute;
+    overflow: hidden;
+    border-radius: 50%;
+    transform-origin: bottom right;
+    transition: all 200ms var(--ease-ui);
+  }
+  .avatar-primary {
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: var(--blue);
+    color: #fff;
+    font-size: 1.4rem;
+    font-weight: 500;
+    z-index: 1;
+  }
+  .avatar-primary img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .avatar-badge {
+    right: -3px;
+    bottom: -3px;
+    width: 2rem;
+    height: 2rem;
+    z-index: 2;
+  }
+  .avatar-badge svg {
+    width: 100%;
+    height: 100%;
+  }
+  /* Flipped: the identicon takes the large spot, the picture shrinks. */
+  .avatar-toggle.flipped .avatar-primary {
+    scale: 0.32;
+    z-index: 2;
+  }
+  .avatar-toggle.flipped .avatar-badge {
+    right: 0;
+    bottom: 0;
+    width: 6rem;
+    height: 6rem;
+    z-index: 1;
+  }
+  .username-display {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    text-align: center;
+    font-size: 1.125rem;
+    font-weight: 500;
+    text-transform: capitalize;
+  }
+  .amount-section {
+    width: 100%;
+    margin-block: auto;
+  }
+  .amount-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 7.5rem;
+  }
+  /* tips.js shrinks both from 80px to fit long amounts. */
+  .dollar-sign,
+  .amount-input {
+    font-size: 80px;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .amount-input {
+    width: 3ch;
+    min-width: 1ch;
+    border: 0;
+    background: transparent;
+    outline: none;
+  }
+  .tip-button {
+    margin-top: auto;
+  }
+  .tip-button:not(.active) {
+    background: color-mix(in srgb, var(--ink) 6%, transparent);
+    color: var(--muted);
+    cursor: not-allowed;
+  }
+}

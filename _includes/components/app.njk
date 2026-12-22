@@ -1,0 +1,277 @@
+{#- Coded Blitz app screens, matching the real app (src/assets/images/app_redesign.png).
+    Use inside the phone() macro. Sizes are in --px (points on a 393pt screen). -#}
+
+{% macro icon(name) -%}
+<svg class="app-icon" viewBox="0 0 24 24" aria-hidden="true">
+{%- if name == "scan" %}<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/>
+{%- elif name == "swap" %}<path d="M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"/>
+{%- elif name == "chev" %}<path d="m9 18 6-6-6-6"/>
+{%- elif name == "home" %}<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+{%- elif name == "users" %}<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+{%- elif name == "wallet" %}<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>
+{%- elif name == "compass" %}<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.8 5.41a2 2 0 0 1-1.27 1.27L7.76 16.24l1.8-5.41a2 2 0 0 1 1.27-1.27z"/>
+{%- elif name == "clock" %}<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+{%- elif name == "plus" %}<path d="M5 12h14M12 5v14"/>
+{%- elif name == "back" %}<path d="m12 19-7-7 7-7M19 12H5"/>
+{%- elif name == "search" %}<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+{%- elif name == "star" %}<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>
+{%- elif name == "pencil" %}<path d="M17 3a2.8 2.8 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5z"/>
+{%- elif name == "gift" %}<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/>
+{%- elif name == "target" %}<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
+{%- elif name == "arrow-up" %}<path d="m5 12 7-7 7 7M12 19V5"/>
+{%- elif name == "arrow-down" %}<path d="M12 5v14m7-7-7 7-7-7"/>
+{%- elif name == "check" %}<path d="M20 6 9 17l-5-5"/>
+{%- elif name == "store" %}<path d="M3 9l1.5-5h15L21 9M4 9v11h16V9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/>
+{%- elif name == "qr" %}<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h3M20 17v4"/>
+{%- elif name == "map-pin" %}<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>
+{%- elif name == "settings" %}<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>
+{%- elif name == "user-plus" %}<path d="M2 21a8 8 0 0 1 13.29-6"/><circle cx="10" cy="8" r="5"/><path d="M19 16v6M22 19h-6"/>
+{%- elif name == "down" %}<path d="m6 9 6 6 6-6"/>
+{%- elif name == "x" %}<path d="M18 6 6 18M6 6l12 12"/>
+{%- elif name == "arrow-right" %}<path d="M5 12h14m-7-7 7 7-7 7"/>
+{%- elif name == "key" %}<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3"/>
+{%- endif -%}
+</svg>
+{%- endmacro %}
+
+{#- Home screen. Hooks for section scripts: [data-app-balance], .app-home__send -#}
+{% macro home(balance="₿210 000", dollars="$21.00", bitcoin="₿175 000", initials="AL") -%}
+<div class="app-home">
+  <div class="app-home__top">
+    <span class="app-round">{{ icon("scan") }}</span>
+    <span class="avatar app-home__me" data-tone="sand">{{ initials }}</span>
+  </div>
+  <p class="app-home__label">Total balance</p>
+  <p class="app-home__balance" data-app-balance>{{ balance }}</p>
+  <div class="app-home__actions">
+    <span class="app-pill app-pill--accent app-home__send">Send</span>
+    <span class="app-pill">Receive</span>
+    <span class="app-round app-round--lg">{{ icon("swap") }}</span>
+  </div>
+  <div class="app-home__cards">
+    <div class="app-card">
+      <span class="app-coin" style="background: var(--coin-usd)"><img src="/src/assets/images/dollarIcon.png" alt="" width="39" height="39" /></span>{{ icon("chev") }}
+      <p>Dollars</p><strong>{{ dollars }}</strong>
+    </div>
+    <div class="app-card">
+      <span class="app-coin" style="background: var(--coin-btc)"><img src="/src/assets/images/bitcoinIcon.png" alt="" width="39" height="39" /></span>{{ icon("chev") }}
+      <p>Bitcoin</p><strong>{{ bitcoin }}</strong>
+    </div>
+  </div>
+  <div class="app-tabs">
+    <span class="app-tabs__bar">
+      <span class="is-active">{{ icon("home") }}</span><span>{{ icon("users") }}</span><span>{{ icon("wallet") }}</span><span>{{ icon("compass") }}</span>
+    </span>
+    <span class="app-round app-round--xl">{{ icon("clock") }}</span>
+  </div>
+</div>
+{%- endmacro %}
+
+
+{#- ---------------------------------------------------------------------------
+    Shared pieces for the screens below. person = { name, ini, tone, handle? }.
+    Screens render inside phone(); sizes in --px. -#}
+{% macro av(p) -%}<span class="avatar" data-tone="{{ p.tone }}" aria-hidden="true">{{ p.ini }}</span>{%- endmacro %}
+
+{% macro tabbar(active="users") -%}
+<div class="app-tabs app-tabs--dock">
+  <span class="app-tabs__bar">
+    {%- for n in ["home", "users", "wallet", "compass"] %}<span{% if n == active %} class="is-active"{% endif %}>{{ icon(n) }}</span>{% endfor -%}
+  </span>
+  <span class="app-round app-round--xl">{{ icon("clock") }}</span>
+</div>
+{%- endmacro %}
+
+{% macro head(title, back=true) -%}
+<div class="app-head">
+  <span class="app-round">{% if back %}{{ icon("back") }}{% else %}{{ icon("plus") }}{% endif %}</span>
+  <p class="app-head__title">{{ title }}</p>
+  <span class="app-head__gap"></span>
+</div>
+{%- endmacro %}
+
+{#- Header row as the app draws it: round back button, centred title, optional
+    right-hand control (e.g. the SAT unit pill). -#}
+{% macro bar(title="", right="") -%}
+<div class="app-bar">
+  <span class="app-round">{{ icon("back") }}</span>
+  <p class="app-bar__title">{{ title }}</p>
+  {%- if right %}<span class="app-unit">{{ right }}{{ icon("down") }}</span>{% else %}<span class="app-bar__gap"></span>{% endif %}
+</div>
+{%- endmacro %}
+
+{#- People tab: big title, add-contact button, search, Favorites, All contacts. -#}
+{% macro people(favorites, contacts) -%}
+<div class="app-screen app-people">
+  <div class="app-top"><p class="app-title">People</p><span class="app-round">{{ icon("user-plus") }}</span></div>
+  <div class="app-search">{{ icon("search") }}<span>Search added contacts</span></div>
+  <p class="app-label">Favorites</p>
+  <div class="app-favs">
+    {%- for p in favorites %}<span class="app-fav">{{ av(p) }}<span>{{ p.name }}</span></span>{% endfor -%}
+  </div>
+  <p class="app-label">All contacts</p>
+  <div class="app-card app-list">
+    {%- for p in contacts %}
+    <div class="app-list__row">{{ av(p) }}<span class="app-list__text"><span>{{ p.name }}</span><small>@{{ p.handle }}</small></span>{{ icon("chev") }}</div>
+    {%- endfor %}
+  </div>
+  {{ tabbar("users") }}
+</div>
+{%- endmacro %}
+
+{#- Contact page: history grouped by day, Request / Pay.
+    rows: {day, dir: "in"|"out", label, memo?, time, amount}. Hook: .app-contact__pay -#}
+{% macro contact(p, rows) -%}
+<div class="app-screen app-contact">
+  <div class="app-top"><span class="app-round">{{ icon("back") }}</span><span class="app-top__end"><span class="app-round">{{ icon("star") }}</span><span class="app-round">{{ icon("pencil") }}</span></span></div>
+  <div class="app-contact__id">
+    {{ av(p) }}
+    <p class="app-contact__name">{{ p.name }}</p>
+    <p class="app-contact__handle">@{{ p.handle }}</p>
+  </div>
+  {%- for r in rows %}
+  {%- if loop.first or r.day != rows[loop.index0 - 1].day %}<p class="app-label">{{ r.day }}</p><div class="app-card app-history">{% endif %}
+    <div class="app-history__row">
+      <span class="app-round app-round--soft">{{ icon("arrow-down" if r.dir == "in" else "arrow-up") }}</span>
+      <span class="app-history__text"><span>{{ r.label }}</span><small>{% if r.memo %}{{ r.memo }} · {% endif %}{{ r.time }}</small></span>
+      <span class="app-history__amt">{{ r.amount }}</span>
+    </div>
+  {%- if loop.last or r.day != rows[loop.index0 + 1].day %}</div>{% endif %}
+  {%- endfor %}
+  <div class="app-dock app-dock--two">
+    <span class="app-pill">Request</span>
+    <span class="app-pill app-pill--accent app-contact__pay">Pay</span>
+  </div>
+</div>
+{%- endmacro %}
+
+{#- Send composer, the sentence screen: Pay <avatar> <name> / <amount> for <memo>.
+    Hooks: [data-memo] (add .is-placeholder for the grey "dinner" hint),
+    .app-composer__review, [data-emoji="🍕"]. -#}
+{% macro composer(p, amount, memo, title="Send") -%}
+<div class="app-screen app-composer">
+  {{ bar(title) }}
+  <p class="app-composer__line">Pay {{ av(p) }} {{ p.name }}<br /><span class="app-composer__amt">{{ amount }}</span> <span class="app-composer__for">for</span> <span class="app-composer__memo" data-memo>{{ memo }}</span></p>
+  <div class="app-dock app-composer__dock">
+    <div class="app-emojis" aria-hidden="true">
+      {%- for e in ["💵", "🏠", "⛽", "🍕", "☕"] %}<span data-emoji="{{ e }}">{{ e }}</span>{% endfor -%}
+    </div>
+    <span class="app-pill app-pill--accent app-composer__review">Review</span>
+  </div>
+</div>
+{%- endmacro %}
+
+{#- Review with the Slide to send slider. Hooks: .app-slider, .app-slider__thumb; --slide (0..1) moves the thumb. -#}
+{% macro review(p, amount, usd="$21.00") -%}
+<div class="app-screen app-review">
+  {{ bar("Send") }}
+  <p class="app-review__amount">{{ amount }}</p>
+  <span class="app-review__to">{{ av(p) }}<span>{{ p.name }}</span>{{ icon("chev") }}</span>
+  <div class="app-rows">
+    <div class="app-rows__row"><span>Fee</span><span>₿0</span></div>
+    <div class="app-rows__row"><span>Arrives</span><span>Instant</span></div>
+    <div class="app-rows__row"><span>USD amount</span><span>{{ usd }}</span></div>
+  </div>
+  <div class="app-slider">
+    <span class="app-slider__label">Slide to send</span>
+    <span class="app-slider__thumb">{{ icon("arrow-right") }}</span>
+  </div>
+</div>
+{%- endmacro %}
+
+{% macro success(p, amount) -%}
+<div class="app-screen app-success">
+  <span class="app-success__check">{{ icon("check") }}</span>
+  <p class="app-success__title">Sent successfully</p>
+  <p class="app-success__amount">{{ amount }}</p>
+  <span class="app-success__to">{{ av(p) }}{{ p.name }}</span>
+  <span class="app-pill app-pill--accent app-success__done">Done</span>
+</div>
+{%- endmacro %}
+
+{#- Split, step 1: pick up to 10 friends. people: person[]; the first `selected` are ticked. -#}
+{% macro addFriends(people, selected=0) -%}
+<div class="app-screen app-friends">
+  {{ bar("Add friends") }}
+  <div class="app-search">{{ icon("search") }}<span>Search contacts</span></div>
+  <div class="app-picks">
+    {%- for p in people %}{% if loop.index <= selected %}<span class="app-pick">{{ av(p) }}{{ p.name }}{% if not loop.first %}{{ icon("x") }}{% endif %}</span>{% endif %}{% endfor -%}
+  </div>
+  <p class="app-label">{{ selected }} of 10 selected</p>
+  <div class="app-card app-list">
+    {%- for p in people %}
+    <div class="app-list__row">{{ av(p) }}<span class="app-list__text"><span>{{ p.name }}</span><small>@{{ p.handle }}</small></span><span class="app-tick{% if loop.index <= selected %} is-on{% endif %}">{{ icon("check") }}</span></div>
+    {%- endfor %}
+  </div>
+  <div class="app-dock"><span class="app-pill app-pill--accent">Next</span></div>
+</div>
+{%- endmacro %}
+
+{#- Split, step 2: the total and each person's share. people: (person & {amount})[].
+    Hooks: [data-split-amt="<ini>"], [data-split-total]. -#}
+{% macro split(total, people, balance="₿175 000") -%}
+<div class="app-screen app-split">
+  {{ bar("Split", "₿") }}
+  <div class="app-card app-split__row app-split__total"><span>Total</span><span class="app-bubble" data-split-total>{{ total }}</span></div>
+  <hr class="app-split__rule" />
+  {%- for p in people %}
+  <div class="app-card app-split__row">{{ av(p) }}<span class="app-list__text"><span>{{ p.name }}</span><small>@{{ p.handle }}</small></span><span class="app-bubble" data-split-amt="{{ p.ini }}">{{ p.amount }}</span></div>
+  {%- endfor %}
+  <div class="app-dock app-dock--stack">
+    {{ payWith(balance) }}
+    <span class="app-pill app-pill--accent">Next</span>
+  </div>
+</div>
+{%- endmacro %}
+
+{#- "Pay with" source card. -#}
+{% macro payWith(balance="₿175 000") -%}
+<div class="app-card app-paywith">
+  <span class="app-coin" style="background: var(--coin-btc)"><img src="/src/assets/images/bitcoinIcon.png" alt="" width="39" height="39" /></span>
+  <span class="app-list__text"><small>Pay with</small><span>Bitcoin · {{ balance }}</span></span>{{ icon("chev") }}
+</div>
+{%- endmacro %}
+
+{#- "Spent in <month>" card. Standalone card: whoever places it outside a phone sets --px.
+    bars = [{usd: 0-100, btc: 0-100}] -#}
+{% macro money(month, total, bars, usdLabel="Dollars", btcLabel="Bitcoin") -%}
+<div class="app-card app-money">
+  <p class="app-money__title">Spent in {{ month }}</p>
+  <p class="app-money__total">{{ total }}</p>
+  <div class="app-money__bars" aria-hidden="true">
+    {%- for b in bars %}
+    <span class="app-money__pair"><i class="app-money__bar app-money__bar--usd" style="--h: {{ b.usd }}%"></i><i class="app-money__bar app-money__bar--btc" style="--h: {{ b.btc }}%"></i></span>
+    {%- endfor %}
+  </div>
+  <p class="app-money__legend"><span><i style="background: var(--coin-usd)"></i>{{ usdLabel }}</span><span><i style="background: var(--coin-btc)"></i>{{ btcLabel }}</span></p>
+</div>
+{%- endmacro %}
+
+{#- Accounts list with the Personal | Managed toggle. rows = [{name, emoji, amount?}] -#}
+{% macro accounts(tab="personal", rows=[]) -%}
+<div class="app-screen app-accounts">
+  <div class="app-head app-head--big"><p class="app-title">Accounts</p><span class="app-round">{{ icon("plus") }}</span></div>
+  <div class="app-seg" role="presentation">
+    <span{% if tab == "personal" %} class="is-active"{% endif %}>Personal</span><span{% if tab == "managed" %} class="is-active"{% endif %}>Managed</span>
+  </div>
+  <div class="app-card app-list">
+    {%- for r in rows %}
+    <div class="app-list__row"><span class="app-emoji-disc">{{ r.emoji }}</span><span><strong>{{ r.name }}</strong></span>{% if r.amount %}<span class="app-history__amt">{{ r.amount }}</span>{% endif %}</div>
+    {%- endfor %}
+  </div>
+  <span class="app-pill app-accounts__add">Add account</span>
+</div>
+{%- endmacro %}
+
+{#- What the person you set up sees. -#}
+{% macro joinManaged(ownerName="Alex") -%}
+<div class="app-screen app-join">
+  <span class="app-round app-round--xl app-join__icon">{{ icon("key") }}</span>
+  <p class="app-join__intro">You're joining a wallet that's managed for you.</p>
+  <div class="app-card app-rows app-join__rows">
+    <div class="app-rows__row"><span>Your wallet's recovery is managed for you.</span></div>
+    <div class="app-rows__row"><span>Managed by someone else</span><strong>{{ ownerName }}</strong></div>
+  </div>
+  <span class="app-pill app-pill--accent app-join__go">Continue</span>
+</div>
+{%- endmacro %}

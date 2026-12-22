@@ -1,0 +1,73 @@
+---
+title: "Dollar Goals: Save in Dollars, Earn BTC Rewards | Blitz Wallet"
+description: "Keep value in USDB dollars, earn optional BTC rewards, and set savings targets. Add Bitcoin or dollars, withdraw either, and track each Dollar Goal."
+ogTitle: "Dollar Goals: Save in Dollars, Earn BTC Rewards"
+ogDescription: "Save in USD, earn in BTC. General or specific goals with emoji, name, and amount."
+getBar: true
+crumb: Dollar Goals
+headline: "Dollar Goals: Save in Dollars, Earn BTC Rewards"
+article: {}
+hero:
+  title: "Keep your balance in dollars."
+  tone: "Earn BTC rewards."
+  lead: "Hold 10 or more USD to earn up to 6%, paid daily in BTC. Program terms can change, so check the app. Stablecoins carry issuer and platform risk."
+  actions:
+    - { label: "Create a Dollar Goal", href: /pages/download/, download: true }
+    - { label: "How USDB works", href: /pages/stablecoins/, ghost: true }
+howTo:
+  name: "How to create a Dollar Goal"
+  steps:
+    - title: "Create the goal"
+      text: "Choose name, emoji, and target amount. Save to general or make a new specific goal."
+    - title: "Add funds"
+      text: "Add Bitcoin or dollars. Pick the goal to credit."
+    - title: "Watch and manage"
+      text: "Track progress and eligible BTC rewards. Add more, withdraw, or update the target whenever you want."
+close:
+  title: "Create your first Dollar Goal."
+  line: "Make a goal, add $10, and track your balance and any eligible BTC rewards together."
+  actions:
+    - { label: "Open Blitz", href: /pages/download/, download: true }
+    - { label: "See analytics too", href: /pages/analytics/, ghost: true }
+faqTitle: "Dollar Goal questions"
+faq:
+  - q: "What are Dollar Goals?"
+    a: "Dollar Goals use USDB, dollars on Bitcoin via Spark, to help you set a general or specific savings target. You can add Bitcoin or dollars, withdraw either, and track activity."
+  - q: "Can I add or withdraw Bitcoin?"
+    a: "Yes. Add Bitcoin and convert it to USDB, or add dollars directly. You can withdraw to BTC or dollars, and Blitz shows the conversion rate and any swap fee before you confirm."
+  - q: "What rewards does a Dollar Goal offer?"
+    a: "Hold 10 or more USDB to earn up to 6% back, paid daily in BTC. Program terms can change, so check the app. Stablecoins carry issuer and platform risk."
+  - q: "Are Dollar Goals investment advice?"
+    a: "No. Dollar Goals are a wallet feature for organizing funds. Rewards, stablecoins, and Bitcoin each carry risks; review current terms and decide what is appropriate for you."
+---
+{% extends "layouts/page.njk" %}
+{% from "components/sections.njk" import section, cards, steps %}
+
+{% block body %}
+{% call section("how", "Save and spend.", "On your terms.") %}
+  {{ cards([
+    { icon: "wallet", title: "General and specific goals", text: "Keep dollars in the general Dollar Goal account, or create a specific goal with a custom name, emoji, and target amount. Save directly to either one and update the goal amount whenever you need to." },
+    { icon: "arrow-left-right", title: "Add and withdraw in BTC or dollars", text: "Add Bitcoin and convert it to USDB, or add dollars directly to hold and earn optional BTC rewards. Withdraw to BTC or dollars whenever you want, with the conversion rate and any swap fee shown before you confirm." }
+  ], 2) }}
+{% endcall %}
+
+{% call section("example", "Give every dollar a purpose.", "A practical example.", line="Dollar Goals help you organize your balance instead of trying to time the market. Keep a travel fund in dollars so spending stays predictable, or move part of it to BTC when you want Bitcoin exposure.", recess=true) %}
+  {{ cards([
+    { title: "Trip fund", text: "Create “Japan trip” with a $2,000 target. Add BTC or dollars over time, track progress, and withdraw when it's time to spend." },
+    { title: "Emergency buffer", text: "Keep a general Dollar Goal in USDB so the amount stays in dollars. Review issuer and platform risk before you hold stablecoins." },
+    { title: "Business reserve", text: "Keep a reserve separate from daily spending, then use <a href='/pages/analytics/'>Analytics</a> to review deposits, withdrawals, and any eligible rewards." }
+  ], 3) }}
+{% endcall %}
+
+{% call section("track", "See rewards, deposits,", "and withdrawals.") %}
+  {{ cards([
+    { icon: "line-chart", title: "All Dollar Goal activity", text: "View your eligible BTC rewards, deposits, and withdrawals together in one list." },
+    { icon: "target", title: "Per-goal view", text: "Open any goal to add or withdraw funds, check its activity, and change the target when you need to." },
+    { icon: "piggy-bank", title: "General account", text: "No specific goal yet? Use the general Dollar Goals account. You still get the same reward eligibility and flexibility." }
+  ], 3) }}
+{% endcall %}
+
+{% call section("how-to-create", "Create a goal.", "In 30 seconds.", recess=true) %}
+  {{ steps(howTo.steps) }}
+{% endcall %}
+{% endblock %}

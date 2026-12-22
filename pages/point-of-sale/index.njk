@@ -1,0 +1,90 @@
+---
+title: "Lightning POS App for Bitcoin Businesses | Blitz Wallet"
+description: "Blitz Point of Sale helps businesses accept supported Bitcoin and stablecoin payments with no hardware, payment tracking, and tips."
+ogTitle: "Lightning POS App for Bitcoin Businesses | Blitz Wallet"
+ogDescription: "No hardware. Accept supported Lightning and stablecoin payments, manage tips, and review sales history in Blitz Point of Sale."
+getBar: true
+crumb: Point of Sale
+hero:
+  title: "Accept Lightning payments"
+  tone: "at your business."
+  lead: "Blitz Point of Sale runs on your phone. Customers scan a QR to pay and you get paid right away. Tips are tracked automatically."
+  actions:
+    - { label: "Open POS", href: "https://pay.blitzwalletapp.com" }
+    - { label: "Get the app", href: /pages/download/, download: true, ghost: true }
+howTo:
+  name: "How to accept Bitcoin with Blitz Point of Sale"
+  description: "Open Blitz POS, enter a sale, and show a QR code for payment."
+  steps:
+    - title: "Open POS"
+      text: 'Open pay.blitzwalletapp.com or the Blitz app and add your items or prices.'
+    - title: "Enter the amount"
+      text: "Type an amount or tap an item, choose whether to show a tip screen, and display the QR code."
+    - title: "Get paid and track the sale"
+      text: "The customer scans and pays. Confirm the payment and review sales, tips, and payout settings."
+faqTitle: "POS questions"
+faq:
+  - q: "Do I need new hardware?"
+    a: 'No. Use your phone or desktop at <a href="https://pay.blitzwalletapp.com" target="_blank" rel="noopener">pay.blitzwalletapp.com</a>. Customers scan a QR and pay from any compatible Lightning wallet or with USDT/USDC.'
+  - q: "How do payouts work?"
+    a: "Payments settle to your Blitz wallet. Configure items, tips, and view sales history in the POS flow."
+  - q: "Do customers need Blitz to pay?"
+    a: "No. Customers can pay the QR code from any compatible Lightning wallet, or use supported USDT or USDC flows."
+close:
+  title: "Add a QR to your counter today."
+  line: "No application or paperwork. Just open POS and take your first Bitcoin payment."
+  actions:
+    - { label: "Launch POS", href: "https://pay.blitzwalletapp.com" }
+    - { label: "See features", href: /features/, ghost: true }
+---
+{% extends "layouts/page.njk" %}
+{% from "components/sections.njk" import section, cards, steps %}
+
+{% block head %}{{ super() }}
+<script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Blitz Point of Sale",
+        "applicationCategory": "FinanceApplication",
+        "url": "https://blitzwalletapp.com/pages/point-of-sale/",
+        "description": "Accept Bitcoin and stablecoin payments at any business.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+</script>
+{% endblock %}
+
+{% block body %}
+{% call section("why", "Payments clear.", "Before you finish the sale.") %}
+  {{ cards([
+    { icon: "zap", title: "Fast payment confirmation", text: '<a href="https://docs.spark.money" target="_blank" rel="noopener">Lightning and Stablecoins</a> clear in under a minute. You do not wait days for a bank to post. You see confirmation right away.' },
+    { icon: "coins", title: "Low fees, no terminal rental", text: "No card machine. No 2 to 3 percent card fee. You pay small Lightning or Swap fee." },
+    { icon: "globe", title: "Anyone can pay", text: "One QR works for everyone. A tourist with USDT on Tron and a local with a Lightning wallet can both pay it. Blitz accepts BTC, USDB, USDT and USDC." }
+  ]) }}
+{% endcall %}
+
+{% call section("how", "Three taps.", "To your first sale.", recess=true) %}
+  {{ steps([
+    { title: "Open POS", text: 'Go to <a href="https://pay.blitzwalletapp.com" target="_blank" rel="noopener">pay.blitzwalletapp.com</a> or open Blitz app. Add your items and prices once.' },
+    { title: "Enter amount", text: "Type amount or tap an item. Choose to add a tip screen. Show the QR to the customer." },
+    { title: "Get paid & track", text: "Customer scans and pays. When the payment settles, you see “Payment received” in the app. View sales, tips, and payout settings in one place." }
+  ]) }}
+{% endcall %}
+
+{% call section("store", "Set up your store.", "In minutes.") %}
+  {{ cards([
+    { title: "Customize your store", text: "Add your logo, store name and display currency. The checkout screen matches your brand." },
+    { title: "Add products", text: "Add products with a name and price. Tap to add them to a sale so you do not have to type the amount each time." },
+    { title: "Tips for staff", text: "Collect tips with each sale and keep a clear record of what goes to staff." },
+    { title: "Use Anywhere", text: "All you need is a device connected to the internet and a browser." }
+  ], 2) }}
+{% endcall %}
+
+{% call section("who", "Who uses it.", recess=true) %}
+  {{ cards([
+    { title: "Cafe and food truck", text: "Tap menu items and show a QR. Take payment in Bitcoin or Stablecoins. Tips are tallied for staff." },
+    { title: "Market and pop-up", text: "No power outlet or card reader needed. A phone is enough. Tourists can pay with the wallets they already use." },
+    { title: "Freelancer and online", text: 'Create a <a href="/features/">paylink</a> with a price and note and share it in chat. Clients can pay from any Lightning wallet. You get a notification when they do.' }
+  ]) }}
+{% endcall %}
+{% endblock %}

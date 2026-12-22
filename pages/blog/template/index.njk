@@ -1,0 +1,31 @@
+---
+# Copy this folder to pages/blog/<your-slug>/, then fill in every field. See ../README.md.
+layout: layouts/article.njk
+title: "Post title | Blitz"
+description: "One or two sentences for search results and link previews."
+ogType: article
+headline: "Post title"
+lead: "A sentence under the headline."
+author: { name: "Blitz Team", image: "/favicon.png" }
+date: 2026-01-01
+readTime: "2 minutes"
+back: { label: Blog, href: /pages/blog/ }
+crumb: "Post title"
+crumbs: [{ name: Blog, href: /pages/blog/ }]
+article: { type: BlogPosting }
+---
+<p>Opening paragraph.</p>
+
+<h2>Section heading</h2>
+<p>Body copy. Plain HTML, no classes needed.</p>
+<ul>
+  <li>A list item</li>
+  <li>Another, with a <a href="/pages/self-custody/">link</a></li>
+</ul>
+
+<h3>Sub-section</h3>
+<p>Images live in <code>./assets/</code> next to the post.</p>
+<img width="300" style="display: block; margin-inline: auto" src="./assets/screenshot.webp" alt="Describe the screenshot" />
+
+<p>Best,</p>
+<p>Blitz Team</p>

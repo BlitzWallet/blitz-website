@@ -7,14 +7,14 @@ import { icons } from "lucide";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 // webDemo builds icon names at runtime, so it keeps the full Lucide bundle.
-const SKIP = new Set(["node_modules", "dist", ".git", "webDemo"]);
+const SKIP = new Set(["node_modules", "dist", ".git", "webDemo", "clone-workspace"]);
 
 function* walk(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     if (SKIP.has(entry.name)) continue;
     const path = join(dir, entry.name);
     if (entry.isDirectory()) yield* walk(path);
-    else if (/\.(html|js)$/.test(entry.name)) yield path;
+    else if (/\.(html|njk|js)$/.test(entry.name)) yield path;
   }
 }
 

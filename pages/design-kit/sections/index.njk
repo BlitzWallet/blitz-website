@@ -1,0 +1,94 @@
+---
+title: "Page sections | Blitz Wallet"
+description: "Internal reference for the shared page layout and section components."
+robots: noindex, nofollow
+getBar: true
+crumb: Page sections
+hero:
+  title: "Collect money together."
+  tone: "No chasing anyone."
+  lead: "Create a pool for a trip, a gift or a cause and share one link. Anyone can chip in, with or without Blitz."
+  video: /src/assets/app_videos/send-it-demo.mp4
+  poster: /src/assets/app_videos/send-it-demo-poster.jpg
+  label: "Blitz app: paying Sam Rivera $30 by name"
+howTo:
+  name: How to create a Blitz pool
+  steps:
+    - title: Create the pool
+      text: Name it and set a goal, like $1,000 for the lake house weekend.
+    - title: Share the link
+      text: Anyone can contribute with Bitcoin or dollars. No account needed.
+    - title: Track and close
+      text: See who chipped in and how close you are, then move the funds to your wallet.
+close:
+  title: "Start your first pool."
+  line: "Pick a name and a goal, share the link in chat, and watch it fill up."
+faq:
+  - q: Can people pay without Blitz?
+    a: Yes. The pool page takes Lightning payments and dollars. Contributors don't need a Blitz account.
+  - q: Who can close a pool?
+    a: The person who created it. They close the pool and move the funds to their wallet.
+  - q: What does it cost?
+    a: There is no extra Blitz pool fee. Each contribution pays its normal network fee, shown before confirming. <a href="/pages/faq/">More on fees</a>
+---
+{% extends "layouts/page.njk" %}
+{% from "components/sections.njk" import section, cards, artCard, tiles, steps, compare %}
+
+{% block body %}
+{# Theme switcher: this page follows the visitor's theme (plate-theme). #}
+<div class="wrap" style="display:flex;gap:.5rem;padding-block:1rem;justify-content:flex-end">
+  {% for t in [["light","Light"],["dim","Dim"],["out","Lights out"]] %}
+  <button class="cta cta--ghost" type="button" data-set-theme="{{ t[0] }}" style="min-height:2.25rem;font-size:.8125rem">{{ t[1] }}</button>
+  {% endfor %}
+</div>
+<script type="module">
+  import { setTheme } from "/src/js/site.js";
+  document.querySelectorAll("[data-set-theme]").forEach((b) => b.addEventListener("click", () => setTheme(b.dataset.setTheme)));
+</script>
+
+{% call section("how", "Three steps.", "Then it fills itself.", line='Set it up in about 30 seconds. <a class="text-link" href="/pages/pools/">How pools work</a>') %}
+  {{ steps(howTo.steps) }}
+{% endcall %}
+
+{% call section("why", "One link for everyone.", "Progress they can see.", recess=true, center=true) %}
+  {{ cards([
+    { icon: "link", title: "One link", text: "No app required to contribute. Open the link and pay." },
+    { icon: "chart-column", title: "Live progress", text: "See $780 of $1,000 raised and who chipped in.", href: "/pages/analytics/", link: "Spending insights" },
+    { icon: "globe", title: "Friends abroad", text: "Pay with dollars or Bitcoin in the same link." }
+  ]) }}
+{% endcall %}
+
+{% call section("split-demo", "Words beside a demo.", "The split layout.", line="Head on the left, a media well or coded app screen on the right. Add flip=true to swap.", split=true) %}
+  <div class="well" data-rise style="--d:2"><span class="tag">{{ "users" | icon | safe }} Lake house weekend</span></div>
+{% endcall %}
+
+{% call section("art", "Art over words.", "Cards with a media well.", recess=true) %}
+  <div class="cards" style="--cols:2">
+    {% call artCard("Pay at places near you", "Find shops that take Bitcoin on the map in Blitz.", "/pages/merchants/", "Places that take Bitcoin", 1) %}<span class="tag">{{ "map-pin" | icon | safe }} Corner Café</span>{% endcall %}
+    {% call artCard("Buy gift cards", "Shop everyday brands with Bitcoin or dollars.", "/pages/gift-cards/", "Gift cards with Bitcoin", 2) %}<span class="tag">{{ "gift" | icon | safe }} $25 gift card</span>{% endcall %}
+  </div>
+{% endcall %}
+
+{% call section("compare", "Pools vs the usual way.", "One link instead of a spreadsheet.") %}
+  {{ compare(["Method", "Setup", "Payers need an account?", "Tracking"], [
+    ["Blitz Pool", "One link", "No", "Live in the link"],
+    ["Payment app request", "Request each person", "Yes, same app", "Manual follow-up"],
+    ["Fundraiser site", "Campaign setup", "Platform account", "Campaign dashboard"]
+  ], caption="Ways to collect money from a group") }}
+{% endcall %}
+
+{% call section("dark", "One dark break.", "plate-dim on a single section.", plate="dim", center=true) %}
+  {{ cards([
+    { icon: "shield-check", title: "Your keys", text: "Blitz never holds your money." },
+    { icon: "zap", title: "Seconds", text: "Payments land almost instantly." }
+  ], 2) }}
+{% endcall %}
+
+{% call section("more", "And there's more.", "Everything else Blitz does.", recess=true) %}
+  {{ tiles([
+    { icon: "circle-dollar-sign", label: "Hold dollars", note: "Keep part of your money steady in dollars.", href: "/pages/stablecoins/" },
+    { icon: "at-sign", label: "Your own Blitz address", note: "you@blitzwalletapp.com", href: "/pages/lightning-address/" },
+    { icon: "store", label: "Point of sale", note: "Take payments at your counter.", href: "/pages/point-of-sale/" }
+  ]) }}
+{% endcall %}
+{% endblock %}

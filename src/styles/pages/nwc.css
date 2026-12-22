@@ -1,0 +1,71 @@
+/* /pages/nwc/: the connection request card in the hero (hidden unless the URL carries a request). */
+@layer sections {
+  .page-hero--media:not(:has(.nwc-pair:not([hidden]))) .page-hero__grid {
+    grid-template-columns: 1fr;
+  }
+  .page-hero--media:not(:has(.nwc-pair:not([hidden]))) .page-hero__media {
+    display: none;
+  }
+  /* The request card is taller than the title: start level with it. */
+  .page-hero--media .page-hero__grid {
+    align-items: start;
+  }
+  .nwc-pair {
+    display: grid;
+    gap: 1rem;
+    width: 100%;
+    max-width: 30rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: var(--hair);
+    border-radius: var(--r-card);
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .nwc-pair[hidden] {
+    display: none;
+  }
+  .nwc-pair h2 {
+    font-size: 1.4rem;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .nwc-pair__app {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .nwc-pair__muted {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .nwc-pair ol {
+    padding-left: 1.1rem;
+  }
+  .nwc-pair__qr {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+  }
+  /* White in every theme so cameras can read the code. */
+  .nwc-pair__code {
+    padding: 0.875rem;
+    border-radius: 12px;
+    background: var(--white);
+  }
+  .nwc-pair__hint {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+  .nwc-pair__hint svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  .nwc-pair__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+}

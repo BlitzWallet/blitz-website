@@ -1,0 +1,45 @@
+{#- Long-form page: blog post, guide or policy. Content is plain HTML/Markdown
+    styled by .prose. Front matter (besides base.njk's):
+      headline: the h1 (defaults to the title before " | ")
+      lead:     a sentence under it
+      author:   { name, image? }   date / updated: "2026-12-19"   readTime: "6 min read"
+      back:     { label, href }    small link above the h1 (e.g. Blog)
+      article:  true | { … }       → Article JSON-LD (dates/author filled from above)
+      faq, close (default false here), crumb, crumbs: as in page.njk -#}
+{% extends "layouts/base.njk" %}
+{% from "components/sections.njk" import faq as faqSection, close as closeSection %}
+{%- set article = article and { type: article.type, datePublished: date | isoDate if date, dateModified: updated | isoDate if updated, author: author.name if author } -%}
+{% block head %}{% include "seo/page-jsonld.njk" %}{% endblock %}
+{% block content %}
+<article class="article">
+  <header class="article-head">
+    <div class="wrap article-head__inner">
+      {%- if back %}
+      <p class="article-head__crumb"><a href="{{ back.href }}">{{ back.label }}</a></p>
+      {%- endif %}
+      <h1>{{ headline or title.split(" | ")[0] }}</h1>
+      {%- if lead %}<p class="article-head__lead">{{ lead }}</p>{% endif %}
+      {%- if author or date or readTime %}
+      <p class="article-head__meta">
+        {%- if author.image %}<img src="{{ author.image }}" alt="" width="36" height="36" />{% endif %}
+        {%- if author %}<span><strong rel="author">{{ author.name }}</strong></span>{% endif %}
+        {%- if date %}<span><time datetime="{{ date | isoDate }}">{{ date | longDate }}</time></span>{% endif %}
+        {%- if updated %}<span>Updated <time datetime="{{ updated | isoDate }}">{{ updated | longDate }}</time></span>{% endif %}
+        {%- if readTime %}<span>{{ readTime }}</span>{% endif %}
+      </p>
+      {%- endif %}
+    </div>
+  </header>
+  <div class="wrap article-body">
+    <div class="prose">
+      {% block body %}{{ content | safe }}{% endblock %}
+    </div>
+  </div>
+</article>
+{%- if close %}
+{{ closeSection(close if close !== true else {}) }}
+{%- endif %}
+{%- if faq %}
+{{ faqSection(faq, faqTitle or "Questions") }}
+{%- endif %}
+{% endblock %}

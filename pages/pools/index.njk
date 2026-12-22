@@ -1,0 +1,66 @@
+---
+title: "Payment Pools: Collect Money as a Group | Blitz Wallet"
+description: "Blitz Pools let you collect money from a group with one link. Create a goal, share the link, and track contributions live. Works globally on Lightning."
+ogTitle: "Payment Pools: Collect Money as a Group"
+ogDescription: "One link to collect for trips, gifts, or causes. Track contributions live."
+getBar: true
+crumb: Payment Pools
+headline: "Payment Pools: Collect Money as a Group"
+article: {}
+hero:
+  title: "Collect money."
+  tone: "Without chasing people."
+  lead: "Create a payment pool for a trip, gift, or cause and share one link. Anyone can contribute."
+  actions:
+    - { label: "Create a pool", href: /pages/download/, download: true }
+    - { label: "Send a gift instead", href: /pages/gifts/, ghost: true }
+howTo:
+  name: How to create a Blitz payment pool
+  description: Create a goal, share one link, and track group contributions in Blitz.
+  steps:
+    - title: Create the pool
+      text: "Set a goal amount and add a description. Blitz makes a web link such as <code>blitzwalletapp.com/pools/…</code>."
+    - title: Share the web link
+      text: Anyone can contribute with Bitcoin or Stablecoins. No spreadsheet to manage and no need to follow up on payments.
+    - title: Track and close
+      text: See each contributor, the amounts sent, and how close you are to the goal. Close the pool and move the funds to your wallet.
+close:
+  title: "Start your first pool."
+  line: "Pick a name and goal, share the link in chat, and track contributions as they come in. It takes about 30 seconds to set up."
+  actions:
+    - { label: "Create a pool in Blitz", href: /pages/download/, download: true }
+    - { label: "Hold the goal in USDB", href: /pages/stablecoins/, ghost: true }
+faq:
+  - q: Can people pay without Blitz?
+    a: Yes. Contributors can use the pool page with a compatible Lightning wallet or supported USDT/USDC flow. They do not need a Blitz account to contribute.
+  - q: Who can close a payment pool?
+    a: The pool creator decides when the collection is done, closes the pool, and moves the funds to their wallet. Contributors cannot close it through the pool.
+  - q: Can contributors get a refund through the pool?
+    a: The pool does not provide a contributor refund or close flow. Contributors should agree on the purpose and refund arrangements with the pool creator before paying.
+  - q: What does it cost?
+    a: There is no extra Blitz pool fee. Each contribution pays its normal Lightning, Spark, swap, or other network fee, shown before confirmation.
+---
+{% extends "layouts/page.njk" %}
+{% from "components/sections.njk" import section, cards, steps, compare %}
+
+{% block body %}
+{% call section("how", "Three steps.", "Create, share, close.") %}
+  {{ steps(howTo.steps) }}
+{% endcall %}
+
+{% call section("why", "Group collection.", "Without the extra work.", line="Use it for a group trip, team gift, club dues, charity drive, or shared deposit.", recess=true, center=true) %}
+  {{ cards([
+    { icon: "link", title: "One link for everyone", text: "No app required to contribute. Open the link and pay." },
+    { icon: "chart-column", title: "Live progress", text: "See $780 of $1,000 raised and who contributed. Progress updates as payments arrive." },
+    { icon: "globe", title: "Global by default", text: "Friends abroad can pay with USDT, USDC, or Lightning in the same link." }
+  ]) }}
+{% endcall %}
+
+{% call section("compare", "Pools vs other ways to split.") %}
+  {{ compare(["Method", "Setup", "Payers need an account?", "Tracking"], [
+    ["Blitz Pool", "One link", "No, any Lightning wallet, USDT, or USDC", "Live in the link"],
+    ["Splitwise request", "Track balances per person", "Everyone uses the service to settle", "Manual follow-up"],
+    ["GoFundMe-style fundraiser", "Campaign setup", "Platform account and payout setup", "Campaign dashboard"]
+  ], caption="Pools compared with other ways to split") }}
+{% endcall %}
+{% endblock %}

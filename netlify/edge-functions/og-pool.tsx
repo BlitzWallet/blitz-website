@@ -3,16 +3,8 @@ import type { Config, Context } from "@netlify/edge-functions";
 import { ImageResponse } from "https://deno.land/x/og_edge/mod.ts";
 import React from "https://esm.sh/react@18.2.0";
 
-const BLUE_DARK = "#21374f";
-const BLUE_MID = "#0e4f8a";
 const BLUE_LIGHT = "#0375f6";
 const BLUE_BRIGHT = "#38bdf8";
-const BLUE_BG = "#eef6ff";
-const WHITE = "#ffffff";
-const WHITE_DIM = "rgba(255,255,255,0.55)";
-const WHITE_FAINT = "rgba(255,255,255,0.15)";
-const WHITE_GLASS = "rgba(255,255,255,0.18)";
-const WHITE_BORDER = "rgba(255,255,255,0.28)";
 
 const FONTS = [
   {
@@ -23,15 +15,9 @@ const FONTS = [
   },
   {
     name: "Poppins",
-    weight: 700,
+    weight: 500,
     style: "normal" as const,
-    filePath: "Poppins-Bold.ttf",
-  },
-  {
-    name: "Poppins",
-    weight: 800,
-    style: "normal" as const,
-    filePath: "Poppins-ExtraBold.ttf",
+    filePath: "Poppins-Medium.ttf",
   },
 ];
 
@@ -61,7 +47,7 @@ function loadFonts(origin: string) {
 async function fetchFonts(origin: string) {
   return await Promise.all(
     FONTS.map(async ({ name, weight, style, filePath }) => {
-      const url = `${origin}/fonts/${filePath}`;
+      const url = `${origin}/public/fonts/${filePath}`;
       const res = await fetch(url);
       if (!res.ok) throw new Error(`font fetch failed: ${url} ${res.status}`);
       const data = await res.arrayBuffer();
@@ -111,41 +97,10 @@ function PoolCard({
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        background: BLUE_BG,
-        position: "relative",
-        overflow: "hidden",
+        background: "linear-gradient(135deg, #0476F6 0%, #009BF0 100%)",
         fontFamily: "'Poppins', sans-serif",
       }}
     >
-      {/* Soft blue blob — top-left */}
-      <div
-        style={{
-          position: "absolute",
-          top: -200,
-          left: -150,
-          width: 700,
-          height: 700,
-          borderRadius: "50%",
-          filter: "blur(20px)",
-          background:
-            "radial-gradient(circle, rgba(3,117,246,0.35) 0%, rgba(3,117,246,0) 68%)",
-        }}
-      />
-      {/* Soft green blob — bottom-right */}
-      <div
-        style={{
-          position: "absolute",
-          bottom: -200,
-          right: -150,
-          width: 700,
-          height: 700,
-          borderRadius: "50%",
-          filter: "blur(20px)",
-          background:
-            "radial-gradient(circle, rgba(3,117,246,0.35) 0%, rgba(3,117,246,0) 68%)",
-        }}
-      />
-
       {/* White card */}
       <div
         style={{
@@ -221,7 +176,7 @@ function PoolCard({
           <div
             style={{
               fontSize: dynamicFontSize(goalLabel, 360),
-              fontWeight: 700,
+              fontWeight: 500,
               color: "#000000",
               letterSpacing: "-2px",
               lineHeight: 1,
@@ -250,12 +205,11 @@ export default async (request: Request, context: Context) => {
   const { origin } = new URL(request.url);
   const p = url.searchParams;
 
-  const goalNumber = decodeURIComponent(p.get("goal") ?? "");
-  const progressPct = Number(p.get("pct") ?? 0);
+  const progressPct = Number(p.get("pct")) || 0;
   const fonts = await loadFonts(origin);
-  const goalAmount = Number(goalNumber ?? 0);
+  const goalAmount = Number(p.get("goal")) || 0;
 
-  const goalLabel = `${goalAmount.toLocaleString("en-US")} SAT`;
+  const goalLabel = `₿${goalAmount.toLocaleString("en-US")}`;
 
   const image = new ImageResponse(
     <PoolCard goalLabel={goalLabel} progressPct={progressPct} />,
