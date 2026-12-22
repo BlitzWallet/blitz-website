@@ -100,6 +100,9 @@
     z-index: 1;
   }
   .username-display {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    text-align: center;
     font-size: 1.125rem;
     font-weight: 500;
     text-transform: capitalize;
@@ -129,9 +132,6 @@
     border: 0;
     background: transparent;
     outline: none;
-  }
-  .amount-input::placeholder {
-    color: var(--muted);
   }
   .tip-button {
     margin-top: auto;

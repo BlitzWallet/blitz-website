@@ -49,11 +49,9 @@ close:
     { icon: "lock", title: "Operators help process transfers", text: "Spark operators participate in ordinary Spark state changes. If they are unavailable or do not cooperate, normal Spark transfers can be delayed or stop." },
     { icon: "refresh-cw", title: "Recovery has requirements", text: 'If Spark operators go offline, Spark’s unilateral exit lets you withdraw to Bitcoin without them, though today it’s a technical process that isn’t built into Blitz. Our <a href="/pages/security/">security page</a> explains the steps and limits.' }
   ]) }}
-  <div style="margin-top:1rem">
-    {{ cards([
-      { icon: "shield-alert", title: "Never share your seed phrase", text: "Never send your seed phrase by email, chat, or form. Blitz also publishes a browser-based recovery tool that asks for a seed; using it means entering the words on a website. Verify the official project and understand its limits before deciding whether to use it. Anyone who gets your words may control the wallet." }
-    ], 1) }}
-  </div>
+  {{ cards([
+    { icon: "shield-alert", title: "Never share your seed phrase", text: "Never send your seed phrase by email, chat, or form. Blitz also publishes a browser-based recovery tool that asks for a seed; using it means entering the words on a website. Verify the official project and understand its limits before deciding whether to use it. Anyone who gets your words may control the wallet." }
+  ], 1) }}
 {% endcall %}
 
 {% call section("compare", "How they compare.", "Custodial vs self-custodial.", recess=true) %}
@@ -72,10 +70,8 @@ close:
     { title: "Never share or screenshot", text: "Anyone with the words can take the funds. Do not email, save to the cloud, or share them. Blitz will never ask for them." },
     { title: "Test your recovery", text: "After backing up, try restoring on another device, then wipe it. If it works once, it will work when you need it." }
   ]) }}
-  <div style="margin-top:1rem">
-    {{ cards([
-      { icon: "lock", title: "Add a PIN & biometrics", text: "Blitz lets you lock the app with PIN, Face ID or fingerprint. Your wallet secret stays encrypted on device." }
-    ], 1) }}
-  </div>
+  {{ cards([
+    { icon: "lock", title: "Add a PIN & biometrics", text: "Blitz lets you lock the app with PIN, Face ID or fingerprint. Your wallet secret stays encrypted on device." }
+  ], 1) }}
 {% endcall %}
 {% endblock %}

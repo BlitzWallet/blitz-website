@@ -48,7 +48,8 @@
     }
 
     text("amount", amount);
-    show("amount");
+    el("amount").style.setProperty("--len", amount.length);
+    show("amount", value !== "");
     if (gift.description) {
       text("note", gift.description);
       show("note");

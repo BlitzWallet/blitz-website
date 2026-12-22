@@ -60,7 +60,6 @@
     --pastel-mint: #d5ebdd;
     --pastel-sand: #f2e4c9;
     --pastel-lilac: #e3ddf3;
-    --danger: #b42318;
 
     /* Type: Poppins only, one fluid scale ------------------------------ */
     --font: "Blitz Sats", "Poppins", ui-sans-serif, system-ui, sans-serif;
@@ -81,7 +80,12 @@
     --lh-body: 1.6;
 
     /* Space + layout ---------------------------------------------------- */
-    --gutter: clamp(1.25rem, 4vw, 3rem);
+    /* Full-bleed sections run under a notch in landscape; content clears it. */
+    --gutter: max(
+      clamp(1.25rem, 4vw, 3rem),
+      env(safe-area-inset-left, 0px),
+      env(safe-area-inset-right, 0px)
+    );
     --section: clamp(5.5rem, 11vw, 10rem);
     --wrap: 1320px;
     --wrap-text: 40rem;
@@ -140,6 +144,7 @@
     --paper-hover: #fafafb;
     --rule: #e4e4e7; /* 1px gaps in a tiled grid */
     --track: #f3f3f5; /* inset control track, link pill */
+    --danger: #b42318;
     color-scheme: light;
   }
 
@@ -167,6 +172,7 @@
     --paper-hover: color-mix(in srgb, var(--ink) 5%, var(--bg));
     --rule: var(--line);
     --track: var(--surface-2);
+    --danger: #ff9b8f;
     color-scheme: dark;
   }
 
@@ -190,6 +196,7 @@
     --paper-hover: color-mix(in srgb, var(--ink) 5%, var(--bg));
     --rule: var(--line);
     --track: var(--surface-2);
+    --danger: #ff9b8f;
     color-scheme: dark;
   }
 

@@ -53,7 +53,7 @@ faq:
 {% block body %}
 {% call section("ways", "Pick your way.", "Match what your sender has.", line="You only need one wallet. Share the address that matches how the other person wants to pay, and keep it as Bitcoin (BTC) or dollars (USDB). USDB is a dollar-denominated stablecoin with issuer and redemption risks.") %}
   {{ compare(["Method", "Use it when", "How fast", "Cost to you"], [
-    ["Lightning Address", "Everyday payments, tips, or your bio. It looks like an email: <code>you@blitzwalletapp.com</code>.", "Usually fast, route-dependent", "Route-dependent, check payment details"],
+    ["Lightning Address", "Everyday payments, tips, or your bio. It looks like an email: <code>you@<wbr>blitzwalletapp.com</code>.", "Usually fast, route-dependent", "Route-dependent, check payment details"],
     ["Lightning QR code", "You want an exact amount with a note. Works even if your phone is offline.", "Usually fast, route-dependent", "Route-dependent, check payment details"],
     ["Bitcoin on-chain address", "Large amounts, or sending from an exchange. Starts with <code>bc1...</code>.", "Waits for network confirmations", "Network fee varies with how busy Bitcoin is"],
     ["Digital dollar address", "Your sender only has USDT or USDC on a network like Ethereum, Solana, or Tron.", "Network-dependent, check route status", "Review the current fee before confirming"],
@@ -67,7 +67,7 @@ faq:
 
 {% call section("examples", "Real examples.", "Same wallet for all of them.", line="Pick the simplest one for your sender.") %}
   {{ cards([
-    { icon: "at-sign", title: "Lightning Address", text: "Add <code>username@blitzwalletapp.com</code> to your bio or tip page so anyone with a Lightning wallet can pay. It uses your Blitz username and also powers <code>blitzwalletapp.com/u/yourname</code>." },
+    { icon: "at-sign", title: "Lightning Address", text: "Add <code>username@<wbr>blitzwalletapp.com</code> to your bio or tip page so anyone with a Lightning wallet can pay. It uses your Blitz username and also powers <code>blitzwalletapp.com<wbr>/u/yourname</code>." },
     { icon: "zap", title: "Spark or Lightning QR code", text: "For an exact in-person request, create an invoice with an amount and note. Shops can use <a href='/pages/point-of-sale/'>Point of Sale</a> to add a logo and local prices." },
     { icon: "link", title: "Regular Bitcoin address", text: "For an exchange withdrawal or a larger transfer. Copy your <code>bc1...</code> address and follow its status in Blitz while the network confirms it." },
     { icon: "coins", title: "USDT and USDC", text: "Create an accumulation address for your sender's network and choose whether to receive BTC or USDB." },

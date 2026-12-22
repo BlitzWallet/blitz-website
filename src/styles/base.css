@@ -13,6 +13,19 @@
     scroll-padding-top: calc(var(--header-h) + 1rem);
   }
 
+  /* Focusing a field scrolls to the field, so leave room for its label too. */
+  input,
+  textarea {
+    scroll-margin-top: 3rem;
+  }
+  input:placeholder-shown {
+    text-overflow: ellipsis;
+  }
+  ::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+
   body {
     min-height: 100dvh;
     font-family: var(--font);
@@ -25,6 +38,39 @@
     overflow-x: clip;
     transition: background-color var(--dur-4) var(--ease-out),
       color var(--dur-4) var(--ease-out);
+  }
+
+  /* iOS Safari paints its bars with the page background, so it has to match
+     the paper at the top of these pages. Under a blue hero a thin pinned strip
+     is read instead (a real element, above the header, or Safari skips it):
+     blue on the hero, then white. Removing it would leave the bar blue.
+     The footer grows so the white never shows below it. */
+  @supports (-webkit-touch-callout: none) {
+    body:has(.page-hero, .article-head) {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--paper);
+    }
+    .bar-tint {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 101;
+      height: 6px;
+      background: var(--blue);
+      pointer-events: none;
+    }
+    .bar-tint.is-past {
+      background: var(--white);
+    }
+    /* The homepage's pinned hero colours the bars itself (home/hero.css). */
+    @media (prefers-reduced-motion: no-preference) and (min-height: 600px) {
+      .hero > .bar-tint {
+        display: none;
+      }
+    }
+    .site-footer {
+      flex: 1 0 auto;
+    }
   }
 
   /* Plates paint themselves; everything inside reads the semantic vars. */
@@ -96,6 +142,10 @@
     outline: 2px solid var(--accent);
     outline-offset: 3px;
     border-radius: 6px;
+  }
+  /* An open dialog takes focus itself (autofocus), so Safari does not ring its first link. */
+  dialog:focus-visible {
+    outline: none;
   }
 
   ::selection {

@@ -62,8 +62,11 @@
     var msat =
       Number(m[1]) * { m: 1e8, u: 1e5, n: 100, p: 0.1, "": 1e11 }[m[2]];
     if (msat >= 1000) {
-      document.getElementById("amount").textContent =
-        "₿" + Math.floor(msat / 1000).toLocaleString("en-US");
+      var amount = "₿" + Math.floor(msat / 1000).toLocaleString("en-US");
+      document.getElementById("amount").textContent = amount;
+      document
+        .getElementById("amount")
+        .style.setProperty("--len", amount.length);
     }
   }
 

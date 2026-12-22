@@ -16,7 +16,7 @@ export default async (request: Request, _context: Context) => {
       ? new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(rawAmount)
       : amount
         ? amount.toLocaleString("en-US")
-        : "—",
+        : null,
     icon: !showUSD,
     caption: name
       ? `Pay ${name}${description ? ` for ${description}` : ""}`

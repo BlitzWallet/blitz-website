@@ -109,6 +109,7 @@
       padding: var(--section) clamp(2rem, 6vw, 6rem) var(--section) var(--gutter);
     }
     .hero__device {
+      width: auto; /* --hw is the phone; the side padding is extra */
       margin: 0;
       padding: var(--section) clamp(var(--gutter), 10vw, 11rem) var(--section) 0;
     }

@@ -117,6 +117,16 @@
     width: 0.875rem;
     height: 0.875rem;
   }
+  /* Smallest phones: drop the emoji so name and price stay on one line. */
+  @media (max-width: 360px) {
+    .spend-map__tile {
+      display: none;
+    }
+    .spend-map__card {
+      grid-template-columns: 1fr auto;
+      white-space: nowrap;
+    }
+  }
 
   /* Gift cards: the brands' own card art. */
   .spend-card__art.spend-cards {

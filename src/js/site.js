@@ -17,6 +17,17 @@ addEventListener(
   { passive: true },
 );
 
+/* Safari's bars follow a blue hero until it scrolls away (base.css). Safari
+   samples an element's colour once, so swap in a new one to change it. */
+let barTint = document.querySelector(".bar-tint");
+if (barTint)
+  new IntersectionObserver(([e]) => {
+    const next = barTint.cloneNode();
+    next.classList.toggle("is-past", !e.isIntersecting);
+    barTint.replaceWith(next);
+    barTint = next;
+  }).observe(document.querySelector(".page-hero, .hero__blue"));
+
 /* Features panel: click/tap/keyboard are native (popovertarget); mouse users
    also get hover. Gated on pointerType so touch never takes the hover path. */
 const featuresBtn = document.querySelector("[data-features-toggle]");

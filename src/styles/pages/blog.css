@@ -1,5 +1,8 @@
 /* Blog index: whole card is the post link. */
 @layer sections {
+  .page-hero {
+    padding-bottom: 0; /* same ground as the list below: one gap, not two */
+  }
   .blog-card {
     position: relative;
     height: 100%;

@@ -569,12 +569,20 @@ let depositDetected = false;
 // Extract username from URL
 const username = window.location.pathname.split("/").filter(Boolean)[0];
 
+// What people read; `username` itself stays URL-encoded for the API paths.
+let displayName = username;
+try {
+  displayName = decodeURIComponent(username);
+} catch {
+  // Malformed escape: show it as it came.
+}
+
 // Update page elements
-document.title = `Tip ${username} - Blitz Wallet`;
+document.title = `Tip ${displayName} - Blitz Wallet`;
 
 document
   .querySelectorAll(".username-display")
-  .forEach((item) => (item.textContent = username));
+  .forEach((item) => (item.textContent = displayName));
 
 const loader = document.getElementById("profile-loader");
 const container = document.querySelector(".tips-container");
@@ -595,7 +603,7 @@ async function renderAvatar(profile) {
   const badgeEl = document.getElementById("avatar-badge");
   const toggleEl = document.getElementById("avatar-toggle");
 
-  primaryEl.textContent = username.charAt(0).toUpperCase();
+  primaryEl.textContent = displayName.charAt(0).toUpperCase();
 
   if (!uuid) {
     badgeEl.style.display = "none";
@@ -618,7 +626,7 @@ async function renderAvatar(profile) {
 
   if (hasProfileImage && storageBaseUrl) {
     const img = document.createElement("img");
-    img.alt = username;
+    img.alt = displayName;
     await new Promise((resolve) => {
       let settled = false;
       const done = () => {
@@ -650,7 +658,8 @@ function createCurrencySelector() {
   const currencyList = document.getElementById("currency-list");
 
   fiatCurrencies.forEach((currency) => {
-    const item = document.createElement("div");
+    const item = document.createElement("button");
+    item.type = "button";
     item.className = "currency-item";
     item.dataset.currency = currency.id;
     item.innerHTML = `
@@ -660,16 +669,30 @@ function createCurrencySelector() {
     item.addEventListener("click", () => selectCurrency(currency.id));
     currencyList.appendChild(item);
   });
+  const noMatch = document.createElement("p");
+  noMatch.className = "flow__note";
+  noMatch.textContent = "No currencies found.";
+  noMatch.hidden = true;
+  currencyList.appendChild(noMatch);
 
   // Setup event listeners
   const currencyButton = document.getElementById("currency-button");
   const currencyDropdown = document.getElementById("currency-dropdown");
   const currencySearch = document.getElementById("currency-search");
+  const currencyDropdownClose = document.getElementById(
+    "currency-dropdown-close",
+  );
 
   currencyButton.addEventListener("click", (e) => {
     e.stopPropagation();
     hideSwapHistory();
-    currencyDropdown.classList.toggle("active");
+    if (currencyDropdown.classList.toggle("active"))
+      currencyDropdownClose.focus();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    hideSwapHistory();
+    closeCurrencyDropdown();
   });
 
   // Past swaps dropdown — close button + outside-click (mirrors currency)
@@ -689,13 +712,10 @@ function createCurrencySelector() {
   document.addEventListener("click", () => hideSwapHistory());
 
   // Close button inside the dropdown
-  const currencyDropdownClose = document.getElementById(
-    "currency-dropdown-close",
-  );
   if (currencyDropdownClose) {
     currencyDropdownClose.addEventListener("click", (e) => {
       e.stopPropagation();
-      currencyDropdown.classList.remove("active");
+      closeCurrencyDropdown();
     });
   }
 
@@ -712,6 +732,7 @@ function createCurrencySelector() {
   currencySearch.addEventListener("input", (e) => {
     const searchTerm = e.target.value.toLowerCase();
     const items = currencyList.querySelectorAll(".currency-item");
+    let matches = 0;
 
     items.forEach((item) => {
       const code = item
@@ -723,16 +744,26 @@ function createCurrencySelector() {
 
       if (code.includes(searchTerm) || name.includes(searchTerm)) {
         item.style.display = "flex";
+        matches++;
       } else {
         item.style.display = "none";
       }
     });
+    noMatch.hidden = matches > 0;
   });
+}
+
+// Closing hides the focused control, so hand focus back to the opener.
+function closeCurrencyDropdown() {
+  const dropdown = document.getElementById("currency-dropdown");
+  if (!dropdown.classList.contains("active")) return;
+  dropdown.classList.remove("active");
+  document.getElementById("currency-button").focus();
 }
 
 function selectCurrency(currencyId) {
   selectedCurrency = currencyId;
-  document.getElementById("currency-dropdown").classList.remove("active");
+  closeCurrencyDropdown();
   document.getElementById("currency-search").value = "";
 
   // Reset search filter
@@ -884,11 +915,10 @@ async function fetchLightningInvoice() {
     }
   } catch (error) {
     console.error("Error:", error);
-    amountInput.value = "";
     tipButton.textContent = "Error - Try Again";
     tipButton.disabled = false;
     setTimeout(() => {
-      tipButton.textContent = "Pay";
+      tipButton.textContent = "Continue";
     }, 4000);
     showScreen("input-screen");
   }
@@ -952,7 +982,7 @@ function updateCurrencyGrid() {
   grid.innerHTML = networks
     .map(
       (n) =>
-        `<div class="network-card" id="card-${n}" onclick="selectStableNetwork('${n}')">${NETWORK_LABELS[n]}</div>`,
+        `<button type="button" class="network-card" id="card-${n}" onclick="selectStableNetwork('${n}')">${NETWORK_LABELS[n]}</button>`,
     )
     .join("");
 }
@@ -1037,7 +1067,7 @@ async function confirmStablecoin() {
     const json = await res.json();
 
     if (!json || json.status !== "SUCCESS" || !json.depositAddress) {
-      throw new Error(json.reason);
+      throw new Error(json?.reason || "");
     }
 
     depositAddress = json.depositAddress;
@@ -1140,49 +1170,19 @@ async function confirmStablecoin() {
     }
 
     // Wire copy handlers
-    const stableQrWrapper = document.getElementById("stable-qr-wrapper");
-    if (stableQrWrapper) {
-      stableQrWrapper.onclick = async () => {
-        try {
-          await navigator.clipboard.writeText(depositAddress);
-          showAlert("Copied!");
-        } catch (err) {
-          console.error("Failed to copy address:", err);
-        }
-      };
-    }
-
-    const copyAddrBtn = document.getElementById("copy-stable-addr-btn");
-    if (copyAddrBtn) {
-      copyAddrBtn.onclick = async (e) => {
-        e.stopPropagation();
-        try {
-          await navigator.clipboard.writeText(depositAddress);
-          showAlert("Copied!");
-        } catch (err) {
-          console.error("Failed to copy address:", err);
-        }
-      };
-    }
-
-    const copyQuoteBtn = document.getElementById("copy-quote-id-btn");
-    if (copyQuoteBtn) {
-      copyQuoteBtn.onclick = async (e) => {
-        e.stopPropagation();
-        try {
-          await navigator.clipboard.writeText(currentQuoteId || "");
-          showAlert("Copied!");
-        } catch (err) {
-          console.error("Failed to copy quote ID:", err);
-        }
-      };
-    }
+    document.getElementById("stable-qr-wrapper").onclick = () =>
+      copy(depositAddress);
+    document.getElementById("copy-stable-addr-btn").onclick = () =>
+      copy(depositAddress);
 
     showScreen("stable-pay-screen");
   } catch (err) {
     console.error("Swap creation failed:", err);
     if (errorEl) {
-      errorEl.textContent = err.message;
+      errorEl.textContent =
+        err instanceof TypeError
+          ? "Network error. Please try again."
+          : err.message || "Failed to create swap. Please try again.";
       errorEl.style.display = "block";
     }
     if (statusEl) statusEl.style.display = "none";
@@ -1406,34 +1406,29 @@ async function onSwapCompleted() {
   showScreen("stable-success-screen");
 }
 
-function showStableProcessingError(message) {
+// Both screens come from components/flow-screens.njk, shared with paylink and pool.
+function showSwapProblem(screen, quoteElId) {
   stopStablePolling();
-  const spinner = document.getElementById("stable-processing-spinner");
-  if (spinner) spinner.style.display = "none";
-  setProcessingStatus("");
-  const errEl = document.getElementById("stable-processing-error");
-  if (errEl) {
-    errEl.textContent = message;
-    errEl.style.display = "block";
-  }
-  const restartBtn = document.getElementById("stable-processing-restart-btn");
-  if (restartBtn) restartBtn.style.display = "block";
+  document.getElementById(quoteElId).textContent = currentQuoteId
+    ? "Quote ID: " + currentQuoteId
+    : "";
+  showScreen(screen);
 }
 
 function onSwapFailed() {
-  showStableProcessingError(
-    "The swap could not be completed. If you were charged, contact support with Quote ID: " +
-      (currentQuoteId || "") +
-      ".",
-  );
+  showSwapProblem("screen-swap-failed", "failed-quote-id");
 }
 
 function onSwapTimeout() {
-  showStableProcessingError(
-    "Payment verification timed out. Contact support with Quote ID: " +
-      (currentQuoteId || "") +
-      ".",
+  showSwapProblem("screen-timeout", "timeout-quote-id");
+}
+
+function recheckSwap() {
+  // No deposit seen yet: go back to the address and QR code.
+  showScreen(
+    depositDetected ? "stable-processing-screen" : "stable-pay-screen",
   );
+  startStableStatusPolling();
 }
 
 // Retained /getPaylinkData call — this is what marks the tip paid in the Blitz
@@ -1463,6 +1458,16 @@ async function markTipPaid() {
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
+async function copy(value) {
+  let ok = true;
+  try {
+    await navigator.clipboard.writeText(value);
+  } catch {
+    ok = false;
+  }
+  BlitzToast.show(ok ? "Copied to clipboard" : "Couldn't copy");
+}
+
 function showAlert(message) {
   document.getElementById("alert-message").textContent = message;
   document.getElementById("alert-overlay").classList.add("active");
@@ -1486,14 +1491,6 @@ function resetToInputScreen() {
   stableRefundAddress = null;
   currentPaylinkId = null;
   currentAttemptId = null;
-
-  // Restore the processing screen to its default (non-error) state.
-  const procSpinner = document.getElementById("stable-processing-spinner");
-  if (procSpinner) procSpinner.style.display = "";
-  const procErr = document.getElementById("stable-processing-error");
-  if (procErr) procErr.style.display = "none";
-  const procRestart = document.getElementById("stable-processing-restart-btn");
-  if (procRestart) procRestart.style.display = "none";
 
   // Reset Lightning invoice state too
   clearRunningItems();
@@ -1557,7 +1554,7 @@ function renderSwapHistory() {
   const history = getSwapHistory();
   if (!history.length) {
     listEl.innerHTML =
-      '<p style="opacity:0.5;font-size:0.85rem;">No swaps yet.</p>';
+      '<p class="flow__note">No swaps yet.</p>';
     return;
   }
   listEl.innerHTML = history
@@ -1636,14 +1633,7 @@ function showInvoiceScreen(amount) {
       };
     } else {
       primaryBtn.textContent = "Copy Invoice";
-      primaryBtn.onclick = async () => {
-        try {
-          await navigator.clipboard.writeText(currentInvoice);
-          showAlert("Copied!");
-        } catch (err) {
-          console.error("Failed to copy:", err);
-        }
-      };
+      primaryBtn.onclick = () => copy(currentInvoice);
     }
   }
 
@@ -1651,32 +1641,8 @@ function showInvoiceScreen(amount) {
   const cancelBtn = document.getElementById("invoice-cancel-btn");
   if (cancelBtn) cancelBtn.onclick = () => resetToInputScreen();
 
-  // Wire QR wrapper click
-  const qrWrapper = document.getElementById("invoice-qr-wrapper");
-  if (qrWrapper) {
-    qrWrapper.onclick = async () => {
-      try {
-        await navigator.clipboard.writeText(currentInvoice);
-        showAlert("Copied!");
-      } catch (err) {
-        console.error("Failed to copy:", err);
-      }
-    };
-  }
-
-  // Wire clipboard icon button
-  const addrBtn = document.getElementById("copy-invoice-addr-btn");
-  if (addrBtn) {
-    addrBtn.onclick = async (e) => {
-      e.stopPropagation(); // prevent QR wrapper click from double-firing
-      try {
-        await navigator.clipboard.writeText(currentInvoice);
-        showAlert("Copied!");
-      } catch (err) {
-        console.error("Failed to copy:", err);
-      }
-    };
-  }
+  document.getElementById("invoice-qr-wrapper").onclick = () =>
+    copy(currentInvoice);
 
   showScreen("invoice-screen");
   generateQRCode();
@@ -1729,7 +1695,7 @@ function startInvoiceVerification() {
       const data = await response.json();
 
       if (data?.preimage && data.settled) {
-        stopVerification("Invoice Paid");
+        stopVerification("bitcoin-success-screen");
         return true;
       }
     } catch (err) {
@@ -1747,20 +1713,20 @@ function startInvoiceVerification() {
     );
 
     if (remaining <= 0) {
-      stopVerification("Stopped verifying (time limit reached)");
+      stopVerification("bitcoin-timeout-screen");
     }
   }
 
-  function stopVerification(message) {
+  function stopVerification(screen) {
     clearRunningItems();
-    showPaidScreen(message);
+    showScreen(screen);
   }
 
   verifyInterval = setInterval(updateDisplay, 1000);
   updateDisplay();
 
   verifyTimeout = setTimeout(() => {
-    stopVerification("Stopped verifying (time limit reached)");
+    stopVerification("bitcoin-timeout-screen");
   }, maxDuration * 1000);
 
   // Main verification loop
@@ -1783,20 +1749,9 @@ function startInvoiceVerification() {
   checkLoop();
 }
 
-function showPaidScreen(message) {
-  showScreen("bitcoin-success-screen");
-  // const qrContainer = document.getElementById("qr-wrapper");
-  // const verifyText = document.getElementById("verify-text");
-  // const cancelBTN = document.getElementById("cancel-button");
-
-  // document.querySelector(".info-section").style.display = "none";
-  // document.getElementById("copy-button").style.display = "none";
-  // document.getElementById("cancel-button").textContent = "Pay again";
-  // verifyText.textContent = message;
-  // verifyText.classList.add("invoice-paid");
-  // cancelBTN.classList.remove("secondary");
-  // qrContainer.style.display = "none";
-  // cancel-button click will call resetToInputScreen via existing listener
+function recheckInvoice() {
+  showScreen("invoice-screen");
+  startInvoiceVerification();
 }
 
 function formatTime(seconds) {
@@ -1820,6 +1775,13 @@ window.addEventListener("resize", () => {
     }
   }, 250); // Wait 250ms after resize stops before regenerating
 });
+
+document
+  .querySelector("#screen-swap-failed [data-action=home]")
+  .addEventListener("click", resetToInputScreen);
+document
+  .querySelector("#screen-timeout [data-action=recheck]")
+  .addEventListener("click", recheckSwap);
 
 // Initialize
 createCurrencySelector();

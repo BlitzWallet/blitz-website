@@ -36,7 +36,7 @@
   {%- endif %}{% endfor %}
 </header>
 
-<dialog class="menu-sheet" id="menu-sheet" aria-label="Menu">
+<dialog class="menu-sheet" id="menu-sheet" autofocus aria-label="Menu">
   <div class="menu-sheet__bar">
     <a class="site-header__logo" href="/" aria-label="Blitz Wallet home"><span class="wordmark"></span></a>
     <button class="menu-toggle menu-sheet__close" type="button" aria-label="Close menu" data-menu-close>
@@ -47,7 +47,7 @@
     {%- for item in site.nav %}{% if item.groups %}
     {#- Open the group holding the current page, else the first one. #}
     {%- set current = 0 %}
-    {%- for group in item.groups %}{% for link in group.items %}{% if link.href == page.url %}{% set current = loop.parent.loop.index0 %}{% endif %}{% endfor %}{% endfor %}
+    {%- for group in item.groups %}{% set index = loop.index0 %}{% for link in group.items %}{% if link.href == page.url %}{% set current = index %}{% endif %}{% endfor %}{% endfor %}
     {%- for group in item.groups %}
     <details class="menu-group" name="menu-group"{% if loop.index0 == current %} open{% endif %}>
       <summary>{{ group.title }}{{ chev | safe }}</summary>

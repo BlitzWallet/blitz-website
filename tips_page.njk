@@ -5,12 +5,16 @@ robots: "noindex, follow"
 ---
 {#- Served for /:username (netlify.toml). pages/tips/tips.js drives the screens by id. -#}
 {% extends "layouts/base.njk" %}
+{% from "components/ui.njk" import emptyState %}
+{% from "components/flow-screens.njk" import resultScreens %}
 {% block styles %}
     <link rel="stylesheet" href="/src/styles/pages/flow.css" />
     <link rel="stylesheet" href="/src/styles/pages/tips.css" />
     <link rel="stylesheet" href="/src/styles/flow-shell.css" />
+    <link rel="stylesheet" href="/src/components/toast/toast.css" />
 {%- endblock %}
 {% block scripts %}
+    <script src="/src/components/toast/toast.js" defer></script>
     <script src="/pages/tips/tips.js" defer></script>
 {%- endblock %}
 {% block head %}
@@ -311,22 +315,10 @@ robots: "noindex, follow"
             <p class="creating-status flow__note" id="stable-processing-status">
               Waiting for payment…
             </p>
-            <p
-              class="creating-error flow__error"
-              id="stable-processing-error"
-              style="display: none"
-            ></p>
-            <button
-              class="cta cta--solid"
-              id="stable-processing-restart-btn"
-              style="display: none"
-              onclick="resetToInputScreen()"
-            >
-              Start over
-            </button>
           </div>
         </div>
 
+{{ resultScreens() }}
         <!-- Success Screen -->
         <div class="tips-screen flow-step" id="stable-success-screen">
           <div class="success-content">
@@ -393,7 +385,17 @@ robots: "noindex, follow"
           </div>
         </div>
 
-        <!-- Copy overlay -->
+        <!-- No payment seen before the check timed out -->
+        <div class="tips-screen flow-step" id="bitcoin-timeout-screen">
+          {% call emptyState("clock", "Taking longer than expected", "We haven't seen your payment confirm yet. If you already sent it, it may still be processing.", class="empty--ink") %}
+            <div class="qr-actions">
+              <button type="button" class="cta cta--solid" onclick="recheckInvoice()">Check again</button>
+              <button type="button" class="cta cta--ghost" onclick="resetToInputScreen()">Start over</button>
+            </div>
+          {% endcall %}
+        </div>
+
+        <!-- Notice (validation and wallet errors) -->
         <div id="alert-overlay" class="overlay-backdrop">
           <div class="overlay-card">
             <p class="overlay-title">Notice</p>

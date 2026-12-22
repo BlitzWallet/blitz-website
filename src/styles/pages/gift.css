@@ -1,5 +1,9 @@
 /* /gift/:id: one two-panel card on a standalone blue screen. */
 @layer sections {
+  /* Safari shows the body behind its toolbar and on overscroll. */
+  body:has(> .gift) {
+    background: var(--blue);
+  }
   .gift [hidden] {
     display: none !important;
   }
@@ -30,6 +34,7 @@
     color: var(--ink);
   }
   .gift__info {
+    container-type: inline-size; /* sizes .gift__amount */
     align-items: flex-start;
     gap: 1rem;
     padding: 2rem 1.75rem;
@@ -107,7 +112,10 @@
   .gift__amount {
     font-family: "Blitz Sats", Poppins, sans-serif;
     margin-top: 0.5rem;
-    font-size: clamp(2.75rem, 2rem + 3vw, 4rem);
+    font-size: min(
+      clamp(2.75rem, 2rem + 3vw, 4rem),
+      100cqi / (var(--len, 1) * 0.6)
+    );
     font-weight: 500;
     line-height: 1;
     letter-spacing: -0.045em;
@@ -131,6 +139,7 @@
     font-size: 0.875rem;
   }
   .gift__steps li {
+    text-wrap: balance;
     display: flex;
     align-items: center;
     gap: 0.75rem;

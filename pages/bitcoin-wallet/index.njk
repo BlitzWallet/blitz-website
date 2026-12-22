@@ -66,7 +66,7 @@ faq:
   {{ cards([
     { icon: "zap", title: "Fast & cheap", text: "Powered by <a href='https://docs.spark.money' target='_blank' rel='noopener'>Spark</a>, a Bitcoin Layer 2 for supported wallet payments." },
     { icon: "shield-check", title: "You control your seed phrase", text: "Blitz does not store your 12-word seed phrase. See the <a href='/pages/security/'>security and recovery guide</a>." },
-    { icon: "globe", title: "Choose a payment route", text: "Pay a somone across the street or across an ocean." }
+    { icon: "globe", title: "Choose a payment route", text: "Pay someone across the street or across an ocean." }
   ], 3) }}
 {% endcall %}
 
@@ -86,7 +86,7 @@ faq:
 {% call section("compare", "Blitz vs. other wallets.", recess=true) %}
   {{ compare(["Feature", "Blitz Wallet", "Typical Bitcoin wallet"], [
     ["Pay by contact name", "Yes, built in", "Usually not"],
-    ["Requset by contact name", "Yes, built in", "Usually not"],
+    ["Request by contact name", "Yes, built in", "Usually not"],
     ["Receive while offline", "Yes", "Depends on the wallet and payment route"],
     ["Stablecoin support", "USDB and supported USDT/USDC routes", "Depends on the wallet and network"]
   ], false, "Blitz Wallet compared with typical Bitcoin wallets") }}

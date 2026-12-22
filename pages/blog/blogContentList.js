@@ -159,7 +159,7 @@ export const postList = [
   {
     type: "Release", // Can be "Release", "Learn", or "Podcast"
     title: "The Power Up",
-    description: "Ecash overhall, POS Tip Tracking & More!",
+    description: "Ecash overhaul, POS Tip Tracking & More!",
     htmlPageLink: "/pages/blog/power-up",
     searchName: "power-up",
     pageMetaDescription:

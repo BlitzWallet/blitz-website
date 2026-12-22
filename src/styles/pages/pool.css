@@ -40,6 +40,7 @@
     }
   }
   .pool__figures {
+    container-type: inline-size; /* sizes .pool__raised */
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -48,7 +49,10 @@
     text-align: center;
   }
   .pool__raised {
-    font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+    font-size: min(
+      clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem),
+      100cqi / (var(--len, 1) * 0.6)
+    );
   }
   .pool__figures .paylink__note {
     font-size: 0.9375rem;
@@ -60,18 +64,19 @@
 
   .pool__amounts {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 0.5rem;
     width: 100%;
   }
   .pool__amounts button {
     min-height: 2.75rem;
-    padding: 0.5rem;
+    padding: 0.5rem 0.25rem;
     border: 1.5px solid var(--surface-2);
     border-radius: var(--r-pill);
     background: var(--bg);
     color: var(--ink);
     font: inherit;
+    font-size: 0.9375rem;
     font-weight: 500;
     font-variant-numeric: tabular-nums;
     cursor: pointer;

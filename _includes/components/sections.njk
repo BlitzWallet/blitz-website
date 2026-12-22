@@ -34,6 +34,7 @@
 {%- set media = (caller() if caller else "") | trim -%}
 {%- set blue = (hero.plate or "blue") == "blue" -%}
 <section class="page-hero{{ ' plate-blue' if blue }}{{ ' page-hero--media' if media }}" data-getbar-after aria-labelledby="page-title">
+  {%- if blue %}<div class="bar-tint"></div>{% endif %}
   {%- if blue %}
   <img class="globe page-hero__lines" src="/src/assets/images/globe.svg" alt="" width="1280" height="1280" />
   {%- endif %}

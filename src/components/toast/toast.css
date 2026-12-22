@@ -4,6 +4,8 @@
     top: 1rem;
     left: 50%;
     z-index: 9995;
+    width: max-content;
+    max-width: calc(100vw - 2rem);
     padding: 0.625rem 1.25rem;
     border-radius: var(--r-pill);
     background: var(--ink);

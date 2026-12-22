@@ -33,7 +33,7 @@ close:
     - { label: "Open Blitz", href: /pages/download/, download: true }
 ---
 {% extends "layouts/page.njk" %}
-{% from "components/sections.njk" import section, cards, steps %}
+{% from "components/sections.njk" import pageHero, section, cards, steps %}
 {% block styles %}<link rel="stylesheet" href="/src/styles/pages/nwc.css" />{% endblock %}
 {% block scripts %}<script src="/pages/nwc/script.js" defer></script>{% endblock %}
 {% block head %}{{ super() }}
@@ -50,6 +50,7 @@ close:
 {% endblock %}
 
 {#- Connection request fallback. Filled in by script.js. #}
+{% block hero %}{% call pageHero(hero) %}
 <div class="nwc-pair plate-theme" id="pair" hidden>
   <h2><span class="nwc-pair__app" id="pair-app">An app</span> wants to connect to Blitz</h2>
   <p class="nwc-pair__muted" id="pair-summary"></p>
@@ -72,6 +73,7 @@ close:
   <h2>This connection link isn't valid</h2>
   <p class="nwc-pair__muted">Ask the app for a new link, or create a connection manually in Blitz → Settings → Wallet Connect.</p>
 </div>
+{% endcall %}{% endblock %}
 
 {% block body %}
 {% call section("how", "Apps can request,", "but your wallet decides") %}
@@ -88,11 +90,9 @@ close:
     { title: "Review the request", text: "Blitz shows the permissions and budget the app asks for. Sending stays off unless you turn it on." },
     { title: "Approve", text: "The app connects right away. Change or remove it any time in Settings → Wallet Connect." }
   ]) }}
-  <div style="margin-top:1rem">
-    {{ cards([
-      { title: "Apps that need a connection string", text: "Some apps ask you to paste a connection string instead. In Blitz, go to Settings → Wallet Connect → Add connection, choose permissions and a budget, and copy the string into the app. Treat it like a password: anyone who has it can use that connection." }
-    ], 1) }}
-  </div>
+  {{ cards([
+    { title: "Apps that need a connection string", text: "Some apps ask you to paste a connection string instead. In Blitz, go to Settings → Wallet Connect → Add connection, choose permissions and a budget, and copy the string into the app. Treat it like a password: anyone who has it can use that connection." }
+  ], 1) }}
 {% endcall %}
 
 {% call section("telegram", "Your wallet,", "right in your chats") %}

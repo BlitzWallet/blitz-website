@@ -2,6 +2,10 @@
    screen) around the shared payment flow (flow.css). Phones stack the request
    above the flow; from 768px the request sits beside it. */
 @layer sections {
+  /* Safari shows the body behind its toolbar and on overscroll. */
+  body:has(> .paylink) {
+    background: var(--blue);
+  }
   .paylink [hidden] {
     display: none !important;
   }
@@ -33,7 +37,9 @@
     background: var(--bg);
     color: var(--ink);
   }
+  /* container: long amounts shrink to one line (--len = characters). */
   .paylink__info {
+    container-type: inline-size;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -54,7 +60,10 @@
   }
   .paylink__amount {
     font-family: "Blitz Sats", Poppins, sans-serif;
-    font-size: clamp(2.75rem, 2rem + 3vw, 4rem);
+    font-size: min(
+      clamp(2.75rem, 2rem + 3vw, 4rem),
+      100cqi / (var(--len, 1) * 0.6)
+    );
     font-weight: 500;
     line-height: 1;
     letter-spacing: -0.045em;
@@ -85,7 +94,7 @@
     justify-content: center;
     gap: 1rem;
     min-height: 22rem;
-    padding: 3.25rem 1.5rem 1.75rem;
+    padding: 4rem 1.5rem 1.75rem; /* titles clear the corner buttons */
   }
   .paylink__history {
     position: absolute;
@@ -125,7 +134,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
-    max-height: 80%;
+    max-height: calc(100% - 0.75rem);
     padding: 0.75rem 1.5rem 1.5rem;
     border-radius: 24px 24px 0 0;
     background: var(--paper);
@@ -176,11 +185,6 @@
   .paylink__pay .empty {
     padding-block: 1.5rem;
   }
-  .paylink__pay .empty__action {
-    display: grid;
-    gap: 0.75rem;
-    justify-items: center;
-  }
 
   /* Not found / failed to load: one card, like /gift. */
   .paylink__done {
@@ -216,7 +220,9 @@
       max-width: 60rem;
       min-height: 33rem;
     }
-    .paylink__info {
+    /* container: long amounts shrink to one line (--len = characters). */
+  .paylink__info {
+    container-type: inline-size;
       justify-content: center;
       gap: 1rem;
       /* top clears the absolutely placed logo when the title wraps */

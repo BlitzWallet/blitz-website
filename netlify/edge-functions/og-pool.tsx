@@ -205,10 +205,9 @@ export default async (request: Request, context: Context) => {
   const { origin } = new URL(request.url);
   const p = url.searchParams;
 
-  const goalNumber = decodeURIComponent(p.get("goal") ?? "");
-  const progressPct = Number(p.get("pct") ?? 0);
+  const progressPct = Number(p.get("pct")) || 0;
   const fonts = await loadFonts(origin);
-  const goalAmount = Number(goalNumber ?? 0);
+  const goalAmount = Number(p.get("goal")) || 0;
 
   const goalLabel = `₿${goalAmount.toLocaleString("en-US")}`;
 

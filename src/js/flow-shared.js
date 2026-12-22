@@ -159,7 +159,12 @@
         "/src/assets/images/" +
         (currency === "usdc" ? "usdc" : "usdt") +
         ".svg";
-      row.querySelector(".quote-id").textContent = quoteId;
+      // Long IDs wrap after a hyphen, not mid-group.
+      (quoteId.match(/[^-]+-?|-/g) || []).forEach((part) =>
+        row
+          .querySelector(".quote-id")
+          .append(part, document.createElement("wbr")),
+      );
       row.querySelector(".quote-time").textContent = new Date(
         entry.time || entry.timestamp,
       ).toLocaleString();

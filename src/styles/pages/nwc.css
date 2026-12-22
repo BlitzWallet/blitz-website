@@ -6,6 +6,10 @@
   .page-hero--media:not(:has(.nwc-pair:not([hidden]))) .page-hero__media {
     display: none;
   }
+  /* The request card is taller than the title: start level with it. */
+  .page-hero--media .page-hero__grid {
+    align-items: start;
+  }
   .nwc-pair {
     display: grid;
     gap: 1rem;

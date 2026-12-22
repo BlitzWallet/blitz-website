@@ -201,7 +201,9 @@
     $("pool-ring").removeAttribute("aria-hidden");
     $("pool-ring").setAttribute("role", "img");
 
-    text("pool-raised", fmt(Number(pool.currentAmount) || 0));
+    const raised = fmt(Number(pool.currentAmount) || 0);
+    text("pool-raised", raised);
+    $("pool-raised").style.setProperty("--len", raised.length);
     text("pool-goal", "of " + fmt(Number(pool.goalAmount) || 0) + " goal");
 
     // Sats lead; the creator's fiat is a quiet secondary line (needs a price).
@@ -526,6 +528,9 @@
       "Invoice expired";
     show("invoice-qr-wrapper", false);
     show("invoice-amount", false);
+    // A dead invoice must not stay viewable or copyable.
+    closeAddressSheet();
+    show("pl-address-btn", false);
     const primary = $("invoice-primary-btn");
     primary.textContent = "New invoice";
     primary.onclick = () => showScreen("screen-name");

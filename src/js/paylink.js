@@ -685,9 +685,13 @@
   }
 
   function renderRequest(data) {
-    text("pl-title", (data.name || "Someone") + " requested");
+    // U+2068/2069 isolate the name, so right-to-left text can't flip our words.
+    text("pl-title", "\u2068" + (data.name || "Someone") + "\u2069 requested");
     const hasAmount = Number(data.amount ?? 0) > 0;
-    if (hasAmount) text("pl-amount", amountLabel(data));
+    if (hasAmount) {
+      text("pl-amount", amountLabel(data));
+      $("pl-amount").style.setProperty("--len", amountLabel(data).length);
+    }
     show("pl-amount", hasAmount);
     if (data.description) text("pl-note", "for " + data.description);
     show("pl-note", !!data.description);

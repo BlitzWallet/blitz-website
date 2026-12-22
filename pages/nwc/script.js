@@ -29,7 +29,8 @@
     '?' +
     params.toString().replace(/\+/g, '%20');
 
-  var name = (params.get('name') || '').replace(/[\u0000-\u001f\u007f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '').slice(0, 40);
+  var name = (params.get('name') || '').replace(/[\u0000-\u001f\u007f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '');
+  if (name.length > 40) name = name.slice(0, 39).trim() + '…';
   if (name) document.getElementById('pair-app').textContent = name;
 
   var wants = [];
