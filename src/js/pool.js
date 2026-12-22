@@ -79,7 +79,6 @@
   let currentInvoice = null;
   let currentInvoiceId = null;
   let invoiceAmountSats = 0;
-  let lastContributionSats = 0;
   let invoiceCreatedAtMs = 0;
   let invoiceExpiresAtMs = 0;
   let sparkTimer = null;
@@ -571,18 +570,14 @@
   function showSuccess(sats = 0) {
     stopPaymentPolling();
     stopStablePolling();
-    lastContributionSats = sats;
+    // The backend caches the pool ~30s, so apply the contribution here.
+    pool.currentAmount = (Number(pool.currentAmount) || 0) + sats;
+    renderInfo();
     showScreen("screen-success");
   }
 
   function backToPool() {
-    // The backend caches the pool ~30s, so apply the contribution here.
-    if (lastContributionSats > 0)
-      pool.currentAmount =
-        (Number(pool.currentAmount) || 0) + lastContributionSats;
-    lastContributionSats = 0;
     resetFlow();
-    renderInfo();
     showScreen("screen-method");
   }
 
