@@ -227,7 +227,8 @@
     "triangle358": "7dc1677112f05eaf49547806543b1c006ce3257278e52b1c9abff63270ed704f",
     "atasinti": "e0a8cbd75ebfe4efbba8a65ff54bb435858404f6dc0ba4a6458a24d7f642d154",
     "PokelandCBP": "be7d2a917eeb7566bfc4982c506ee9027eed5540b4ba80326ace6cb00fe57a71",
-    "TheAgorist": "1b6651f84cd756512f885bdaa4a29c25684316e064e3dbb50cbe82f3f3da56f7"
+    "TheAgorist": "1b6651f84cd756512f885bdaa4a29c25684316e064e3dbb50cbe82f3f3da56f7",
+    "Pallas": "e32c3a5020cd696705c8171380fc46a5e7a0c70cc8b4590a05943cf179cef0a8"
   },
   "relays": {
     "c6e230a25ead3c497013637bf377bced81c7cdb60d881a63edb138b08aa68083": [
@@ -2095,6 +2096,14 @@
       "wss://relay.primal.net"
     ],
     "1b6651f84cd756512f885bdaa4a29c25684316e064e3dbb50cbe82f3f3da56f7": [
+      "wss://relay.damus.io",
+      "wss://nostr.wine.",
+      "wss://nos.lol",
+      "wss://relay.snort.social",
+      "wss://eden.nostr.land",
+      "wss://relay.primal.net"
+    ],
+    "e32c3a5020cd696705c8171380fc46a5e7a0c70cc8b4590a05943cf179cef0a8": [
       "wss://relay.damus.io",
       "wss://nostr.wine.",
       "wss://nos.lol",
