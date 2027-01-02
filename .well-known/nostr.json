@@ -1,7 +1,7 @@
 {
   "names": {
-    "blitz": "b7b67534bbdc7b8c6deba6af0dbb42219e5a8aad41314442ae1f2f57c3e8934d",
-    "Blake": "da382cffecba9dc1f424c2165bbe8fd4b183153c5732f7826a97eddf02930f83",
+    "blitz": "020597ed3e7823c578e75e419522dabf023bbe1964ca99e7a20f99a70f33f71b6a",
+    "Blake": "9de53da0b6fe88ccdf3b197513ce0462c325ae251aad95fd7ebfbc16a89a6801",
     "vexpertsystems": "4b9e6350130bc6bf3436f4062109e8dfbdbefbf7df7a36593129eb27e5d6ec89",
     "whoISjohngalt": "818e0e2d33b9a877a3d7a02988e2a3713ed7a32c5ce20fe9175259409235ecf4",
     "kboom": "c4f076133f1cb058327a3ed6d27bacbe6f8880179073f7f3eda87093de21dfb4",
@@ -230,7 +230,10 @@
     "TheAgorist": "1b6651f84cd756512f885bdaa4a29c25684316e064e3dbb50cbe82f3f3da56f7",
     "Pallas": "e32c3a5020cd696705c8171380fc46a5e7a0c70cc8b4590a05943cf179cef0a8",
     "goncalocarvalho": "6bed1ad8b86db20d41abe62dfb2277a6aaa9b282d0c4e903c7910b6d1189e98d",
-    "slmr": "3a5ccf9f1eced28f3a34db176054f17e0fe25492a33d734b4c0482a09a275eca"
+    "slmr": "3a5ccf9f1eced28f3a34db176054f17e0fe25492a33d734b4c0482a09a275eca",
+    "nyarla": "993a3ff54c7afbc3f0ba2538198b91c173db7d27dfc9a070ea1ee25b41b870d2",
+    "nf2a56d94e": "1c5199dca1f3468a8fd338b5062479ad730af9aeee194942954181961a8e7296",
+    "n0d39e597": "0c07932267d04f55b162034025a3ac64c5a9c2e6484541d6974b649ac2857ec6"
   },
   "relays": {
     "c6e230a25ead3c497013637bf377bced81c7cdb60d881a63edb138b08aa68083": [
@@ -2138,6 +2141,30 @@
       "wss://relay.primal.net"
     ],
     "3a5ccf9f1eced28f3a34db176054f17e0fe25492a33d734b4c0482a09a275eca": [
+      "wss://relay.damus.io",
+      "wss://nostr.wine.",
+      "wss://nos.lol",
+      "wss://relay.snort.social",
+      "wss://eden.nostr.land",
+      "wss://relay.primal.net"
+    ],
+    "993a3ff54c7afbc3f0ba2538198b91c173db7d27dfc9a070ea1ee25b41b870d2": [
+      "wss://relay.damus.io",
+      "wss://nostr.wine.",
+      "wss://nos.lol",
+      "wss://relay.snort.social",
+      "wss://eden.nostr.land",
+      "wss://relay.primal.net"
+    ],
+    "1c5199dca1f3468a8fd338b5062479ad730af9aeee194942954181961a8e7296": [
+      "wss://relay.damus.io",
+      "wss://nostr.wine.",
+      "wss://nos.lol",
+      "wss://relay.snort.social",
+      "wss://eden.nostr.land",
+      "wss://relay.primal.net"
+    ],
+    "0c07932267d04f55b162034025a3ac64c5a9c2e6484541d6974b649ac2857ec6": [
       "wss://relay.damus.io",
       "wss://nostr.wine.",
       "wss://nos.lol",
